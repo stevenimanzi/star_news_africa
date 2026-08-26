@@ -1,0 +1,84 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Cache;
+
+use App\Http\Controllers\FrontendController;
+
+Route::get('/', [FrontendController::class, 'index'])->name('frontend.index');
+Route::get('/category/{slug}', [FrontendController::class, 'category'])->name('frontend.category');
+Route::get('/article/{slug}', [FrontendController::class, 'article'])->name('frontend.article');
+Route::get('/author/{id}', [FrontendController::class, 'author'])->name('frontend.author');
+
+// Interactions
+Route::post('/subscribe', [\App\Http\Controllers\NewsletterController::class, 'store'])->name('frontend.subscribe');
+Route::post('/article/{id}/like', [FrontendController::class, 'like'])->name('frontend.like');
+Route::post('/article/{id}/bookmark', [FrontendController::class, 'bookmark'])->name('frontend.bookmark');
+Route::post('/article/{id}/comment', [FrontendController::class, 'comment'])->name('frontend.comment');
+
+// User Dashboard Routes
+Route::middleware('auth')->group(function () {
+    Route::get('/bookmarks', [FrontendController::class, 'bookmarks'])->name('frontend.bookmarks');
+});
+
+// Static Pages
+Route::view('/about', 'pages.about')->name('frontend.about');
+Route::view('/contact', 'pages.contact')->name('frontend.contact');
+Route::view('/privacy', 'pages.privacy')->name('frontend.privacy');
+Route::view('/terms', 'pages.terms')->name('frontend.terms');
+
+// Advertise Page
+Route::get('/advertise', [FrontendController::class, 'advertise'])->name('frontend.advertise');
+Route::post('/advertise', [FrontendController::class, 'submitAdRequest'])->name('frontend.advertise.submit');
+
+Route::get('/locale/{lang}', function ($lang) {
+    if (in_array($lang, ['en', 'fr', 'sw'])) {
+        session()->put('locale', $lang);
+    }
+    return back();
+})->name('locale.switch');
+
+use App\Http\Controllers\AuthController;
+
+// Auth routes
+Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
+Route::post('/login', [AuthController::class, 'login'])->name('login.submit');
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+use App\Http\Controllers\AdminController;
+
+// Protected Admin routes
+Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/dashboard', [AdminController::class, 'index'])->name('dashboard');
+    Route::get('/dashboard/realtime', [AdminController::class, 'realtimeStats'])->name('dashboard.realtime');
+    
+    // Global Search
+    Route::get('/search', [AdminController::class, 'search'])->name('search');
+    Route::get('/search/ajax', [AdminController::class, 'ajaxSearch'])->name('search.ajax');
+    
+    // Notifications
+    Route::get('/notifications', [AdminController::class, 'notifications'])->name('notifications.index');
+    Route::post('/notifications/mark-read', [AdminController::class, 'markNotificationsRead'])->name('notifications.mark-read');
+    
+    Route::post('articles/bulk-delete', [App\Http\Controllers\Admin\ArticleController::class, 'bulkDestroy'])->name('articles.bulk-destroy');
+    Route::resource('articles', App\Http\Controllers\Admin\ArticleController::class);
+    
+    Route::post('comments/bulk-delete', [App\Http\Controllers\Admin\CommentController::class, 'bulkDestroy'])->name('comments.bulk-destroy');
+    Route::resource('comments', App\Http\Controllers\Admin\CommentController::class);
+
+    // Platform Admin Only Routes
+    Route::middleware([\App\Http\Middleware\IsAdmin::class])->group(function () {
+        Route::post('categories/bulk-delete', [App\Http\Controllers\Admin\CategoryController::class, 'bulkDestroy'])->name('categories.bulk-destroy');
+        Route::resource('categories', App\Http\Controllers\Admin\CategoryController::class);
+        
+        Route::post('ads/bulk-delete', [App\Http\Controllers\Admin\AdController::class, 'bulkDestroy'])->name('ads.bulk-destroy');
+        Route::resource('ads', App\Http\Controllers\Admin\AdController::class);
+        
+        Route::post('users/bulk-delete', [App\Http\Controllers\Admin\UserController::class, 'bulkDestroy'])->name('users.bulk-destroy');
+        Route::resource('users', App\Http\Controllers\Admin\UserController::class);
+        
+        Route::get('/settings', [App\Http\Controllers\Admin\SettingController::class, 'index'])->name('settings.index');
+        Route::post('/settings', [App\Http\Controllers\Admin\SettingController::class, 'update'])->name('settings.update');
+        Route::get('/subscribers', [AdminController::class, 'subscribers'])->name('subscribers');
+    });
+});

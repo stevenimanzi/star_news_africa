@@ -1,0 +1,112 @@
+<x-layout title="{{ $category->name }}">
+<div class="container-xl mt-4">
+  <div class="row g-4">
+
+    <!-- ======================== MAIN CONTENT ======================== -->
+    <div class="col-xl-8 col-lg-8">
+
+      <!-- Category page header -->
+      <div class="d-flex align-items-center gap-3 mb-4">
+        <div class="logo-icon text-white rounded d-flex align-items-center justify-content-center" style="background:{{ $category->color }}; width:44px; height:44px; font-size:18px;">
+          <i class="fa {{ $category->icon }}"></i>
+        </div>
+        <div>
+          <h1 class="mb-0" style="font-size:1.7rem; font-weight:800;">{{ $category->name }}</h1>
+          <p class="mb-0 text-muted" style="font-size:13px;">{{ $articles->total() }} amakuru yanditswe</p>
+        </div>
+      </div>
+
+      <!-- ---- TOP BANNER AD ---- -->
+      <div class="mb-3">
+        <x-ad-space position="mid-article" />
+      </div>
+
+      <!-- ---- ARTICLES GRID ---- -->
+      <div class="section-header">
+        <h2 class="section-title">
+          <i class="fa fa-newspaper cat-icon"></i> Amakuru Mashya muri {{ $category->name }}
+        </h2>
+        <a href="{{ route('frontend.index') }}" class="section-more"><i class="fa fa-home me-1"></i>Ahabanza</a>
+      </div>
+
+      @if($articles->isEmpty())
+        <div class="text-center py-5 text-muted">
+          <i class="fa fa-newspaper fa-3x mb-3 d-block" style="opacity:.3"></i>
+          <p>Nta makuru aboneka muri iyi category.</p>
+        </div>
+      @else
+        <div class="row g-3 mb-4">
+          @foreach ($articles as $article)
+            <div class="col-md-6 col-lg-4">
+              <div class="article-card">
+                <div class="article-card-img">
+                  <a href="{{ route('frontend.article', $article->slug) }}">
+                    <a href="{{ route('frontend.category', $article->category->slug) }}" class="category-badge mb-2 d-inline-block" style="background:{{ $article->category->color }}; color:#fff; font-size:0.7rem; font-weight:700; padding:4px 10px; border-radius:4px; text-transform:uppercase; letter-spacing:0.5px; text-decoration:none; box-shadow:0 2px 4px rgba(0,0,0,0.1);">{{ $article->category->name }}</a>
+                    <img src="{{ $article->featured_image ? (str_starts_with($article->featured_image, 'http') ? $article->featured_image : asset('storage/' . $article->featured_image)) : 'https://placehold.co/400x225/e2e8f0/94a3b8?text=Star+News' }}" alt="{{ $article->title }}" loading="lazy">
+                  </a>
+                </div>
+                <div class="article-card-body">
+                  <h3><a href="{{ route('frontend.article', $article->slug) }}">{{ $article->title }}</a></h3>
+                  <p class="article-excerpt">{{ \Illuminate\Support\Str::limit($article->excerpt ?? strip_tags($article->content), 80) }}</p>
+                  <div class="article-meta">
+                    <span><i class="fa fa-calendar-alt"></i> {{ $article->published_at ? $article->published_at->format('d/m/Y') : $article->created_at->format('d/m/Y') }}</span>
+                    <span class="separator">·</span>
+                    <span><i class="fa fa-eye"></i> {{ number_format($article->views) }}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          @endforeach
+        </div>
+
+        <!-- Pagination -->
+        <div class="d-flex justify-content-center mb-5">
+            {{ $articles->links('pagination::bootstrap-5') }}
+        </div>
+      @endif
+
+    </div><!-- /main col -->
+
+    <!-- ======================== SIDEBAR ======================== -->
+    <div class="col-xl-4 col-lg-4">
+      <div class="sidebar">
+
+        <x-ad-space position="sidebar-top" />
+
+        <!-- Trending widget -->
+        <div class="widget mt-4">
+          <div class="widget-header">
+            <i class="fa fa-fire"></i> Izigezweho ubu muri {{ $category->name }}
+          </div>
+          <div class="widget-body">
+            @if(isset($trendingArticles) && $trendingArticles->count() > 0)
+                @foreach ($trendingArticles as $ti => $tr)
+                  <div class="d-flex align-items-start gap-3 mb-3 pb-3 {{ $ti < count($trendingArticles)-1 ? 'border-bottom' : '' }}">
+                    <div class="trending-num {{ $ti < 3 ? 'top' : '' }}">{{ sprintf('%02d', $ti+1) }}</div>
+                    <div class="flex-1 min-w-0">
+                      <div class="article-list-img mb-1" style="width:100%;height:60px;">
+                        <a href="{{ route('frontend.article', $tr->slug) }}">
+                          <img src="{{ $tr->featured_image ? (str_starts_with($tr->featured_image, 'http') ? $tr->featured_image : asset('storage/' . $tr->featured_image)) : 'https://placehold.co/80x64/e2e8f0/94a3b8?text=S' }}" alt="{{ $tr->title }}" loading="lazy" style="width:100%;height:100%;object-fit:cover;border-radius:4px;">
+                        </a>
+                      </div>
+                      <h6 style="font-size:.8rem;font-weight:700;margin:0 0 3px;line-height:1.35;">
+                        <a href="{{ route('frontend.article', $tr->slug) }}" class="text-dark">{{ $tr->title }}</a>
+                      </h6>
+                      <small class="text-muted">
+                        <i class="fa fa-eye me-1"></i>{{ number_format($tr->views) }}
+                      </small>
+                    </div>
+                  </div>
+                @endforeach
+            @else
+                <p class="text-muted small">Nta makuru ahari.</p>
+            @endif
+          </div>
+        </div>
+
+      </div>
+    </div><!-- /sidebar col -->
+
+  </div>
+</div>
+</x-layout>
