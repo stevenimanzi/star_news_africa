@@ -77,7 +77,7 @@
       <!-- Top Banner Ad (Leaderboard) -->
       <div class="col-12 col-lg-9 d-flex justify-content-center justify-content-lg-end">
         <div class="masthead-campaign w-100" style="max-width: 728px;">
-          <x-ad-space position="masthead" />
+          <x-ad-space position="top-banner" />
         </div>
       </div>
     </div>
@@ -102,7 +102,7 @@
 @endif
 
 <!-- ===== PRIMARY NAVIGATION ===== -->
-<nav id="primary-nav" class="navbar navbar-expand-lg">
+<nav id="primary-nav" class="navbar navbar-expand-lg sticky-top" style="z-index: 1030;">
   <div class="container-xl">
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
