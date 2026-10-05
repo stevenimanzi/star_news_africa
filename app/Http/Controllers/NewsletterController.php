@@ -22,6 +22,6 @@ class NewsletterController extends Controller
             $subscriber->update(['is_active' => true]);
         }
 
-        return response()->json(['success' => true, 'message' => 'Thank you for subscribing to our newsletter!']);
+        return response()->json(['success' => true, 'message' => 'Murakoze kwiyandikisha ku makuru yacu!']);
     }
 }

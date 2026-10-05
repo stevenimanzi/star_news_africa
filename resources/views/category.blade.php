@@ -76,7 +76,13 @@
         <!-- Trending widget -->
         <div class="widget mt-4">
           <div class="widget-header">
-            <i class="fa fa-fire"></i> Izigezweho ubu muri {{ $category->name }}
+            @php
+              // "mu" + category name, eliding a leading U/u (Ubukungu -> mubukungu)
+              $catNameForPhrase = \Illuminate\Support\Str::startsWith($category->name, ['U', 'u'])
+                  ? \Illuminate\Support\Str::lower(\Illuminate\Support\Str::substr($category->name, 1))
+                  : \Illuminate\Support\Str::lower($category->name);
+            @endphp
+            <i class="fa fa-fire"></i> Izigezweho ubu mu{{ $catNameForPhrase }}
           </div>
           <div class="widget-body">
             @if(isset($trendingArticles) && $trendingArticles->count() > 0)
@@ -84,7 +90,7 @@
                   <div class="d-flex align-items-start gap-3 mb-3 pb-3 {{ $ti < count($trendingArticles)-1 ? 'border-bottom' : '' }}">
                     <div class="trending-num {{ $ti < 3 ? 'top' : '' }}">{{ sprintf('%02d', $ti+1) }}</div>
                     <div class="flex-1 min-w-0">
-                      <div class="article-list-img mb-1" style="width:100%;height:60px;">
+                      <div class="article-list-img mb-1" style="width:100%;height:200px;">
                         <a href="{{ route('frontend.article', $tr->slug) }}">
                           <img src="{{ $tr->featured_image ? (str_starts_with($tr->featured_image, 'http') ? $tr->featured_image : asset('storage/' . $tr->featured_image)) : 'https://placehold.co/80x64/e2e8f0/94a3b8?text=S' }}" alt="{{ $tr->title }}" loading="lazy" style="width:100%;height:100%;object-fit:cover;border-radius:4px;">
                         </a>

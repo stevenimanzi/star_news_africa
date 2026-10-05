@@ -11,15 +11,6 @@ class AddAdsSeeder extends Seeder
     {
         $ads = [
             [
-                'title' => 'MTN Rwanda - 4G Internet (Top Banner)',
-                'position' => 'top-banner',
-                'ad_type' => 'image',
-                'image_path' => 'https://placehold.co/728x90/ffcc00/000000?text=MTN+Rwanda+-+Fast+4G+Internet',
-                'link_url' => 'https://mtn.co.rw',
-                'is_active' => true,
-                'start_date' => now(),
-            ],
-            [
                 'title' => 'BK - Bank of Kigali (Sidebar Top)',
                 'position' => 'sidebar-top',
                 'ad_type' => 'image',

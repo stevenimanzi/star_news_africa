@@ -1,11 +1,11 @@
-<x-layout title="Amategeko - Terms of Service">
+<x-layout title="Amategeko - Star News Africa">
 
 <!-- Hero Section -->
 <div class="py-5 bg-white border-bottom">
     <div class="container-xl py-5 text-center">
-        <h1 class="display-3 fw-bold mb-4" style="letter-spacing: -1.5px; color: var(--brand-primary);">Terms of Service</h1>
+        <h1 class="display-3 fw-bold mb-4" style="letter-spacing: -1.5px; color: var(--brand-primary);">Amategeko y'Ikoreshwa</h1>
         <p class="lead mb-0 text-muted mx-auto" style="max-width: 700px; font-size: 1.25rem; line-height: 1.8;">
-            Last Updated: {{ date('F d, Y') }}
+            Byavuguruwe bwa nyuma: {{ date('F d, Y') }}
         </p>
     </div>
 </div>
@@ -14,48 +14,48 @@
     <div class="row justify-content-center">
         <div class="col-lg-8">
             <article class="editorial-content" style="font-size: 1.1rem; line-height: 2; color: #333;">
-                
-                <h3 class="fw-bold mb-4" style="font-family: serif; font-size: 2rem;">1. Terms</h3>
+
+                <h3 class="fw-bold mb-4" style="font-family: serif; font-size: 2rem;">1. Amategeko</h3>
                 <p class="mb-5">
-                    By accessing the website at Star News Africa, you are agreeing to be bound by these terms of service, all applicable laws and regulations, and agree that you are responsible for compliance with any applicable local laws. If you do not agree with any of these terms, you are prohibited from using or accessing this site. The materials contained in this website are protected by applicable copyright and trademark law.
+                    Ukoresheje urubuga rwa Star News Africa, wemeye kubahiriza aya mategeko y'ikoreshwa, amategeko yose ariho, kandi wemeye ko ufite inshingano zo kubahiriza amategeko yaho abarizwa. Niba utemeranya n'ayo mategeko, ntukwiye gukoresha cyangwa kwinjira kuri uru rubuga. Ibikubiye muri uru rubuga birinzwe n'amategeko arengera uburenganzira bw'umuhanzi n'ibimenyetso by'ubucuruzi.
                 </p>
 
-                <h3 class="fw-bold mb-4" style="font-family: serif; font-size: 2rem;">2. Use License</h3>
+                <h3 class="fw-bold mb-4" style="font-family: serif; font-size: 2rem;">2. Uruhushya rwo Gukoresha</h3>
                 <p class="mb-4">
-                    Permission is granted to temporarily download one copy of the materials (information or software) on Star News Africa's website for personal, non-commercial transitory viewing only. This is the grant of a license, not a transfer of title, and under this license you may not:
+                    Uruhushya ruratangwa rwo gukuramo by'agateganyo kopi imwe y'ibikubiye (amakuru cyangwa porogaramu) ku rubuga rwa Star News Africa, ku bw'inyungu bwite, kureba gusa bidafite intego z'ubucuruzi. Uru ni uruhushya, ntabwo ari uguhererekanya ubwenegihugu, kandi muri uru ruhushya ntushobora:
                 </p>
                 <ul class="mb-4" style="line-height: 2;">
-                    <li>Modify or copy the materials;</li>
-                    <li>Use the materials for any commercial purpose, or for any public display (commercial or non-commercial);</li>
-                    <li>Attempt to decompile or reverse engineer any software contained on Star News Africa's website;</li>
-                    <li>Remove any copyright or other proprietary notations from the materials; or</li>
-                    <li>Transfer the materials to another person or "mirror" the materials on any other server.</li>
+                    <li>Guhindura cyangwa gukoporora ibikubiye;</li>
+                    <li>Gukoresha ibikubiye ku bw'intego z'ubucuruzi, cyangwa kubigaragaza mu ruhame (ku bw'ubucuruzi cyangwa atari ubucuruzi);</li>
+                    <li>Kugerageza gusesengura cyangwa guhindura uburyo porogaramu iri ku rubuga rwa Star News Africa yakozwe;</li>
+                    <li>Gukuraho ibimenyetso by'uburenganzira bw'umuhanzi cyangwa ibindi bimenyetso by'ubwite kuri ibyo bikubiye; cyangwa</li>
+                    <li>Kohereza ibyo bikubiye ku wundi muntu cyangwa kubishyira kuri seriveri indi.</li>
                 </ul>
                 <p class="mb-5">
-                    This license shall automatically terminate if you violate any of these restrictions and may be terminated by Star News Africa at any time. Upon terminating your viewing of these materials or upon the termination of this license, you must destroy any downloaded materials in your possession whether in electronic or printed format.
+                    Uru ruhushya ruzahita ruhagarara mu gihe unyuranyije n'ayo mabwiriza, kandi Star News Africa ishobora kururangiza igihe icyo ari cyo cyose. Igihe kurangira kw'uru ruhushya cyangwa kureba ibyo bikubiye birangiye, ugomba gusiba ibyo wakuyemo byose, waba mu buryo bwa mudasobwa cyangwa byanditswe.
                 </p>
 
-                <h3 class="fw-bold mb-4" style="font-family: serif; font-size: 2rem;">3. Disclaimer</h3>
+                <h3 class="fw-bold mb-4" style="font-family: serif; font-size: 2rem;">3. Kwiyegurira Inshingano</h3>
                 <p class="mb-4">
-                    The materials on Star News Africa's website are provided on an 'as is' basis. Star News Africa makes no warranties, expressed or implied, and hereby disclaims and negates all other warranties including, without limitation, implied warranties or conditions of merchantability, fitness for a particular purpose, or non-infringement of intellectual property or other violation of rights.
+                    Ibikubiye ku rubuga rwa Star News Africa bitangwa uko biri. Star News Africa ntabwo itanga ubwishingizi, ku buryo bugaragara cyangwa butagaragara, kandi biyegurira inshingano zose zirimo, hatarobanuwe, ubwishingizi bw'uko ibicuruzwa bikwiye igitego runaka, cyangwa ko ibikubiye bitarenga ku burenganzira bw'abandi.
                 </p>
                 <p class="mb-5">
-                    Further, Star News Africa does not warrant or make any representations concerning the accuracy, likely results, or reliability of the use of the materials on its website or otherwise relating to such materials or on any sites linked to this site.
-                </p>
-
-                <h3 class="fw-bold mb-4" style="font-family: serif; font-size: 2rem;">4. Limitations</h3>
-                <p class="mb-5">
-                    In no event shall Star News Africa or its suppliers be liable for any damages (including, without limitation, damages for loss of data or profit, or due to business interruption) arising out of the use or inability to use the materials on Star News Africa's website, even if Star News Africa or a Star News Africa authorized representative has been notified orally or in writing of the possibility of such damage. Because some jurisdictions do not allow limitations on implied warranties, or limitations of liability for consequential or incidental damages, these limitations may not apply to you.
+                    Byongeye kandi, Star News Africa ntitanga ubwishingizi cyangwa amasezerano ku byerekeye ukuri, ibisubizo bishoboka, cyangwa ukwizerwa kw'ikoreshwa ry'ibikubiye ku rubuga rwayo cyangwa ibindi bijyanye n'ibyo bikubiye cyangwa ku yandi masite ahuza n'uru rubuga.
                 </p>
 
-                <h3 class="fw-bold mb-4" style="font-family: serif; font-size: 2rem;">5. Revisions and Errata</h3>
+                <h3 class="fw-bold mb-4" style="font-family: serif; font-size: 2rem;">4. Imbibi z'Inshingano</h3>
                 <p class="mb-5">
-                    The materials appearing on Star News Africa's website could include technical, typographical, or photographic errors. Star News Africa does not warrant that any of the materials on its website are accurate, complete or current. Star News Africa may make changes to the materials contained on its website at any time without notice. However Star News Africa does not make any commitment to update the materials.
+                    Star News Africa cyangwa abayihaye ibicuruzwa ntibazigera babazwa ku byangijika (harimo, hatarobanuwe, igihombo cy'amakuru cyangwa inyungu, cyangwa kubera guhagarara kw'ubucuruzi) biva ku ikoreshwa cyangwa kudashobora gukoresha ibikubiye ku rubuga rwa Star News Africa, n'ubwo Star News Africa cyangwa uhagarariye Star News Africa yaba yaramenyeshejwe ako kanya cyangwa mu nyandiko amahirwe y'uko ibyo byangijika byashoboka. Kubera ko amategeko amwe adakwirakwiza imbibi z'ubwishingizi butagaragara, izo mbibi zishobora kutakugenda.
+                </p>
+
+                <h3 class="fw-bold mb-4" style="font-family: serif; font-size: 2rem;">5. Ivugurura n'Ikosora</h3>
+                <p class="mb-5">
+                    Ibikubiye ku rubuga rwa Star News Africa bishobora kuba birimo amakosa ya tekiniki, ay'imyandikire, cyangwa ay'amafoto. Star News Africa ntabwo itanga ubwishingizi ko ibikubiye ku rubuga rwayo ari ukuri, byuzuye cyangwa bigezweho. Star News Africa ishobora guhindura ibikubiye ku rubuga rwayo igihe icyo ari cyo cyose nta menyesha. Ariko Star News Africa ntabwo yiyemeza kuvugurura ibyo bikubiye.
                 </p>
 
                 <div class="my-5 pt-4 border-top">
-                    <p class="mb-2 fw-bold" style="font-family: serif; font-size: 1.5rem;">Questions about our Terms?</p>
-                    <p>If you have any questions about these Terms of Service, please <a href="{{ route('frontend.contact') }}" class="text-primary fw-bold text-decoration-none">contact us</a>.</p>
+                    <p class="mb-2 fw-bold" style="font-family: serif; font-size: 1.5rem;">Ufite ibibazo ku Mategeko yacu?</p>
+                    <p>Niba ufite ikibazo ku byerekeye aya Mategeko y'Ikoreshwa, <a href="{{ route('frontend.contact') }}" class="text-primary fw-bold text-decoration-none">twandikire</a>.</p>
                 </div>
 
             </article>

@@ -79,7 +79,7 @@ class TrendingNewsSeeder extends Seeder
                     ['title' => 'Umwiherero w\'Abayobozi Bakuru b\'Igihugu watangiye i Gabiro', 'is_breaking' => true],
                 ]
             ],
-            'Ubuhanzi' => [
+            'Imyidagaduro' => [
                 'image' => 'banners/ubuhanzi_banner_1789335529066.jpg',
                 'articles' => [
                     ['title' => 'Igitaramo gikomeye cya Kigali Fiesta kizitabirwa n\'abahanzi bakomeye (Trending)', 'is_breaking' => true],

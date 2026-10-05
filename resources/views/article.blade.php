@@ -20,7 +20,7 @@
         <!-- Breadcrumb -->
         <nav aria-label="breadcrumb" class="mb-3">
           <ol class="breadcrumb mb-0" style="font-size:12.5px;">
-            <li class="breadcrumb-item"><a href="{{ route('frontend.index') }}"><i class="fa fa-home me-1"></i>Ikaze</a></li>
+            <li class="breadcrumb-item"><a href="{{ route('frontend.index') }}"><i class="fa fa-home me-1"></i>Ahabanza</a></li>
             @if($article->category)
             <li class="breadcrumb-item">
               <a href="{{ route('frontend.category', $article->category->slug) }}" style="color:{{ $article->category->color }}">
@@ -41,13 +41,12 @@
         <header class="article-header">
           @if($article->category)
           <a href="{{ route('frontend.category', $article->category->slug) }}" class="category-badge mb-2" style="background:{{ $article->category->color }}">
-            <i class="fa {{ $article->category->icon }}"></i>
             {{ $article->category->name }}
           </a>
           @endif
           
           @if ($article->is_breaking)
-            <span class="badge-breaking ms-2">Breaking News</span>
+            <span class="badge-breaking ms-2">Amakuru Ihuse</span>
           @endif
 
           <h1 class="article-title">{{ $article->title }}</h1>
@@ -67,7 +66,7 @@
             </span>
             <span><i class="fa fa-calendar-alt"></i> {{ $article->published_at ? $article->published_at->format('d/m/Y') : $article->created_at->format('d/m/Y') }}</span>
             <span><i class="fa fa-eye"></i> {{ number_format($article->views) }} abasomyi</span>
-            <span class="ms-2"><i class="fa fa-clock text-muted"></i> ⏱️ {{ $article->reading_time }} min read</span>
+            <span class="ms-2"><i class="fa fa-clock text-muted"></i> ⏱️ {{ $article->reading_time }} min z'usoma</span>
           </div>
         </header>
 
@@ -87,16 +86,32 @@
           {!! $article->content !!}
         </div>
 
+        <!-- Additional Images Gallery -->
+        @if($article->images->isNotEmpty())
+        <div class="article-gallery mb-4">
+          <h6 class="fw-bold mb-3"><i class="fa fa-images me-2 text-primary"></i>Andi Mafoto</h6>
+          <div class="row g-3">
+            @foreach($article->images as $image)
+            <div class="col-6 col-md-4">
+              <a href="{{ asset('storage/' . $image->image_path) }}" target="_blank" rel="noopener" class="article-gallery-item d-block rounded overflow-hidden">
+                <img src="{{ asset('storage/' . $image->image_path) }}" alt="{{ $article->title }}" loading="lazy">
+              </a>
+            </div>
+            @endforeach
+          </div>
+        </div>
+        @endif
+
         <!-- Mid-article Ad -->
         <x-ad-space position="mid-article" />
 
         <div class="d-flex align-items-center gap-3 flex-wrap py-4 border-top border-bottom mb-4">
-          <button id="like-btn" class="btn {{ $userLiked ? 'btn-danger text-white' : 'btn-light' }} shadow-sm" style="border-radius:20px; font-weight:600;" onclick="toggleLike({{ $article->id }})">
-            <i class="fa fa-heart {{ $userLiked ? 'text-white' : 'text-secondary' }} me-2" id="like-icon"></i> <span id="like-text">Like</span> (<span id="likes-count">{{ $likesCount }}</span>)
+          <button id="like-btn" class="btn {{ $userLiked ? 'btn-danger text-white' : 'btn-light' }} shadow-sm" style="border-radius:20px; font-weight:600;" onclick="toggleLike({{ $article->id }})" aria-label="Kunda iyi nkuru">
+            <i class="fa fa-heart {{ $userLiked ? 'text-white' : 'text-secondary' }} me-2" id="like-icon"></i><span id="likes-count">{{ $likesCount }}</span>
           </button>
-          
+
           <button id="bookmark-btn" class="btn {{ $userBookmarked ? 'btn-primary text-white' : 'btn-light' }} shadow-sm" style="border-radius:20px; font-weight:600;" onclick="toggleBookmark({{ $article->id }})">
-            <i class="fa fa-bookmark {{ $userBookmarked ? 'text-white' : 'text-secondary' }} me-2" id="bookmark-icon"></i> <span id="bookmark-text">{{ $userBookmarked ? 'Saved' : 'Save for Later' }}</span>
+            <i class="fa fa-bookmark {{ $userBookmarked ? 'text-white' : 'text-secondary' }} me-2" id="bookmark-icon"></i> <span id="bookmark-text">{{ $userBookmarked ? 'Byabitswe' : 'Bika Usome Nyuma' }}</span>
           </button>
 
           <div class="ms-auto d-flex gap-2">
@@ -115,14 +130,14 @@
         <!-- ======================== COMMENTS SECTION ======================== -->
         <section class="comments-section border-top pt-4">
           <div class="d-flex align-items-center mb-4">
-            <h5 class="fw-bold mb-0 me-3"><span id="comments-count">{{ $article->comments->count() }}</span> Comments</h5>
-            <button type="button" class="btn btn-light rounded-circle" id="toggle-comments-btn" title="View Comments" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+            <h5 class="fw-bold mb-0 me-3"><span id="comments-count">{{ $article->comments->count() }}</span> Ibitekerezo</h5>
+            <button type="button" class="btn btn-light rounded-circle" id="toggle-comments-btn" title="Reba Ibitekerezo" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
               <i class="fa fa-chevron-down" id="toggle-comments-icon"></i>
             </button>
           </div>
-          
+
           <div id="comments-wrapper" style="display: none;">
-            
+
             <!-- Modern Comment Input -->
             <div class="d-flex mb-5">
               <div class="me-3">
@@ -132,16 +147,16 @@
               </div>
               <div class="flex-grow-1">
                 <form id="comment-form" onsubmit="submitComment(event, {{ $article->id }})">
-                  <input type="text" id="comment_content" class="form-control border-0 border-bottom border-secondary bg-transparent shadow-none px-0 mb-2 rounded-0" placeholder="Add a comment..." required style="resize: none;">
-                  
+                  <input type="text" id="comment_content" class="form-control border-0 border-bottom border-secondary bg-transparent shadow-none px-0 mb-2 rounded-0" placeholder="Andika icyo utekereza..." required style="resize: none;">
+
                   <div id="comment-actions" class="d-none justify-content-between align-items-center mt-2">
                     <div class="d-flex gap-2">
-                      <input type="text" id="guest_name" class="form-control form-control-sm border-0 border-bottom border-secondary bg-transparent shadow-none rounded-0 px-0" placeholder="Your Name" required style="max-width: 150px;">
-                      <input type="email" id="guest_email" class="form-control form-control-sm border-0 border-bottom border-secondary bg-transparent shadow-none rounded-0 px-0" placeholder="Your Email" required style="max-width: 150px;">
+                      <input type="text" id="guest_name" class="form-control form-control-sm border-0 border-bottom border-secondary bg-transparent shadow-none rounded-0 px-0" placeholder="Amazina yawe" required style="max-width: 150px;">
+                      <input type="email" id="guest_email" class="form-control form-control-sm border-0 border-bottom border-secondary bg-transparent shadow-none rounded-0 px-0" placeholder="Imeyili yawe" required style="max-width: 150px;">
                     </div>
                     <div class="d-flex gap-2">
-                      <button type="button" class="btn btn-sm btn-light rounded-pill fw-bold px-3" id="cancel-comment-btn">Cancel</button>
-                      <button type="submit" id="submit-btn" class="btn btn-sm btn-primary rounded-pill fw-bold px-3">Comment</button>
+                      <button type="button" class="btn btn-sm btn-light rounded-pill fw-bold px-3" id="cancel-comment-btn">Kureka</button>
+                      <button type="submit" id="submit-btn" class="btn btn-sm btn-primary rounded-pill fw-bold px-3">Ohereza</button>
                     </div>
                   </div>
                 </form>
@@ -152,7 +167,7 @@
             <div id="comments-container">
               @if ($article->comments->isEmpty())
                 <p class="text-muted py-3" id="no-comments-msg" style="font-size:14px;">
-                  No comments yet. Be the first to comment.
+                  Nta gitekerezo kirasohoka. Ba uwa mbere gutanga igitekerezo.
                 </p>
               @else
                 @foreach ($article->comments as $cm)
@@ -197,7 +212,7 @@
                   <div class="d-flex align-items-start gap-3 mb-3 pb-3 {{ $ti < count($trendingArticles)-1 ? 'border-bottom' : '' }}">
                     <div class="trending-num {{ $ti < 3 ? 'top' : '' }}">{{ sprintf('%02d', $ti+1) }}</div>
                     <div class="flex-1 min-w-0">
-                      <div class="article-list-img mb-1" style="width:100%;height:60px;">
+                      <div class="article-list-img mb-1" style="width:100%;height:200px;">
                         <a href="{{ route('frontend.article', $tr->slug) }}">
                           <img src="{{ $tr->featured_image ? (str_starts_with($tr->featured_image, 'http') ? $tr->featured_image : asset('storage/' . $tr->featured_image)) : 'https://placehold.co/80x64/e2e8f0/94a3b8?text=S' }}" alt="{{ $tr->title }}" loading="lazy" style="width:100%;height:100%;object-fit:cover;border-radius:4px;">
                         </a>
@@ -315,20 +330,22 @@ function toggleBookmark(id) {
                 btn.classList.add('btn-primary', 'text-white');
                 icon.classList.remove('text-secondary');
                 icon.classList.add('text-white');
-                text.innerText = 'Saved';
+                text.innerText = 'Byabitswe';
             } else {
                 btn.classList.add('btn-light');
                 btn.classList.remove('btn-primary', 'text-white');
                 icon.classList.add('text-secondary');
                 icon.classList.remove('text-white');
-                text.innerText = 'Save for Later';
+                text.innerText = 'Bika Usome Nyuma';
             }
-        } else {
-            alert(data.message);
+        } else if (typeof showToast === 'function') {
+            showToast(data.message || 'Ntibyashoboye kubika iyi nkuru.', 'error');
         }
     })
     .catch(error => {
-        alert('An error occurred.');
+        if (typeof showToast === 'function') {
+            showToast('Habaye ikosa. Ongera ugerageze.', 'error');
+        }
     });
 }
 
@@ -336,7 +353,7 @@ function submitComment(e, articleId) {
     e.preventDefault();
     const btn = document.getElementById('submit-btn');
     btn.disabled = true;
-    btn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Submitting...';
+    btn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Kohereza...';
 
     const data = {
         guest_name: document.getElementById('guest_name').value,
@@ -374,7 +391,7 @@ function submitComment(e, articleId) {
                   <div class="flex-grow-1">
                     <div class="d-flex align-items-center mb-1">
                       <span class="fw-bold text-dark me-2" style="font-size: 14px;">${data.comment.guest_name}</span>
-                      <span class="badge bg-warning text-dark" style="font-size: 10px;">Pending Review</span>
+                      <span class="badge bg-warning text-dark" style="font-size: 10px;">Kiracyegenzurwa</span>
                     </div>
                     <p class="mb-0 text-dark" style="font-size: 14.5px; line-height: 1.6;">${data.comment.content.replace(/\n/g, '<br>')}</p>
                   </div>
@@ -389,13 +406,13 @@ function submitComment(e, articleId) {
             document.getElementById('comment-actions').classList.add('d-none');
             document.getElementById('comment-actions').classList.remove('d-flex');
             
-            btn.innerHTML = 'Comment';
+            btn.innerHTML = 'Ohereza';
         }
     })
     .catch(error => console.error('Error:', error))
     .finally(() => {
         btn.disabled = false;
-        btn.innerHTML = 'Comment';
+        btn.innerHTML = 'Ohereza';
     });
 }
 </script>

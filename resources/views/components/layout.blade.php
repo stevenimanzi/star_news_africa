@@ -4,6 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="csrf-token" content="{{ csrf_token() }}">
+<!-- Stops Chrome/Edge's OWN native "translate this page?" bar from
+     appearing - that browser-chrome UI is separate from, and cannot be
+     hidden by, any CSS/JS on the page. Our own controlled Google
+     Translate widget below is unaffected by this and keeps working. -->
+<meta name="google" content="notranslate">
 <x-seo />
 
 <!-- Favicon -->
@@ -30,10 +35,18 @@
   <div class="container-xl">
     <div class="d-flex justify-content-between align-items-stretch" style="min-height: 38px;">
       <div class="top-bar-left d-flex align-items-center gap-3 h-100">
+        <a href="{{ url('/') }}" class="top-bar-logo d-flex align-items-center" aria-label="Star News Africa - Home">
+          <img src="{{ asset('images/logo.png') }}" alt="Star News Africa" class="top-bar-logo-img">
+        </a>
+        <span class="top-bar-divider d-none d-sm-block"></span>
         <span class="d-flex align-items-center"><i class="fa fa-calendar-alt me-2"></i>{{ date('d/m/Y') }}</span>
         <span class="d-none d-md-flex align-items-center"><i class="fa fa-clock me-2"></i><span id="live-clock"></span></span>
       </div>
       <div class="top-bar-right d-flex align-items-center gap-2 h-100">
+        <a href="{{ route('frontend.bookmarks') }}" class="top-bar-saved d-flex align-items-center {{ request()->routeIs('frontend.bookmarks') ? 'active' : '' }}" aria-label="Amakuru Yabitswe">
+          <i class="fa fa-bookmark me-1"></i><span class="d-none d-md-inline">Yabitswe</span>
+        </a>
+        <span class="top-bar-divider d-none d-md-block"></span>
         <a href="#" target="_blank" rel="noopener" class="social-icon" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
         <a href="#" target="_blank" rel="noopener" class="social-icon" aria-label="X / Twitter"><i class="fab fa-x-twitter"></i></a>
         <a href="#" target="_blank" rel="noopener" class="social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
@@ -42,7 +55,7 @@
         <!-- Language Switcher -->
         <div class="dropdown d-inline-block ms-3">
             <a href="#" class="dropdown-toggle text-white text-decoration-none" data-bs-toggle="dropdown">
-                <i class="fa fa-globe me-1"></i>Language
+                <i class="fa fa-globe me-1"></i>Ururimi
             </a>
             <ul class="dropdown-menu dropdown-menu-end shadow-sm" style="min-width: 120px;">
                 <li><a class="dropdown-item" href="#" onclick="translatePage('en'); return false;">English</a></li>
@@ -63,27 +76,6 @@
   </div>
 </div>
 
-<!-- ===== MASTHEAD ===== -->
-<header id="masthead" class="bg-white py-3 border-bottom shadow-sm">
-  <div class="container-xl">
-    <div class="row align-items-center">
-      <!-- Logo Section -->
-      <div class="col-12 col-lg-3 text-center text-lg-start mb-3 mb-lg-0">
-        <a href="{{ url('/') }}" class="site-logo d-inline-block text-decoration-none">
-          <img src="{{ asset('images/logo.png') }}" alt="Star News Africa" style="height: 65px; object-fit: contain;">
-        </a>
-      </div>
-      
-      <!-- Top Banner Ad (Leaderboard) -->
-      <div class="col-12 col-lg-9 d-flex justify-content-center justify-content-lg-end">
-        <div class="masthead-campaign w-100" style="max-width: 728px;">
-          <x-ad-space position="top-banner" />
-        </div>
-      </div>
-    </div>
-  </div>
-</header>
-
 @php
     $breakingNews = \App\Models\Article::where('is_breaking', true)->where('status', 'published')->latest()->first();
 @endphp
@@ -92,7 +84,7 @@
 <div id="breaking-bar">
   <div class="container-xl">
     <div class="d-flex align-items-center">
-      <span class="breaking-label"><i class="fa fa-bolt me-1"></i>Breaking News</span>
+      <span class="breaking-label"><i class="fa fa-bolt me-1"></i>Amakuru Ihuse</span>
       <div class="ticker-wrap">
         <div class="ticker-content"><a href="{{ route('frontend.article', $breakingNews->slug) }}" class="text-white text-decoration-none">{{ $breakingNews->title }}</a></div>
       </div>
@@ -104,6 +96,9 @@
 <!-- ===== PRIMARY NAVIGATION ===== -->
 <nav id="primary-nav" class="navbar navbar-expand-lg sticky-top" style="z-index: 1030;">
   <div class="container-xl">
+    <a href="{{ url('/') }}" class="nav-brand" aria-label="Star News Africa - Home">
+      <img src="{{ asset('images/logo.png') }}" alt="Star News Africa" class="nav-brand-img">
+    </a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
@@ -111,25 +106,45 @@
       <ul class="navbar-nav me-auto">
         <li class="nav-item">
           <a class="nav-link {{ request()->routeIs('frontend.index') ? 'active' : '' }}" href="{{ route('frontend.index') }}">
-            <i class="fa fa-home me-1"></i>Ikaze
+            Ahabanza
           </a>
         </li>
         @if(isset($navCategories))
-          @foreach($navCategories as $cat)
+          @php $primaryCats = $navCategories->take(9); $moreCats = $navCategories->skip(9); @endphp
+          @foreach($primaryCats as $cat)
           <li class="nav-item">
             <a class="nav-link {{ request()->is('category/'.$cat->slug) ? 'active' : '' }}" href="{{ route('frontend.category', $cat->slug) }}" style="--cat-color: {{ $cat->color }}">
-              <i class="fa {{ $cat->icon }} me-1"></i>{{ $cat->name }}
+              {{ $cat->name }}
             </a>
           </li>
           @endforeach
+          @if($moreCats->isNotEmpty())
+          <li class="nav-item dropdown nav-item-more">
+            <a class="nav-link dropdown-toggle {{ $moreCats->contains(fn($c) => request()->is('category/'.$c->slug)) ? 'active' : '' }}" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Izindi
+            </a>
+            <ul class="dropdown-menu shadow-sm">
+              @foreach($moreCats as $cat)
+              <li>
+                <a class="dropdown-item {{ request()->is('category/'.$cat->slug) ? 'active' : '' }}" href="{{ route('frontend.category', $cat->slug) }}" style="border-left: 3px solid {{ $cat->color }};">
+                  {{ $cat->name }}
+                </a>
+              </li>
+              @endforeach
+            </ul>
+          </li>
+          @endif
         @endif
       </ul>
-      
-      <!-- Advertise Button -->
-      <div class="d-none d-lg-flex align-items-center ms-3">
-        <a href="{{ route('frontend.advertise') }}" class="btn btn-sm text-white rounded-pill px-4 py-2 fw-bold btn-advertise" style="background-color: var(--accent); box-shadow: 0 4px 14px rgba(230, 57, 70, 0.3);">
-          <i class="fa fa-bullhorn me-1"></i> Saba kwamamaza hano
-        </a>
+
+      <!-- Global Search -->
+      <div class="nav-search-wrap ms-lg-3" id="navSearchWrap">
+        <form class="nav-search" role="search" autocomplete="off" action="{{ route('frontend.search') }}" method="GET" onsubmit="return onNavSearchSubmit(event)">
+          <i class="fa fa-search nav-search-icon"></i>
+          <input type="text" name="q" id="navSearchInput" class="nav-search-input" placeholder="Shakisha amakuru..." oninput="onNavSearchInput()" onfocus="onNavSearchInput()">
+          <button type="submit" class="nav-search-submit" aria-label="Shakisha"><i class="fa fa-arrow-right"></i></button>
+        </form>
+        <div id="navSearchResults" class="nav-search-results"></div>
       </div>
     </div>
   </div>
@@ -144,12 +159,12 @@
 <footer id="site-footer">
   <div class="footer-top">
     <div class="container-xl">
-      <div class="row gy-4">
+      <div class="row gy-4 g-lg-5">
 
         <!-- Brand column -->
         <div class="col-lg-3 col-md-6">
           <div class="footer-brand mb-3">
-            <span class="logo-name">Star News Africa</span>
+            <img src="{{ asset('images/logo.png') }}" alt="Star News Africa" class="footer-logo-img">
           </div>
           <p class="footer-about">Amakuru y'ukuri buri gihe. Tubagezaho amakuru y'isi yose hano akiri umwimerere.</p>
           <div class="social-links mt-3">
@@ -161,13 +176,13 @@
         </div>
 
         <!-- Categories -->
-        <div class="col-lg-2 col-md-6">
+        <div class="col-lg-3 col-md-6">
           <h5 class="footer-heading"><i class="fa fa-th-list me-2"></i>Inzego</h5>
-          <ul class="footer-links">
+          <ul class="footer-links footer-links-cols">
             @if(isset($navCategories))
               @foreach($navCategories as $cat)
               <li>
-                <a href="{{ route('frontend.category', $cat->slug) }}"><i class="fa {{ $cat->icon }} me-2" style="color:{{ $cat->color }}"></i>{{ $cat->name }}</a>
+                <a href="{{ route('frontend.category', $cat->slug) }}">{{ $cat->name }}</a>
               </li>
               @endforeach
             @endif
@@ -178,24 +193,25 @@
         <div class="col-lg-2 col-md-6">
           <h5 class="footer-heading"><i class="fa fa-link me-2"></i>Igenamigambi</h5>
           <ul class="footer-links">
-            <li><a href="{{ route('frontend.about') }}"><i class="fa fa-info-circle me-2"></i>Abo Turi Bo</a></li>
-            <li><a href="{{ route('frontend.contact') }}"><i class="fa fa-phone me-2"></i>Twandikire</a></li>
-            <li><a href="{{ route('frontend.advertise') }}"><i class="fa fa-ad me-2"></i>Amatangazo</a></li>
-            <li><a href="{{ route('frontend.privacy') }}"><i class="fa fa-shield-alt me-2"></i>Amabwiriza</a></li>
-            <li><a href="{{ route('frontend.terms') }}"><i class="fa fa-file-contract me-2"></i>Amategeko</a></li>
-            <li><a href="{{ route('login') }}"><i class="fa fa-lock me-2"></i>Login</a></li>
+            <li><a href="{{ route('frontend.about') }}">Abo Turi Bo</a></li>
+            <li><a href="{{ route('frontend.contact') }}">Twandikire</a></li>
+            <li><a href="{{ route('frontend.advertise') }}">Amatangazo</a></li>
+            <li><a href="{{ route('frontend.privacy') }}">Amabwiriza</a></li>
+            <li><a href="{{ route('frontend.terms') }}">Amategeko</a></li>
+            <li><a href="{{ route('login') }}">Kwinjira</a></li>
           </ul>
         </div>
 
         <!-- Newsletter -->
-        <div class="col-lg-5 col-md-6">
-          <h5 class="footer-heading"><i class="fa fa-envelope me-2"></i>Newsletter</h5>
-          <p class="text-white small mb-3">Enter your email to receive daily news updates.</p>
-          <form onsubmit="submitFooterNewsletter(event)">
-            <div class="input-group mb-2">
-              <input type="email" id="footerNewsletterEmail" class="form-control" placeholder="email@example.com" required>
-              <button class="btn btn-primary" id="footerNewsletterBtn" type="submit"><i class="fa fa-paper-plane me-1"></i>Subscribe</button>
-            </div>
+        <div class="col-lg-4 col-md-6">
+          <h5 class="footer-heading"><i class="fa fa-envelope me-2"></i>Amakuru ku Imeyili</h5>
+          <p class="text-white small mb-3">Andika imeyili yawe kugira ngo uhabwe amakuru buri munsi.</p>
+          <form class="footer-newsletter-form" onsubmit="submitFooterNewsletter(event)">
+            <i class="fa fa-envelope footer-newsletter-icon"></i>
+            <input type="email" id="footerNewsletterEmail" class="footer-newsletter-input" placeholder="imeyili@urugero.com" required>
+            <button class="footer-newsletter-submit" id="footerNewsletterBtn" type="submit" aria-label="Iyandikishe">
+              <i class="fa fa-paper-plane"></i>
+            </button>
           </form>
           <div id="footerNewsletterMessage" style="display: none;" class="small mt-2"></div>
         </div>
@@ -207,8 +223,8 @@
   <div class="footer-bottom">
     <div class="container-xl">
       <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
-        <p class="mb-0">&copy; {{ date('Y') }} Star News Africa | Powered by IMANZI Labs.</p>
-        <p class="mb-0 d-none d-md-block">Designed & Developed by Steven IMANZI</p>
+        <p class="mb-0">&copy; {{ date('Y') }} Star News Africa | Yakozwe na IMANZI Labs.</p>
+        <p class="mb-0 d-none d-md-block">Yateguwe kandi Yakozwe na Steven IMANZI</p>
         <p class="mb-0"><a href="#" id="scrollTop"><i class="fa fa-arrow-up me-1"></i>Subira Hejuru</a></p>
       </div>
     </div>
@@ -221,13 +237,102 @@ function googleTranslateElementInit() {
   new google.translate.TranslateElement({pageLanguage: 'rw', autoDisplay: false}, 'google_translate_element');
 }
 
-function translatePage(langCode) {
-    var selectField = document.querySelector('select.goog-te-combo');
-    if (selectField) {
-        selectField.value = langCode;
-        selectField.dispatchEvent(new Event('change'));
+// We drive the hidden Google Translate <select> directly (rather than
+// relying on the widget's own "googtrans" cookie auto-detection, which
+// isn't reliably picked up on init) and remember the visitor's choice
+// ourselves so it re-applies on every subsequent page load.
+//
+// Restoring the original text can't be done by re-selecting a blank
+// value on the same page - Google's own change handler just snaps the
+// <select> back to whatever language is currently active. The only
+// reliable revert is a fresh page load with no saved language, so every
+// switch (including back to Kinyarwanda) goes through a reload.
+function clearGoogleCookie() {
+    var domain = location.hostname;
+    var expired = 'expires=Thu, 01 Jan 1970 00:00:00 UTC;';
+    document.cookie = 'googtrans=; ' + expired + ' path=/;';
+    document.cookie = 'googtrans=; ' + expired + ' path=/; domain=' + domain + ';';
+}
+
+function setSavedLanguage(langCode) {
+    var expired = 'expires=Thu, 01 Jan 1970 00:00:00 UTC;';
+    if (!langCode || langCode === 'rw') {
+        document.cookie = 'site_lang=; ' + expired + ' path=/;';
+    } else {
+        document.cookie = 'site_lang=' + langCode + '; path=/; max-age=31536000;';
     }
 }
+
+function getSavedLanguage() {
+    var match = document.cookie.match(/(?:^|;\s*)site_lang=([^;]*)/);
+    return match ? decodeURIComponent(match[1]) : null;
+}
+
+// Polls for the widget's <select> to be ready (it loads asynchronously)
+// before applying a target language.
+function applyGoogleTranslate(targetLang, attempt) {
+    attempt = attempt || 0;
+    var selectField = document.querySelector('select.goog-te-combo');
+    if (selectField && selectField.options && selectField.options.length > 1) {
+        if (selectField.value !== targetLang) {
+            selectField.value = targetLang;
+            selectField.dispatchEvent(new Event('change'));
+        }
+        return true;
+    }
+    if (attempt < 40) { // keep trying for ~10s while the widget boots
+        setTimeout(function () { applyGoogleTranslate(targetLang, attempt + 1); }, 250);
+    }
+    return false;
+}
+
+function translatePage(langCode) {
+    setSavedLanguage(langCode);
+    clearGoogleCookie();
+    location.reload();
+}
+
+// Re-apply a previously chosen language on every page load so it
+// persists as the visitor moves around the site.
+document.addEventListener('DOMContentLoaded', function () {
+    var saved = getSavedLanguage();
+    if (saved) {
+        applyGoogleTranslate(saved);
+    }
+});
+
+// Belt-and-braces: Google's widget can re-insert/re-show its banner and
+// nudge body/html positioning after our CSS already hid it once. Keep
+// forcing it back out of sight so the widget never becomes visible.
+// (Scoped narrowly - not a full-subtree observer - so it doesn't fire on
+// every unrelated DOM change on the page, e.g. the live clock or search box.)
+(function watchGoogleTranslateChrome() {
+    function hideBannerFrames() {
+        document.querySelectorAll('.goog-te-banner-frame, .goog-te-balloon-frame, #goog-gt-tt, .goog-tooltip')
+            .forEach(function (el) { el.style.display = 'none'; el.style.visibility = 'hidden'; });
+    }
+    function resetBodyOffset() {
+        if (document.body && document.body.style.top && document.body.style.top !== '0px') {
+            document.body.style.top = '0px';
+        }
+        if (document.documentElement.style.marginTop && document.documentElement.style.marginTop !== '0px') {
+            document.documentElement.style.marginTop = '0px';
+        }
+    }
+
+    hideBannerFrames();
+    resetBodyOffset();
+
+    new MutationObserver(resetBodyOffset)
+        .observe(document.body, { attributes: true, attributeFilter: ['style', 'class'] });
+
+    // Catches the banner iframe Google inserts as a top-level sibling.
+    new MutationObserver(function () { hideBannerFrames(); resetBodyOffset(); })
+        .observe(document.documentElement, { childList: true });
+
+    // Cheap periodic safety net for anything the observers miss.
+    setInterval(hideBannerFrames, 1500);
+})();
 
 function submitFooterNewsletter(e) {
     e.preventDefault();
@@ -236,8 +341,8 @@ function submitFooterNewsletter(e) {
     const email = document.getElementById('footerNewsletterEmail').value;
     
     btn.disabled = true;
-    btn.innerHTML = '<i class="fa fa-spinner fa-spin me-1"></i>Wait...';
-    
+    btn.innerHTML = '<i class="fa fa-spinner fa-spin"></i>';
+
     fetch('{{ route('frontend.subscribe') }}', {
         method: 'POST',
         headers: {
@@ -256,40 +361,48 @@ function submitFooterNewsletter(e) {
             document.getElementById('footerNewsletterEmail').value = '';
         } else {
             msg.className = 'small mt-2 text-danger fw-bold';
-            msg.innerHTML = '<i class="fa fa-exclamation-circle"></i> ' + (data.message || 'Error subscribing.');
+            msg.innerHTML = '<i class="fa fa-exclamation-circle"></i> ' + (data.message || 'Habaye ikosa mu kwiyandikisha.');
         }
     })
     .catch(error => {
         msg.style.display = 'block';
         msg.className = 'small mt-2 text-danger fw-bold';
-        msg.innerHTML = '<i class="fa fa-exclamation-circle"></i> An error occurred.';
+        msg.innerHTML = '<i class="fa fa-exclamation-circle"></i> Habaye ikosa.';
     })
     .finally(() => {
         btn.disabled = false;
-        btn.innerHTML = '<i class="fa fa-paper-plane me-1"></i>Subscribe';
+        btn.innerHTML = '<i class="fa fa-paper-plane"></i>';
     });
 }
 </script>
 <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 
 <style>
-/* Hide the Google Translate Top Bar and Tooltips */
-.goog-te-banner-frame.skiptranslate, .goog-te-gadget-icon {
+/* Completely hide every trace of the Google Translate widget: the top
+   banner, its balloon/tooltip popups, the highlighted-text styling it
+   applies to translated words, and the little gadget icon - so the
+   translation looks like a native feature of the site. */
+.goog-te-banner-frame,
+.goog-te-banner-frame.skiptranslate,
+.goog-te-balloon-frame,
+.goog-te-gadget-icon,
+.goog-te-gadget-simple,
+.goog-te-menu-frame,
+#goog-gt-tt,
+.goog-tooltip,
+.goog-tooltip:hover,
+.goog-text-highlight {
     display: none !important;
+    visibility: hidden !important;
+    height: 0 !important;
+    position: absolute !important;
+    top: -9999px !important;
+    background: transparent !important;
+    box-shadow: none !important;
 }
-body {
-    top: 0px !important; 
-}
-#goog-gt-tt {
-    display: none !important;
+html, html body {
     top: 0px !important;
-}
-.goog-tooltip skiptranslate {
-    display: none !important;
-    top: 0px !important;
-}
-.goog-tooltip:hover {
-    display: none !important;
+    margin-top: 0px !important;
 }
 </style>
 

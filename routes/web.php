@@ -10,16 +10,18 @@ Route::get('/category/{slug}', [FrontendController::class, 'category'])->name('f
 Route::get('/article/{slug}', [FrontendController::class, 'article'])->name('frontend.article');
 Route::get('/author/{id}', [FrontendController::class, 'author'])->name('frontend.author');
 
+// Global site search
+Route::get('/search', [FrontendController::class, 'search'])->name('frontend.search');
+Route::get('/search/ajax', [FrontendController::class, 'ajaxSearch'])->name('frontend.search.ajax');
+
 // Interactions
 Route::post('/subscribe', [\App\Http\Controllers\NewsletterController::class, 'store'])->name('frontend.subscribe');
 Route::post('/article/{id}/like', [FrontendController::class, 'like'])->name('frontend.like');
 Route::post('/article/{id}/bookmark', [FrontendController::class, 'bookmark'])->name('frontend.bookmark');
 Route::post('/article/{id}/comment', [FrontendController::class, 'comment'])->name('frontend.comment');
 
-// User Dashboard Routes
-Route::middleware('auth')->group(function () {
-    Route::get('/bookmarks', [FrontendController::class, 'bookmarks'])->name('frontend.bookmarks');
-});
+// Saved articles - open to guests too, tracked via a browser cookie
+Route::get('/bookmarks', [FrontendController::class, 'bookmarks'])->name('frontend.bookmarks');
 
 // Static Pages
 Route::view('/about', 'pages.about')->name('frontend.about');

@@ -33,13 +33,14 @@ class ArticleController extends Controller
             'title' => 'required|max:300',
             'content' => 'required',
             'category_id' => 'required|exists:categories,id',
-            'image' => 'nullable|image|max:2048'
+            'image' => 'nullable|image|max:2048',
+            'gallery_images.*' => 'nullable|image|max:2048',
         ]);
 
-        $data = $request->except(['image', 'is_published']);
+        $data = $request->except(['image', 'is_published', 'gallery_images']);
         $data['slug'] = \Illuminate\Support\Str::slug($request->title) . '-' . time();
         $data['user_id'] = auth()->id() ?? \App\Models\User::first()->id; // Fallback for seeding
-        
+
         if (auth()->check() && auth()->user()->isAdmin()) {
             $data['status'] = $request->input('is_published') ? 'published' : 'draft';
             $data['is_featured'] = $request->has('is_featured');
@@ -56,7 +57,17 @@ class ArticleController extends Controller
             $data['featured_image'] = $request->file('image')->store('articles', 'public');
         }
 
-        \App\Models\Article::create($data);
+        $article = \App\Models\Article::create($data);
+
+        if ($request->hasFile('gallery_images')) {
+            foreach ($request->file('gallery_images') as $i => $file) {
+                \App\Models\ArticleImage::create([
+                    'article_id' => $article->id,
+                    'image_path' => $file->store('articles/gallery', 'public'),
+                    'sort_order' => $i,
+                ]);
+            }
+        }
 
         return redirect()->route('admin.articles.index')->with('success', 'Article created successfully.');
     }
@@ -68,6 +79,7 @@ class ArticleController extends Controller
         }
 
         $categories = \App\Models\Category::all();
+        $article->load('images');
         return view('admin.articles.edit', compact('article', 'categories'));
     }
 
@@ -77,15 +89,16 @@ class ArticleController extends Controller
             'title' => 'required|max:300',
             'content' => 'required',
             'category_id' => 'required|exists:categories,id',
-            'image' => 'nullable|image|max:2048'
+            'image' => 'nullable|image|max:2048',
+            'gallery_images.*' => 'nullable|image|max:2048',
         ]);
 
         if (auth()->check() && auth()->user()->isAuthor() && $article->user_id !== auth()->id()) {
             abort(403, 'Unauthorized action.');
         }
 
-        $data = $request->except(['image', 'is_published']);
-        
+        $data = $request->except(['image', 'is_published', 'gallery_images', 'remove_images']);
+
         if (auth()->check() && auth()->user()->isAdmin()) {
             $data['status'] = $request->input('is_published') ? 'published' : 'draft';
             $data['is_featured'] = $request->has('is_featured');
@@ -103,6 +116,28 @@ class ArticleController extends Controller
         }
 
         $article->update($data);
+
+        if ($request->filled('remove_images')) {
+            $imagesToRemove = \App\Models\ArticleImage::where('article_id', $article->id)
+                ->whereIn('id', $request->input('remove_images'))
+                ->get();
+
+            foreach ($imagesToRemove as $image) {
+                \Illuminate\Support\Facades\Storage::disk('public')->delete($image->image_path);
+                $image->delete();
+            }
+        }
+
+        if ($request->hasFile('gallery_images')) {
+            $nextOrder = (int) $article->images()->max('sort_order') + 1;
+            foreach ($request->file('gallery_images') as $i => $file) {
+                \App\Models\ArticleImage::create([
+                    'article_id' => $article->id,
+                    'image_path' => $file->store('articles/gallery', 'public'),
+                    'sort_order' => $nextOrder + $i,
+                ]);
+            }
+        }
 
         return redirect()->route('admin.articles.index')->with('success', 'Article updated successfully.');
     }

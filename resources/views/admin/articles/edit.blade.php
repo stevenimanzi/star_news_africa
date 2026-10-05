@@ -38,11 +38,35 @@
 
                 <div class="mb-3">
                     <label class="form-label fw-bold">Featured Image</label>
-                    <div class="mb-2" style="{{ $article->featured_image ? '' : 'display: none;' }}">
-                        <img id="imagePreview" src="{{ $article->featured_image ? asset('storage/' . $article->featured_image) : '#' }}" alt="Featured Image" class="img-fluid rounded" style="max-height: 150px; object-fit: cover;">
+                    <div class="mb-2 rounded border bg-light d-flex align-items-center justify-content-center" id="imagePreviewWrap" style="{{ $article->featured_image ? '' : 'display: none;' }} height: 280px; overflow: hidden;">
+                        <img id="imagePreview" src="{{ $article->featured_image ? (str_starts_with($article->featured_image, 'http') ? $article->featured_image : asset('storage/' . $article->featured_image)) : '#' }}" alt="Featured Image" style="max-width: 100%; max-height: 100%; object-fit: contain;">
                     </div>
                     <input type="file" name="image" class="form-control" accept="image/*" onchange="previewImage(event)">
                     <small class="text-muted mt-1 d-block">Recommended size: 1200x800px. Leave empty to keep existing image.</small>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Additional Images</label>
+
+                    @if($article->images->isNotEmpty())
+                    <div class="d-flex flex-wrap gap-2 mb-2">
+                        @foreach($article->images as $image)
+                        <div class="position-relative">
+                            <div class="rounded border bg-light d-flex align-items-center justify-content-center" style="width: 90px; height: 90px; overflow: hidden;">
+                                <img src="{{ asset('storage/' . $image->image_path) }}" style="max-width:100%; max-height:100%; object-fit: contain;">
+                            </div>
+                            <label class="position-absolute top-0 end-0 bg-white rounded-circle shadow-sm d-flex align-items-center justify-content-center" style="width: 22px; height: 22px; margin: 3px; cursor: pointer;" title="Remove this image">
+                                <input type="checkbox" name="remove_images[]" value="{{ $image->id }}" class="form-check-input m-0" style="cursor: pointer;">
+                            </label>
+                        </div>
+                        @endforeach
+                    </div>
+                    <small class="text-muted d-block mb-2">Check an image's box to remove it when you save.</small>
+                    @endif
+
+                    <input type="file" name="gallery_images[]" id="galleryInput" class="form-control" accept="image/*" multiple onchange="previewGallery(event)">
+                    <small class="text-muted mt-1 d-block">Optional. Add more images to appear alongside the article.</small>
+                    <div id="galleryPreview" class="d-flex flex-wrap gap-2 mt-2"></div>
                 </div>
 
                 <div class="mb-3">
@@ -84,9 +108,25 @@
         reader.onload = function(){
             const output = document.getElementById('imagePreview');
             output.src = reader.result;
-            output.parentElement.style.display = 'block';
+            document.getElementById('imagePreviewWrap').style.display = 'flex';
         };
         reader.readAsDataURL(event.target.files[0]);
+    }
+
+    function previewGallery(event) {
+        const container = document.getElementById('galleryPreview');
+        container.innerHTML = '';
+        Array.from(event.target.files).forEach(function (file) {
+            const reader = new FileReader();
+            reader.onload = function () {
+                const thumb = document.createElement('div');
+                thumb.className = 'rounded border bg-light d-flex align-items-center justify-content-center';
+                thumb.style.cssText = 'width: 90px; height: 90px; overflow: hidden;';
+                thumb.innerHTML = `<img src="${reader.result}" style="max-width:100%; max-height:100%; object-fit: contain;">`;
+                container.appendChild(thumb);
+            };
+            reader.readAsDataURL(file);
+        });
     }
 </script>
 @endsection

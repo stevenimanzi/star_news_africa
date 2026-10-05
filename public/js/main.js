@@ -147,13 +147,125 @@ function showToast(msg, type = 'info') {
 }
 
 /* ============================================================
-   STICKY NAV SHADOW ON SCROLL
+   NAV BRAND ON SCROLL
+   Reveals the small logo in the sticky nav once the top-bar
+   logo has scrolled out of view.
    ============================================================ */
 window.addEventListener('scroll', function () {
-  const masthead = document.getElementById('masthead');
-  if (masthead) {
-    masthead.style.boxShadow = window.scrollY > 30
-      ? '0 4px 20px rgba(15,23,42,.18)'
-      : '';
+  const nav = document.getElementById('primary-nav');
+  if (nav) {
+    nav.classList.toggle('nav-scrolled', window.scrollY > 80);
   }
 }, { passive: true });
+
+/* ============================================================
+   GLOBAL NAV SEARCH (live dropdown)
+   ============================================================ */
+let navSearchTimer = null;
+let navSearchAbort = null;
+
+function onNavSearchSubmit(event) {
+  const input = document.getElementById('navSearchInput');
+  if (!input || !input.value.trim()) {
+    event.preventDefault();
+    return false;
+  }
+  return true;
+}
+
+function onNavSearchInput() {
+  const input = document.getElementById('navSearchInput');
+  const results = document.getElementById('navSearchResults');
+  if (!input || !results) return;
+
+  const query = input.value.trim();
+  clearTimeout(navSearchTimer);
+
+  if (query.length < 2) {
+    results.classList.remove('show');
+    results.innerHTML = '';
+    return;
+  }
+
+  navSearchTimer = setTimeout(() => runNavSearch(query), 300);
+}
+
+function runNavSearch(query) {
+  const results = document.getElementById('navSearchResults');
+  if (!results) return;
+
+  if (navSearchAbort) navSearchAbort.abort();
+  navSearchAbort = new AbortController();
+
+  results.classList.add('show');
+  results.innerHTML = '<div class="nav-search-loading"><i class="fa fa-spinner fa-spin me-1"></i> Turashakisha...</div>';
+
+  fetch(`/search/ajax?q=${encodeURIComponent(query)}`, { signal: navSearchAbort.signal })
+    .then(res => res.json())
+    .then(data => renderNavSearchResults(data, query))
+    .catch(err => {
+      if (err.name !== 'AbortError') {
+        results.innerHTML = '<div class="nav-search-empty">Habaye ikibazo. Ongera ugerageze.</div>';
+      }
+    });
+}
+
+function renderNavSearchResults(data, query) {
+  const results = document.getElementById('navSearchResults');
+  if (!results) return;
+
+  const hasArticles = data.articles && data.articles.length > 0;
+  const hasCategories = data.categories && data.categories.length > 0;
+
+  if (!hasArticles && !hasCategories) {
+    results.innerHTML = `<div class="nav-search-empty">Nta bisubizo bya "${escapeHtml(query)}".</div>`;
+    return;
+  }
+
+  let html = '';
+
+  if (hasCategories) {
+    html += '<div class="nav-search-cats">';
+    data.categories.forEach(cat => {
+      html += `<a href="${cat.url}" class="category-badge" style="background:${cat.color}"><i class="fa ${cat.icon}"></i> ${escapeHtml(cat.name)}</a>`;
+    });
+    html += '</div>';
+  }
+
+  if (hasArticles) {
+    html += '<div class="nav-search-section-title">Inkuru</div>';
+    data.articles.forEach(article => {
+      const img = article.image
+        ? `<img src="${article.image}" alt="">`
+        : `<div class="d-flex align-items-center justify-content-center" style="width:42px;height:42px;border-radius:6px;background:var(--light);flex-shrink:0;"><i class="fa fa-newspaper text-muted"></i></div>`;
+      html += `
+        <a href="${article.url}" class="nav-search-result-item">
+          ${img}
+          <div class="flex-1 min-w-0">
+            <div class="nsr-title">${escapeHtml(article.title)}</div>
+            ${article.category ? `<div class="nsr-cat">${escapeHtml(article.category)}</div>` : ''}
+          </div>
+        </a>`;
+    });
+  }
+
+  if (data.more_url) {
+    html += `<a href="${data.more_url}" class="nav-search-more">Reba ibisubizo byose <i class="fa fa-arrow-right ms-1"></i></a>`;
+  }
+
+  results.innerHTML = html;
+}
+
+function escapeHtml(str) {
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+document.addEventListener('click', function (e) {
+  const wrap = document.getElementById('navSearchWrap');
+  const results = document.getElementById('navSearchResults');
+  if (wrap && results && !wrap.contains(e.target)) {
+    results.classList.remove('show');
+  }
+});

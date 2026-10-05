@@ -33,7 +33,6 @@
                 <div class="mb-3">
                     <label class="form-label fw-bold">Position <span class="text-danger">*</span></label>
                     <select name="position" class="form-control" required>
-                        <option value="top-banner">Top Banner (Header)</option>
                         <option value="sidebar-top">Sidebar Top</option>
                         <option value="sidebar-bottom">Sidebar Bottom</option>
                         <option value="mid-article">Mid-Article</option>

@@ -1,6 +1,6 @@
 @props([
     'title' => 'Star News Africa',
-    'description' => 'Your trusted source for news and insights across the African continent.',
+    'description' => 'Isoko ryizewe ry\'amakuru n\'ibitekerezo ku mugabane wa Afurika.',
     'image' => '',
     'url' => '',
     'type' => 'website',

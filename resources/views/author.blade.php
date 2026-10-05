@@ -23,21 +23,21 @@
         @if($author->bio)
             <p class="lead text-muted mx-auto" style="max-width: 600px; font-size: 1.1rem;">{{ $author->bio }}</p>
         @else
-            <p class="lead text-muted mx-auto" style="max-width: 600px; font-size: 1.1rem;">Journalist at Star News Africa.</p>
+            <p class="lead text-muted mx-auto" style="max-width: 600px; font-size: 1.1rem;">Umunyamakuru wa Star News Africa.</p>
         @endif
-        
+
         <div class="mt-4">
-            <span class="badge bg-secondary rounded-pill px-3 py-2"><i class="fa fa-newspaper me-1"></i> {{ $articles->total() }} Articles Published</span>
+            <span class="badge bg-secondary rounded-pill px-3 py-2"><i class="fa fa-newspaper me-1"></i> Inkuru {{ $articles->total() }} Zasohotse</span>
         </div>
     </div>
 </div>
 
 <div class="container-xl py-5 my-4">
-    <h3 class="fw-bold mb-4 border-bottom pb-2">Latest from {{ $author->name }}</h3>
-    
+    <h3 class="fw-bold mb-4 border-bottom pb-2">Amakuru ya {{ $author->name }}</h3>
+
     @if($articles->isEmpty())
         <div class="text-center py-5">
-            <h4 class="text-muted mb-3">No articles published yet.</h4>
+            <h4 class="text-muted mb-3">Nta nkuru irasohoka.</h4>
         </div>
     @else
         <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
@@ -46,7 +46,7 @@
                 <div class="card h-100 border-0 shadow-sm article-card">
                     @if($article->featured_image)
                     <a href="{{ route('frontend.article', $article->slug) }}">
-                        <img src="{{ str_starts_with($article->featured_image, 'http') ? $article->featured_image : asset('storage/' . $article->featured_image) }}" class="card-img-top object-fit-cover" alt="{{ $article->title }}" style="height: 200px;">
+                        <img src="{{ str_starts_with($article->featured_image, 'http') ? $article->featured_image : asset('storage/' . $article->featured_image) }}" class="card-img-top object-fit-cover" alt="{{ $article->title }}" style="height: 260px;">
                     </a>
                     @endif
                     <div class="card-body p-4 d-flex flex-column">

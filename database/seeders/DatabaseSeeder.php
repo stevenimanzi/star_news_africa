@@ -31,7 +31,13 @@ class DatabaseSeeder extends Seeder
             ['slug'=>'umutekano','name'=>'Umutekano','icon'=>'fa-shield-alt','color'=>'#ef4444'],
             ['slug'=>'ikoranabuhanga','name'=>'Ikoranabuhanga','icon'=>'fa-microchip','color'=>'#0ea5e9'],
             ['slug'=>'politiki','name'=>'Politiki','icon'=>'fa-landmark','color'=>'#f59e0b'],
-            ['slug'=>'ubuhanzi','name'=>'Ubuhanzi','icon'=>'fa-music','color'=>'#ec4899']
+            ['slug'=>'imyidagaduro','name'=>'Imyidagaduro','icon'=>'fa-music','color'=>'#ec4899'],
+            ['slug'=>'uburezi','name'=>'Uburezi','icon'=>'fa-graduation-cap','color'=>'#06b6d4'],
+            ['slug'=>'amatangazo','name'=>'Amatangazo','icon'=>'fa-bullhorn','color'=>'#f97316'],
+            ['slug'=>'mu-mahanga','name'=>'Mu Mahanga','icon'=>'fa-earth-africa','color'=>'#6366f1'],
+            ['slug'=>'imibereho','name'=>'Imibereho','icon'=>'fa-people-group','color'=>'#14b8a6'],
+            ['slug'=>'umuco-n-amateka','name'=>"Umuco n'Amateka",'icon'=>'fa-scroll','color'=>'#a855f7'],
+            ['slug'=>'ubutabera','name'=>'Ubutabera','icon'=>'fa-gavel','color'=>'#64748b'],
         ];
 
         foreach ($categories as $i => $catData) {

@@ -61,7 +61,7 @@ class FrontendController extends Controller
 
     public function article($slug)
     {
-        $article = Article::with(['category', 'author', 'comments' => function($q) {
+        $article = Article::with(['category', 'author', 'images', 'comments' => function($q) {
             $q->where('is_approved', true)->latest();
         }])
         ->where('slug', $slug)
@@ -79,7 +79,7 @@ class FrontendController extends Controller
 
         $likesCount = \App\Models\Like::where('article_id', $article->id)->count();
         $userLiked = \App\Models\Like::where('article_id', $article->id)->where('ip_address', request()->ip())->exists();
-        $userBookmarked = auth()->check() ? auth()->user()->bookmarkedArticles()->where('article_id', $article->id)->exists() : false;
+        $userBookmarked = $this->findBookmark($article->id, request()) !== null;
 
         return view('article', compact('article', 'trendingArticles', 'likesCount', 'userLiked', 'userBookmarked'));
     }
@@ -158,38 +158,155 @@ class FrontendController extends Controller
 
         \App\Models\AdRequest::create($request->all());
 
-        return back()->with('success', 'Your advertising request has been submitted successfully. Our team will contact you shortly.');
+        return back()->with('success', 'Icyifuzo cyawe cyo kwamamaza cyoherejwe neza. Itsinda ryacu rizaguhamagara vuba.');
     }
 
-    public function bookmark($id)
+    public function bookmark(Request $request, $id)
     {
-        if(!auth()->check()) {
-            return response()->json(['success' => false, 'message' => 'Please login to save articles.']);
-        }
-        
-        $user = auth()->user();
-        if($user->bookmarkedArticles()->where('article_id', $id)->exists()) {
-            $user->bookmarkedArticles()->detach($id);
+        \App\Models\Article::findOrFail($id);
+
+        $isGuest = !auth()->check();
+        $guestToken = $isGuest ? ($request->cookie('guest_bookmark_token') ?: (string) \Illuminate\Support\Str::uuid()) : null;
+
+        $existing = $this->findBookmark($id, $request, $guestToken);
+
+        if ($existing) {
+            $existing->delete();
             $bookmarked = false;
         } else {
-            $user->bookmarkedArticles()->attach($id);
+            \App\Models\Bookmark::create([
+                'article_id' => $id,
+                'user_id' => $isGuest ? null : auth()->id(),
+                'guest_token' => $guestToken,
+            ]);
             $bookmarked = true;
         }
-        
-        return response()->json(['success' => true, 'bookmarked' => $bookmarked]);
+
+        $response = response()->json(['success' => true, 'bookmarked' => $bookmarked]);
+
+        if ($isGuest) {
+            $response->cookie('guest_bookmark_token', $guestToken, 60 * 24 * 365);
+        }
+
+        return $response;
     }
 
-    public function bookmarks()
+    public function bookmarks(Request $request)
     {
-        $articles = auth()->user()->bookmarkedArticles()->paginate(12);
+        $query = \App\Models\Bookmark::with('article.category')->latest();
+
+        if (auth()->check()) {
+            $query->where('user_id', auth()->id());
+        } else {
+            $guestToken = $request->cookie('guest_bookmark_token');
+            $query->where('guest_token', $guestToken ?? '__none__');
+        }
+
+        $bookmarks = $query->paginate(12);
+        $articles = $bookmarks->through(fn ($bookmark) => $bookmark->article);
+
         return view('bookmarks', compact('articles'));
+    }
+
+    /**
+     * Find the current visitor's bookmark row for an article, whether
+     * they're logged in or identified only by their guest cookie.
+     */
+    private function findBookmark($articleId, Request $request, ?string $guestToken = null)
+    {
+        $query = \App\Models\Bookmark::where('article_id', $articleId);
+
+        if (auth()->check()) {
+            $query->where('user_id', auth()->id());
+        } else {
+            $guestToken = $guestToken ?? $request->cookie('guest_bookmark_token');
+            if (!$guestToken) {
+                return null;
+            }
+            $query->where('guest_token', $guestToken);
+        }
+
+        return $query->first();
     }
 
     public function author($id)
     {
         $author = \App\Models\User::findOrFail($id);
         $articles = \App\Models\Article::with('category')->where('user_id', $id)->where('status', 'published')->latest()->paginate(12);
-        
+
         return view('author', compact('author', 'articles'));
+    }
+
+    public function search(Request $request)
+    {
+        $query = trim((string) $request->input('q'));
+
+        $articles = collect();
+        $categories = collect();
+
+        if ($query !== '') {
+            $articles = Article::with(['category', 'author'])
+                ->where('status', 'published')
+                ->where(function ($q) use ($query) {
+                    $q->where('title', 'like', "%{$query}%")
+                      ->orWhere('excerpt', 'like', "%{$query}%")
+                      ->orWhere('content', 'like', "%{$query}%");
+                })
+                ->latest('published_at')
+                ->paginate(12)
+                ->withQueryString();
+
+            $categories = Category::where('name', 'like', "%{$query}%")->get();
+        }
+
+        return view('search', [
+            'query' => $query,
+            'articles' => $articles,
+            'categories' => $categories,
+        ]);
+    }
+
+    public function ajaxSearch(Request $request)
+    {
+        $query = trim((string) $request->input('q'));
+
+        if ($query === '') {
+            return response()->json(['articles' => [], 'categories' => []]);
+        }
+
+        $articles = Article::with('category')
+            ->where('status', 'published')
+            ->where(function ($q) use ($query) {
+                $q->where('title', 'like', "%{$query}%")
+                  ->orWhere('excerpt', 'like', "%{$query}%")
+                  ->orWhere('content', 'like', "%{$query}%");
+            })
+            ->latest('published_at')
+            ->take(6)
+            ->get()
+            ->map(fn ($article) => [
+                'title' => $article->title,
+                'url' => route('frontend.article', $article->slug),
+                'category' => $article->category->name ?? null,
+                'image' => $article->featured_image
+                    ? (str_starts_with($article->featured_image, 'http') ? $article->featured_image : asset('storage/' . $article->featured_image))
+                    : null,
+            ]);
+
+        $categories = Category::where('name', 'like', "%{$query}%")
+            ->take(4)
+            ->get()
+            ->map(fn ($category) => [
+                'name' => $category->name,
+                'url' => route('frontend.category', $category->slug),
+                'icon' => $category->icon,
+                'color' => $category->color,
+            ]);
+
+        return response()->json([
+            'articles' => $articles,
+            'categories' => $categories,
+            'more_url' => route('frontend.search', ['q' => $query]),
+        ]);
     }
 }

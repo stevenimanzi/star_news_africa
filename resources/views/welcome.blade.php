@@ -12,9 +12,9 @@
           <img src="{{ $heroArticle->featured_image ? (str_starts_with($heroArticle->featured_image, 'http') ? $heroArticle->featured_image : asset('storage/' . $heroArticle->featured_image)) : asset('images/default-social.jpg') }}" alt="{{ $heroArticle->title }}" loading="eager">
           <div class="hero-overlay"></div>
           <div class="hero-body">
-            <span class="category-badge" style="background:{{ $heroArticle->category->color ?? '#10b981' }}">{{ $heroArticle->category->name ?? 'News' }}</span>
+            <span class="category-badge" style="background:{{ $heroArticle->category->color ?? '#10b981' }}">{{ $heroArticle->category->name ?? 'Amakuru' }}</span>
             @if($heroArticle->is_breaking)
-              <span class="badge-breaking ms-2">Breaking News</span>
+              <span class="badge-breaking ms-2">Amakuru Ihuse</span>
             @endif
             <h2>{{ $heroArticle->title }}</h2>
             <div class="hero-meta">
@@ -91,7 +91,7 @@
                   <div class="d-flex align-items-start gap-3 mb-3 pb-3 {{ $ti < count($trendingArticles)-1 ? 'border-bottom' : '' }}">
                     <div class="trending-num {{ $ti < 3 ? 'top' : '' }}">{{ sprintf('%02d', $ti+1) }}</div>
                     <div class="flex-1 min-w-0">
-                      <div class="article-list-img mb-1" style="width:100%;height:60px;">
+                      <div class="article-list-img mb-1" style="width:100%;height:200px;">
                         <a href="{{ route('frontend.article', $tr->slug) }}">
                           <img src="{{ $tr->featured_image ? (str_starts_with($tr->featured_image, 'http') ? $tr->featured_image : asset('storage/' . $tr->featured_image)) : 'https://placehold.co/80x64/e2e8f0/94a3b8?text=S' }}" alt="{{ $tr->title }}" loading="lazy" style="width:100%;height:100%;object-fit:cover;border-radius:4px;">
                         </a>
@@ -110,9 +110,9 @@
                   <div class="d-flex align-items-start gap-3 mb-3 pb-3 {{ $ti < 4 ? 'border-bottom' : '' }}">
                     <div class="trending-num {{ $ti < 3 ? 'top' : '' }}">{{ sprintf('%02d', $ti+1) }}</div>
                     <div class="flex-1 min-w-0">
-                      <div class="article-list-img mb-1" style="width:100%;height:60px;">
+                      <div class="article-list-img mb-1" style="width:100%;height:200px;">
                         <a href="#">
-                          <img src="https://placehold.co/80x64/e2e8f0/94a3b8?text=S" alt="Trending" loading="lazy" style="width:100%;height:100%;object-fit:cover;border-radius:4px;">
+                          <img src="https://placehold.co/80x64/e2e8f0/94a3b8?text=S" alt="Bizwi cyane" loading="lazy" style="width:100%;height:100%;object-fit:cover;border-radius:4px;">
                         </a>
                       </div>
                       <h6 style="font-size:.8rem;font-weight:700;margin:0 0 3px;line-height:1.35;">
