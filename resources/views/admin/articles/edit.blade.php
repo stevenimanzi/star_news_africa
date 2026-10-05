@@ -9,9 +9,10 @@
         border-radius: 12px;
         border: 1px solid var(--border-color);
         padding: 24px;
+        box-sizing: border-box;
     }
     .title-input {
-        font-size: 22px;
+        font-size: 20px;
         font-weight: 700;
         border-radius: 8px;
         padding: 12px 16px;
@@ -46,6 +47,13 @@
         border-radius: 10px !important;
         border: 1px solid var(--border-color) !important;
         box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        max-width: 100% !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+    }
+    .tox .tox-toolbar, .tox .tox-toolbar__primary, .tox .tox-toolbar__overflow {
+        flex-wrap: wrap !important;
+        max-width: 100% !important;
     }
     .sidebar-card {
         background: #fff;
@@ -53,13 +61,44 @@
         border: 1px solid var(--border-color);
         padding: 20px;
         margin-bottom: 20px;
+        box-sizing: border-box;
+    }
+    @media (max-width: 767.98px) {
+        .editor-wrapper {
+            padding: 14px 12px !important;
+            border-radius: 10px !important;
+        }
+        .title-input {
+            font-size: 15px !important;
+            padding: 10px 12px !important;
+        }
+        .sidebar-card {
+            padding: 16px 14px !important;
+            border-radius: 10px !important;
+        }
+        .image-dropzone {
+            height: 180px !important;
+        }
+        .tox .tox-toolbar__group {
+            padding: 0 1px !important;
+        }
+        .tox .tox-tbtn {
+            height: 30px !important;
+            width: 30px !important;
+            margin: 1px 0 !important;
+        }
+        .tox .tox-tbtn--select {
+            width: auto !important;
+            min-width: 65px !important;
+            max-width: 110px !important;
+        }
     }
 </style>
 @endsection
 
 @section('content')
 <div class="admin-panel border-0 bg-transparent p-0">
-    <div class="d-flex justify-content-between align-items-center mb-4">
+    <div class="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center gap-3 mb-4">
         <div>
             <h4 class="fw-bold mb-1">Edit Article</h4>
             <p class="text-muted small mb-0">
@@ -69,38 +108,38 @@
                 Last updated {{ $article->updated_at->diffForHumans() }}
             </p>
         </div>
-        <div class="d-flex gap-2">
+        <div class="d-flex gap-2 w-100 w-sm-auto justify-content-start justify-content-sm-end">
             @if($article->status === 'published')
-                <a href="{{ route('frontend.article', $article->slug) }}" target="_blank" class="btn btn-outline-primary btn-sm px-3 fw-semibold">
+                <a href="{{ route('frontend.article', $article->slug) }}" target="_blank" class="btn btn-outline-primary btn-sm px-3 fw-semibold text-nowrap">
                     <i class="fa fa-external-link-alt me-1"></i> View Live
                 </a>
             @endif
-            <a href="{{ route('admin.articles.index') }}" class="btn btn-light border px-3 fw-semibold">
+            <a href="{{ route('admin.articles.index') }}" class="btn btn-light border px-3 py-2 fw-semibold text-nowrap">
                 <i class="fa fa-arrow-left me-1"></i> Back to Articles
             </a>
         </div>
     </div>
 
     @if(!$isAdmin)
-    <div class="alert alert-info mb-4 p-3 border-0 shadow-sm d-flex align-items-center" style="border-radius: 10px; background-color: #eff6ff; border-left: 4px solid #3b82f6 !important;">
-        <i class="fa fa-info-circle text-primary fs-4 me-3"></i>
+    <div class="alert alert-info mb-4 p-3 border-0 shadow-sm d-flex align-items-start" style="border-radius: 10px; background-color: #eff6ff; border-left: 4px solid #3b82f6 !important;">
+        <i class="fa fa-info-circle text-primary fs-4 me-3 mt-1"></i>
         <div>
             <strong class="text-dark">Editorial Review Notice:</strong>
             <span class="text-muted">Any updates made to this article will be submitted to the <strong>Chief Editor</strong> for approval before appearing on the website.</span>
         </div>
     </div>
     @elseif($article->status === 'pending')
-    <div class="alert alert-warning mb-4 p-3 border-0 shadow-sm d-flex align-items-center justify-content-between" style="border-radius: 10px; background-color: #fef3c7; border-left: 4px solid #f59e0b !important;">
-        <div class="d-flex align-items-center">
-            <i class="fa fa-hourglass-half text-warning fs-4 me-3"></i>
+    <div class="alert alert-warning mb-4 p-3 border-0 shadow-sm d-flex flex-column flex-sm-row align-items-start align-items-sm-center justify-content-between gap-3" style="border-radius: 10px; background-color: #fef3c7; border-left: 4px solid #f59e0b !important;">
+        <div class="d-flex align-items-start">
+            <i class="fa fa-hourglass-half text-warning fs-4 me-3 mt-1"></i>
             <div>
                 <strong class="text-dark">Pending Chief Editor Approval:</strong>
                 <span class="text-muted">Submitted by <strong>{{ $article->author->name ?? 'a journalist' }}</strong> for publication review.</span>
             </div>
         </div>
-        <form action="{{ route('admin.articles.approve', $article->id) }}" method="POST" class="m-0" onsubmit="return confirm('Approve and publish this article immediately?')">
+        <form action="{{ route('admin.articles.approve', $article->id) }}" method="POST" class="m-0 w-100 w-sm-auto" onsubmit="return confirm('Approve and publish this article immediately?')">
             @csrf
-            <button type="submit" class="btn btn-success btn-sm fw-bold px-3">
+            <button type="submit" class="btn btn-success btn-sm fw-bold px-3 w-100 w-sm-auto text-nowrap">
                 <i class="fa fa-check me-1"></i> Approve & Publish Now
             </button>
         </form>
@@ -122,15 +161,15 @@
 
                     {{-- Microsoft Word Rich Content Area --}}
                     <div class="mb-3">
-                        <div class="d-flex justify-content-between align-items-center mb-2">
+                        <div class="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center gap-1 mb-2">
                             <label class="form-label fw-bold text-dark fs-6 mb-0">
                                 <i class="fa fa-file-alt text-primary me-1"></i> Article Body (Word Processor) <span class="text-danger">*</span>
                             </label>
-                            <span class="badge bg-light text-muted border">
+                            <span class="badge bg-light text-muted border text-wrap d-none d-sm-inline-block">
                                 <i class="fa fa-expand me-1"></i> Use Fullscreen in toolbar for expanded view
                             </span>
                         </div>
-                        <textarea id="articleEditor" name="content" class="form-control" style="min-height: 600px;">{{ old('content', $article->content) }}</textarea>
+                        <textarea id="articleEditor" name="content" class="form-control" style="min-height: 450px;">{{ old('content', $article->content) }}</textarea>
                     </div>
                 </div>
             </div>
@@ -261,29 +300,40 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tinymce/6.8.3/tinymce.min.js"></script>
 <script>
     document.addEventListener('DOMContentLoaded', function () {
+        const isMobile = window.innerWidth < 768;
         tinymce.init({
             selector: '#articleEditor',
-            min_height: 620,
-            height: 650,
-            menubar: 'file edit view insert format tools table help',
+            min_height: isMobile ? 380 : 620,
+            height: isMobile ? 440 : 650,
+            menubar: isMobile ? false : 'file edit view insert format tools table help',
             plugins: [
                 'advlist', 'autolink', 'lists', 'link', 'image', 'charmap', 'preview',
                 'anchor', 'searchreplace', 'visualblocks', 'code', 'fullscreen',
                 'insertdatetime', 'media', 'table', 'help', 'wordcount', 'codesample', 'directionality'
             ],
-            toolbar1: 'undo redo | blocks fontfamily fontsize | bold italic underline strikethrough | forecolor backcolor | removeformat',
-            toolbar2: 'alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | table link image media hr | fullscreen preview code',
+            toolbar1: isMobile
+                ? 'undo redo | blocks | bold italic underline | forecolor | alignleft aligncenter alignright | bullist numlist | link image | fullscreen'
+                : 'undo redo | blocks fontfamily fontsize | bold italic underline strikethrough | forecolor backcolor | removeformat',
+            toolbar2: isMobile
+                ? false
+                : 'alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | table link image media hr | fullscreen preview code',
             toolbar_mode: 'sliding',
+            mobile: {
+                menubar: false,
+                toolbar_mode: 'floating',
+                toolbar: 'undo redo | blocks | bold italic underline | alignleft aligncenter alignright | bullist numlist | link image | fullscreen'
+            },
             font_family_formats: 'Outfit=outfit,sans-serif; Inter=inter,sans-serif; Arial=arial,helvetica,sans-serif; Georgia=georgia,palatino; Times New Roman=times new roman,times; Courier New=courier new,courier;',
             font_size_formats: '11px 12px 14px 16px 18px 20px 24px 28px 32px 36px',
             content_style: `
                 body {
                     font-family: 'Outfit', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-                    font-size: 16px;
-                    line-height: 1.75;
-                    padding: 24px;
+                    font-size: ${isMobile ? '15px' : '16px'};
+                    line-height: 1.65;
+                    padding: ${isMobile ? '14px' : '24px'};
                     color: #1e293b;
                     background-color: #ffffff;
+                    box-sizing: border-box;
                 }
                 img {
                     max-width: 100%;
