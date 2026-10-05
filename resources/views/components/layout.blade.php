@@ -1,13 +1,10 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="notranslate" translate="no">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="csrf-token" content="{{ csrf_token() }}">
-<!-- Stops Chrome/Edge's OWN native "translate this page?" bar from
-     appearing - that browser-chrome UI is separate from, and cannot be
-     hidden by, any CSS/JS on the page. Our own controlled Google
-     Translate widget below is unaffected by this and keeps working. -->
+<!-- Prevent all browser-native and widget translation UI bars -->
 <meta name="google" content="notranslate">
 <x-seo />
 
@@ -25,10 +22,62 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <!-- Site CSS (Original Design) -->
 <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+<style>
+/* Completely hide every trace of Google Translate widget, banners, and logos */
+iframe.skiptranslate,
+iframe[class*="skiptranslate"],
+iframe[src*="translate.google"],
+iframe.goog-te-banner-frame,
+.goog-te-banner-frame,
+.goog-te-banner-frame.skiptranslate,
+[class*="VIpgJd"],
+.goog-te-balloon-frame,
+.goog-te-gadget-icon,
+.goog-te-gadget-simple,
+.goog-te-gadget,
+.goog-logo-link,
+.goog-te-menu-frame,
+#goog-gt-tt,
+.goog-tooltip,
+.goog-tooltip:hover,
+.goog-text-highlight,
+body > .skiptranslate:not(#google_translate_element),
+body > div.skiptranslate,
+body > iframe,
+#google_translate_element {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    height: 0px !important;
+    width: 0px !important;
+    max-height: 0px !important;
+    max-width: 0px !important;
+    position: absolute !important;
+    top: -9999px !important;
+    left: -9999px !important;
+    pointer-events: none !important;
+    clip: rect(0, 0, 0, 0) !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+    z-index: -999999 !important;
+}
+
+html, html body, body {
+    top: 0px !important;
+    margin-top: 0px !important;
+    position: static !important;
+}
+
+font {
+    background-color: transparent !important;
+    box-shadow: none !important;
+}
+</style>
 <!-- Hotwire Turbo for SPA navigation -->
 <script type="module" src="https://cdn.skypack.dev/@hotwired/turbo"></script>
 </head>
-<body>
+<body class="notranslate">
 
 <!-- ===== TOP BAR ===== -->
 <div id="top-bar">
@@ -307,31 +356,71 @@ document.addEventListener('DOMContentLoaded', function () {
 // (Scoped narrowly - not a full-subtree observer - so it doesn't fire on
 // every unrelated DOM change on the page, e.g. the live clock or search box.)
 (function watchGoogleTranslateChrome() {
+    var selectors = [
+        'iframe.skiptranslate',
+        'iframe[class*="skiptranslate"]',
+        'iframe[src*="translate.google"]',
+        'iframe.goog-te-banner-frame',
+        '.goog-te-banner-frame',
+        '.goog-te-balloon-frame',
+        '#goog-gt-tt',
+        '.goog-tooltip',
+        '[class*="VIpgJd"]',
+        'body > .skiptranslate:not(#google_translate_element)',
+        'body > div.skiptranslate',
+        'body > iframe'
+    ];
     function hideBannerFrames() {
-        document.querySelectorAll('.goog-te-banner-frame, .goog-te-balloon-frame, #goog-gt-tt, .goog-tooltip')
-            .forEach(function (el) { el.style.display = 'none'; el.style.visibility = 'hidden'; });
+        document.querySelectorAll(selectors.join(',')).forEach(function (el) { 
+            try {
+                el.style.setProperty('display', 'none', 'important'); 
+                el.style.setProperty('visibility', 'hidden', 'important'); 
+                el.style.setProperty('height', '0px', 'important');
+                el.style.setProperty('width', '0px', 'important');
+                el.style.setProperty('opacity', '0', 'important');
+                el.style.setProperty('position', 'absolute', 'important');
+                el.style.setProperty('top', '-9999px', 'important');
+                el.style.setProperty('left', '-9999px', 'important');
+                el.style.setProperty('pointer-events', 'none', 'important');
+                if (el.parentNode && el.id !== 'google_translate_element') {
+                    el.remove();
+                }
+            } catch(e) {}
+        });
     }
     function resetBodyOffset() {
-        if (document.body && document.body.style.top && document.body.style.top !== '0px') {
-            document.body.style.top = '0px';
+        if (document.body) {
+            if (document.body.style.top && document.body.style.top !== '0px') {
+                document.body.style.setProperty('top', '0px', 'important');
+            }
+            if (document.body.style.position && document.body.style.position !== 'static') {
+                document.body.style.setProperty('position', 'static', 'important');
+            }
         }
-        if (document.documentElement.style.marginTop && document.documentElement.style.marginTop !== '0px') {
-            document.documentElement.style.marginTop = '0px';
+        if (document.documentElement && document.documentElement.style.marginTop && document.documentElement.style.marginTop !== '0px') {
+            document.documentElement.style.setProperty('margin-top', '0px', 'important');
         }
     }
 
     hideBannerFrames();
     resetBodyOffset();
 
-    new MutationObserver(resetBodyOffset)
-        .observe(document.body, { attributes: true, attributeFilter: ['style', 'class'] });
+    try {
+        new MutationObserver(function() {
+            hideBannerFrames();
+            resetBodyOffset();
+        }).observe(document.body, { attributes: true, childList: true, subtree: true });
 
-    // Catches the banner iframe Google inserts as a top-level sibling.
-    new MutationObserver(function () { hideBannerFrames(); resetBodyOffset(); })
-        .observe(document.documentElement, { childList: true });
+        new MutationObserver(function () { 
+            hideBannerFrames(); 
+            resetBodyOffset(); 
+        }).observe(document.documentElement, { attributes: true, childList: true });
+    } catch(e) {}
 
-    // Cheap periodic safety net for anything the observers miss.
-    setInterval(hideBannerFrames, 1500);
+    setInterval(function() {
+        hideBannerFrames();
+        resetBodyOffset();
+    }, 150);
 })();
 
 function submitFooterNewsletter(e) {
@@ -378,12 +467,17 @@ function submitFooterNewsletter(e) {
 <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 
 <style>
-/* Completely hide every trace of the Google Translate widget: the top
-   banner, its balloon/tooltip popups, the highlighted-text styling it
-   applies to translated words, and the little gadget icon - so the
-   translation looks like a native feature of the site. */
+/* Completely hide every trace of Google Translate widget, banners, and logos */
+iframe.skiptranslate,
+iframe[class*="skiptranslate"],
+iframe[src*="translate.google"],
+iframe.goog-te-banner-frame,
 .goog-te-banner-frame,
 .goog-te-banner-frame.skiptranslate,
+.VIpgJd-ZVi9od-ORHb-OEVmcd,
+.VIpgJd-ZVi9od-ORHb-OEVmcd-ti6hGc,
+.VIpgJd-ZVi9od-aZ2wEe-wOHMyf,
+.VIpgJd-ZVi9od-aZ2wEe-OiiCO,
 .goog-te-balloon-frame,
 .goog-te-gadget-icon,
 .goog-te-gadget-simple,
@@ -391,18 +485,34 @@ function submitFooterNewsletter(e) {
 #goog-gt-tt,
 .goog-tooltip,
 .goog-tooltip:hover,
-.goog-text-highlight {
+.goog-text-highlight,
+body > .skiptranslate:not(#google_translate_element),
+body > div.skiptranslate {
     display: none !important;
     visibility: hidden !important;
+    opacity: 0 !important;
     height: 0 !important;
+    width: 0 !important;
+    max-height: 0 !important;
     position: absolute !important;
     top: -9999px !important;
+    left: -9999px !important;
+    pointer-events: none !important;
     background: transparent !important;
     box-shadow: none !important;
+    border: none !important;
+    z-index: -9999 !important;
 }
-html, html body {
+
+html, html body, body {
     top: 0px !important;
     margin-top: 0px !important;
+    position: static !important;
+}
+
+font {
+    background-color: transparent !important;
+    box-shadow: none !important;
 }
 </style>
 
