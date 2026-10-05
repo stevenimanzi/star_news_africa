@@ -68,8 +68,6 @@ class FrontendController extends Controller
         ->where('status', 'published')
         ->firstOrFail();
 
-        // Increment views
-        $article->increment('views');
 
         $trendingArticles = Article::with('category')
             ->where('status', 'published')

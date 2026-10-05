@@ -3,9 +3,9 @@
     
     <!-- Hero Section -->
     <div class="text-center mb-5">
-      <h1 class="display-5 fw-bold" style="color: var(--secondary);">Kwamamaza na Star News Africa</h1>
+      <h1 class="display-5 fw-bold" style="color: var(--secondary);">Kwamamaza kuri Star News Africa</h1>
       <p class="lead text-muted mx-auto mt-3" style="max-width: 700px;">
-        Geza ubutumwa bw'itangazo ryawe ku basomyi benshi muri Afurika. Waba ushaka amatangazo ya videwo, amabango asanzwe, cyangwa amatangazo ahoraho ku rupapuro, dufite igisubizo cyiza cy'itangazo ryawe.
+        Geza ubutumwa bw'itangazo ryawe ku bantu benshi muri Afurika. Waba ushaka amatangazo ya videwo, amabango asanzwe, cyangwa amatangazo ahoraho ku rupapuro, dufite igisubizo cyiza cy'itangazo ryawe.
       </p>
     </div>
 

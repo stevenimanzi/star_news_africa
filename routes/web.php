@@ -63,6 +63,7 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::post('/notifications/mark-read', [AdminController::class, 'markNotificationsRead'])->name('notifications.mark-read');
     
     Route::post('articles/bulk-delete', [App\Http\Controllers\Admin\ArticleController::class, 'bulkDestroy'])->name('articles.bulk-destroy');
+    Route::post('articles/upload-editor-image', [App\Http\Controllers\Admin\ArticleController::class, 'uploadEditorImage'])->name('articles.upload-editor-image');
     Route::resource('articles', App\Http\Controllers\Admin\ArticleController::class);
     
     Route::post('comments/bulk-delete', [App\Http\Controllers\Admin\CommentController::class, 'bulkDestroy'])->name('comments.bulk-destroy');
@@ -70,6 +71,8 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
 
     // Platform Admin Only Routes
     Route::middleware([\App\Http\Middleware\IsAdmin::class])->group(function () {
+        Route::post('articles/{article}/approve', [App\Http\Controllers\Admin\ArticleController::class, 'approve'])->name('articles.approve');
+        Route::post('articles/{article}/reject', [App\Http\Controllers\Admin\ArticleController::class, 'reject'])->name('articles.reject');
         Route::post('categories/bulk-delete', [App\Http\Controllers\Admin\CategoryController::class, 'bulkDestroy'])->name('categories.bulk-destroy');
         Route::resource('categories', App\Http\Controllers\Admin\CategoryController::class);
         

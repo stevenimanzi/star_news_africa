@@ -43,8 +43,8 @@
         <span class="d-none d-md-flex align-items-center"><i class="fa fa-clock me-2"></i><span id="live-clock"></span></span>
       </div>
       <div class="top-bar-right d-flex align-items-center gap-2 h-100">
-        <a href="{{ route('frontend.bookmarks') }}" class="top-bar-saved d-flex align-items-center {{ request()->routeIs('frontend.bookmarks') ? 'active' : '' }}" aria-label="Amakuru Yabitswe">
-          <i class="fa fa-bookmark me-1"></i><span class="d-none d-md-inline">Yabitswe</span>
+        <a href="{{ route('frontend.bookmarks') }}" class="top-bar-saved d-flex align-items-center justify-content-center {{ request()->routeIs('frontend.bookmarks') ? 'active' : '' }}" aria-label="Amakuru Yabitswe" title="Amakuru Yabitswe">
+          <i class="fa fa-bookmark"></i>
         </a>
         <span class="top-bar-divider d-none d-md-block"></span>
         <a href="#" target="_blank" rel="noopener" class="social-icon" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>

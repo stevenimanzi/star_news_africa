@@ -9,7 +9,10 @@
       @if(isset($heroArticle))
       <div class="hero-article mb-4">
         <a href="{{ route('frontend.article', $heroArticle->slug) }}">
-          <img src="{{ $heroArticle->featured_image ? (str_starts_with($heroArticle->featured_image, 'http') ? $heroArticle->featured_image : asset('storage/' . $heroArticle->featured_image)) : asset('images/default-social.jpg') }}" alt="{{ $heroArticle->title }}" loading="eager">
+          <img src="{{ $heroArticle->featured_image ? (str_starts_with($heroArticle->featured_image, 'http') ? $heroArticle->featured_image : asset('storage/' . $heroArticle->featured_image)) : 'data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'800\' height=\'450\' fill=\'%231e293b\'><rect width=\'800\' height=\'450\'/><circle cx=\'400\' cy=\'200\' r=\'40\' fill=\'%233b82f6\'/><path d=\'M380 200 h40 M400 180 v40\' stroke=\'white\' stroke-width=\'4\'/></svg>' }}" 
+               alt="{{ $heroArticle->title }}" 
+               loading="eager"
+               onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'800\' height=\'450\' fill=\'%231e293b\'><rect width=\'800\' height=\'450\'/><circle cx=\'400\' cy=\'200\' r=\'40\' fill=\'%233b82f6\'/><path d=\'M380 200 h40 M400 180 v40\' stroke=\'white\' stroke-width=\'4\'/></svg>';">
           <div class="hero-overlay"></div>
           <div class="hero-body">
             <span class="category-badge" style="background:{{ $heroArticle->category->color ?? '#10b981' }}">{{ $heroArticle->category->name ?? 'Amakuru' }}</span>
@@ -46,7 +49,10 @@
               <div class="article-card">
                 <div class="article-card-img">
                   <a href="{{ route('frontend.article', $article->slug) }}">
-                    <img src="{{ $article->featured_image ? (str_starts_with($article->featured_image, 'http') ? $article->featured_image : asset('storage/' . $article->featured_image)) : 'https://placehold.co/400x225/e2e8f0/94a3b8?text=Star+News' }}" alt="{{ $article->title }}" loading="lazy">
+                    <img src="{{ $article->featured_image ? (str_starts_with($article->featured_image, 'http') ? $article->featured_image : asset('storage/' . $article->featured_image)) : 'data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'400\' height=\'225\' fill=\'%23f1f5f9\'><rect width=\'400\' height=\'225\'/><circle cx=\'200\' cy=\'100\' r=\'28\' fill=\'%23cbd5e1\'/><path d=\'M185 100 h30 M200 85 v30\' stroke=\'white\' stroke-width=\'3\'/><text x=\'200\' y=\'155\' font-family=\'sans-serif\' font-size=\'13\' font-weight=\'bold\' fill=\'%2394a3b8\' text-anchor=\'middle\'>Star News Africa</text></svg>' }}" 
+                         alt="{{ $article->title }}" 
+                         loading="lazy"
+                         onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'400\' height=\'225\' fill=\'%23f1f5f9\'><rect width=\'400\' height=\'225\'/><circle cx=\'200\' cy=\'100\' r=\'28\' fill=\'%23cbd5e1\'/><path d=\'M185 100 h30 M200 85 v30\' stroke=\'white\' stroke-width=\'3\'/><text x=\'200\' y=\'155\' font-family=\'sans-serif\' font-size=\'13\' font-weight=\'bold\' fill=\'%2394a3b8\' text-anchor=\'middle\'>Star News Africa</text></svg>';">
                   </a>
                 </div>
                 <div class="article-card-body">
@@ -83,7 +89,7 @@
         <!-- Trending widget -->
         <div class="widget mt-4">
           <div class="widget-header">
-            <i class="fa fa-fire"></i> Izigezweho ubu
+            <i class="fa fa-fire"></i> Amakuru agezweho
           </div>
           <div class="widget-body">
             @if(isset($trendingArticles) && $trendingArticles->count() > 0)
@@ -106,24 +112,7 @@
                   </div>
                 @endforeach
             @else
-                @foreach (range(1, 5) as $ti => $tr)
-                  <div class="d-flex align-items-start gap-3 mb-3 pb-3 {{ $ti < 4 ? 'border-bottom' : '' }}">
-                    <div class="trending-num {{ $ti < 3 ? 'top' : '' }}">{{ sprintf('%02d', $ti+1) }}</div>
-                    <div class="flex-1 min-w-0">
-                      <div class="article-list-img mb-1" style="width:100%;height:200px;">
-                        <a href="#">
-                          <img src="https://placehold.co/80x64/e2e8f0/94a3b8?text=S" alt="Bizwi cyane" loading="lazy" style="width:100%;height:100%;object-fit:cover;border-radius:4px;">
-                        </a>
-                      </div>
-                      <h6 style="font-size:.8rem;font-weight:700;margin:0 0 3px;line-height:1.35;">
-                        <a href="#" class="text-dark">Inkuru y'ingenzi iri kuvugwa cyane uyu munsi</a>
-                      </h6>
-                      <small class="text-muted">
-                        <i class="fa fa-eye me-1"></i>{{ rand(100, 1000) }}
-                      </small>
-                    </div>
-                  </div>
-                @endforeach
+                <p class="text-muted small py-3 mb-0">Nta makuru agezweho ahari.</p>
             @endif
           </div>
         </div>

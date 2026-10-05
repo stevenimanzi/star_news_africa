@@ -2,132 +2,407 @@
 
 @section('title', 'Edit Article')
 
+@section('styles')
+<style>
+    .editor-wrapper {
+        background: #fff;
+        border-radius: 12px;
+        border: 1px solid var(--border-color);
+        padding: 24px;
+    }
+    .title-input {
+        font-size: 22px;
+        font-weight: 700;
+        border-radius: 8px;
+        padding: 12px 16px;
+        border: 1px solid var(--border-color);
+    }
+    .title-input:focus {
+        border-color: var(--brand-primary);
+        box-shadow: 0 0 0 3px rgba(26, 86, 219, 0.15);
+    }
+    .image-dropzone {
+        height: 220px;
+        border: 2px dashed #cbd5e1;
+        border-radius: 12px;
+        background-color: #f8fafc;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+        transition: all 0.2s ease;
+    }
+    .image-dropzone:hover {
+        border-color: var(--brand-primary);
+        background-color: #f1f5f9;
+    }
+    .image-dropzone img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    .tox-tinymce {
+        border-radius: 10px !important;
+        border: 1px solid var(--border-color) !important;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    .sidebar-card {
+        background: #fff;
+        border-radius: 12px;
+        border: 1px solid var(--border-color);
+        padding: 20px;
+        margin-bottom: 20px;
+    }
+</style>
+@endsection
+
 @section('content')
-<div class="admin-panel">
-    <div class="admin-panel-header">
-        <h5 class="fw-bold mb-0">Edit Article</h5>
-        <a href="{{ route('admin.articles.index') }}" class="btn btn-light btn-sm border">Cancel</a>
+<div class="admin-panel border-0 bg-transparent p-0">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h4 class="fw-bold mb-1">Edit Article</h4>
+            <p class="text-muted small mb-0">
+                @if($isAdmin && $article->author)
+                    Written by: <strong>{{ $article->author->name }}</strong> ({{ $article->author->email }}) &bull;
+                @endif
+                Last updated {{ $article->updated_at->diffForHumans() }}
+            </p>
+        </div>
+        <div class="d-flex gap-2">
+            @if($article->status === 'published')
+                <a href="{{ route('frontend.article', $article->slug) }}" target="_blank" class="btn btn-outline-primary btn-sm px-3 fw-semibold">
+                    <i class="fa fa-external-link-alt me-1"></i> View Live
+                </a>
+            @endif
+            <a href="{{ route('admin.articles.index') }}" class="btn btn-light border px-3 fw-semibold">
+                <i class="fa fa-arrow-left me-1"></i> Back to Articles
+            </a>
+        </div>
     </div>
-    
-    <form action="{{ route('admin.articles.update', $article->id) }}" method="POST" enctype="multipart/form-data">
+
+    @if(!$isAdmin)
+    <div class="alert alert-info mb-4 p-3 border-0 shadow-sm d-flex align-items-center" style="border-radius: 10px; background-color: #eff6ff; border-left: 4px solid #3b82f6 !important;">
+        <i class="fa fa-info-circle text-primary fs-4 me-3"></i>
+        <div>
+            <strong class="text-dark">Editorial Review Notice:</strong>
+            <span class="text-muted">Any updates made to this article will be submitted to the <strong>Chief Editor</strong> for approval before appearing on the website.</span>
+        </div>
+    </div>
+    @elseif($article->status === 'pending')
+    <div class="alert alert-warning mb-4 p-3 border-0 shadow-sm d-flex align-items-center justify-content-between" style="border-radius: 10px; background-color: #fef3c7; border-left: 4px solid #f59e0b !important;">
+        <div class="d-flex align-items-center">
+            <i class="fa fa-hourglass-half text-warning fs-4 me-3"></i>
+            <div>
+                <strong class="text-dark">Pending Chief Editor Approval:</strong>
+                <span class="text-muted">Submitted by <strong>{{ $article->author->name ?? 'a journalist' }}</strong> for publication review.</span>
+            </div>
+        </div>
+        <form action="{{ route('admin.articles.approve', $article->id) }}" method="POST" class="m-0" onsubmit="return confirm('Approve and publish this article immediately?')">
+            @csrf
+            <button type="submit" class="btn btn-success btn-sm fw-bold px-3">
+                <i class="fa fa-check me-1"></i> Approve & Publish Now
+            </button>
+        </form>
+    </div>
+    @endif
+
+    <form action="{{ route('admin.articles.update', $article->id) }}" method="POST" enctype="multipart/form-data" id="articleForm">
         @csrf
         @method('PUT')
         <div class="row g-4">
-            <div class="col-md-8">
-                <div class="mb-3">
-                    <label class="form-label fw-bold">Article Title <span class="text-danger">*</span></label>
-                    <input type="text" name="title" class="form-control" value="{{ $article->title }}" required>
-                </div>
-                
-                <div class="mb-3">
-                    <label class="form-label fw-bold">Content <span class="text-danger">*</span></label>
-                    <textarea name="content" class="form-control" rows="15" required>{{ $article->content }}</textarea>
+            {{-- Main Big Editing Canvas (Like Microsoft Word) --}}
+            <div class="col-lg-8 col-xl-9">
+                <div class="editor-wrapper shadow-sm">
+                    {{-- Title Input --}}
+                    <div class="mb-4">
+                        <label class="form-label fw-bold text-dark fs-6">Article Headline / Title <span class="text-danger">*</span></label>
+                        <input type="text" name="title" class="form-control title-input" required value="{{ old('title', $article->title) }}">
+                    </div>
+
+                    {{-- Microsoft Word Rich Content Area --}}
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <label class="form-label fw-bold text-dark fs-6 mb-0">
+                                <i class="fa fa-file-alt text-primary me-1"></i> Article Body (Word Processor) <span class="text-danger">*</span>
+                            </label>
+                            <span class="badge bg-light text-muted border">
+                                <i class="fa fa-expand me-1"></i> Use Fullscreen in toolbar for expanded view
+                            </span>
+                        </div>
+                        <textarea id="articleEditor" name="content" class="form-control" style="min-height: 600px;">{{ old('content', $article->content) }}</textarea>
+                    </div>
                 </div>
             </div>
-            
-            <div class="col-md-4">
-                <div class="mb-3">
-                    <label class="form-label fw-bold">Category <span class="text-danger">*</span></label>
-                    <select name="category_id" class="form-control" required>
-                        <option value="">Select Category</option>
-                        @foreach($categories as $category)
-                            <option value="{{ $category->id }}" {{ $article->category_id == $category->id ? 'selected' : '' }}>{{ $category->name }}</option>
-                        @endforeach
-                    </select>
-                </div>
 
-                <div class="mb-3">
-                    <label class="form-label fw-bold">Featured Image</label>
-                    <div class="mb-2 rounded border bg-light d-flex align-items-center justify-content-center" id="imagePreviewWrap" style="{{ $article->featured_image ? '' : 'display: none;' }} height: 280px; overflow: hidden;">
-                        <img id="imagePreview" src="{{ $article->featured_image ? (str_starts_with($article->featured_image, 'http') ? $article->featured_image : asset('storage/' . $article->featured_image)) : '#' }}" alt="Featured Image" style="max-width: 100%; max-height: 100%; object-fit: contain;">
+            {{-- Right Sidebar Publishing & Media Controls --}}
+            <div class="col-lg-4 col-xl-3">
+                {{-- Publish Status Card --}}
+                <div class="sidebar-card shadow-sm">
+                    <h6 class="fw-bold text-dark mb-3"><i class="fa fa-paper-plane text-primary me-2"></i>Publishing Desk</h6>
+                    
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold text-muted">Category <span class="text-danger">*</span></label>
+                        <select name="category_id" class="form-select" required>
+                            <option value="">-- Choose Category --</option>
+                            @foreach($categories as $category)
+                                <option value="{{ $category->id }}" {{ old('category_id', $article->category_id) == $category->id ? 'selected' : '' }}>
+                                    {{ $category->name }}
+                                </option>
+                            @endforeach
+                        </select>
                     </div>
-                    <input type="file" name="image" class="form-control" accept="image/*" onchange="previewImage(event)">
-                    <small class="text-muted mt-1 d-block">Recommended size: 1200x800px. Leave empty to keep existing image.</small>
+
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold text-muted">Action / Status</label>
+                        <select name="is_published" class="form-select fw-semibold">
+                            @if($isAdmin)
+                                <option value="1" {{ $article->status === 'published' ? 'selected' : '' }}>Published (Live)</option>
+                                <option value="0" {{ $article->status !== 'published' ? 'selected' : '' }}>Save as Draft / Pending</option>
+                            @else
+                                <option value="1" {{ $article->status === 'pending' ? 'selected' : '' }}>Submit for Chief Editor Review</option>
+                                <option value="0" {{ $article->status === 'draft' ? 'selected' : '' }}>Save as Draft (Private)</option>
+                            @endif
+                        </select>
+                    </div>
+
+                    @if($isAdmin)
+                    <div class="mb-2 form-check">
+                        <input type="checkbox" class="form-check-input" id="is_featured" name="is_featured" value="1" {{ old('is_featured', $article->is_featured) ? 'checked' : '' }}>
+                        <label class="form-check-label small fw-bold text-dark" for="is_featured">
+                            <i class="fa fa-star text-warning me-1"></i> Hero Banner Feature
+                        </label>
+                    </div>
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" class="form-check-input" id="is_breaking" name="is_breaking" value="1" {{ old('is_breaking', $article->is_breaking) ? 'checked' : '' }}>
+                        <label class="form-check-label small fw-bold text-danger" for="is_breaking">
+                            <i class="fa fa-bolt text-danger me-1"></i> Breaking News Flag
+                        </label>
+                    </div>
+                    @endif
+
+                    <div class="mt-4 pt-3 border-top">
+                        <button type="submit" class="btn btn-primary w-100 fw-bold py-2 shadow-sm" id="submitBtn">
+                            <i class="fa fa-save me-2"></i> {{ $isAdmin ? 'Update Article' : 'Update & Submit' }}
+                        </button>
+                    </div>
                 </div>
 
-                <div class="mb-3">
-                    <label class="form-label fw-bold">Additional Images</label>
+                {{-- Featured Image Box with Icon Placeholder (No Broken Image) --}}
+                <div class="sidebar-card shadow-sm">
+                    @php
+                        $hasExistingImg = !empty($article->featured_image);
+                        $imgUrl = $hasExistingImg ? (str_starts_with($article->featured_image, 'http') ? $article->featured_image : asset('storage/' . $article->featured_image)) : '';
+                    @endphp
+
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <h6 class="fw-bold text-dark mb-0"><i class="fa fa-image text-primary me-2"></i>Featured Cover Image</h6>
+                        <button type="button" class="btn btn-sm text-danger p-0 {{ $hasExistingImg ? '' : 'd-none' }}" id="clearImageBtn" onclick="clearFeaturedImage()" title="Remove/Change Image">
+                            <i class="fa fa-times-circle"></i> Remove
+                        </button>
+                    </div>
+                    <p class="text-muted small mb-2">Main article cover image.</p>
+
+                    <div class="image-dropzone mb-3" id="imageDropzone">
+                        {{-- Icon Placeholder when no image is present --}}
+                        <div id="imagePlaceholder" class="text-center p-3 {{ $hasExistingImg ? 'd-none' : '' }}">
+                            <div class="mb-2 mx-auto d-inline-flex align-items-center justify-content-center rounded-circle bg-white shadow-sm border" style="width: 52px; height: 52px;">
+                                <i class="fa fa-image fa-2x text-primary"></i>
+                            </div>
+                            <div class="fw-bold text-dark small">No image provided</div>
+                            <small class="text-muted d-block mt-1">Recommended: 1200x800px</small>
+                        </div>
+
+                        {{-- Preview image (with safe error handler to avoid broken icon) --}}
+                        <img id="imagePreview" 
+                             src="{{ $imgUrl }}" 
+                             alt="Featured Image" 
+                             class="{{ $hasExistingImg ? '' : 'd-none' }}"
+                             onerror="this.classList.add('d-none'); document.getElementById('imagePlaceholder').classList.remove('d-none');">
+                    </div>
+
+                    <input type="file" name="image" id="featuredImageInput" class="form-control form-control-sm" accept="image/*" onchange="handleImagePreview(event)">
+                    <small class="text-muted mt-1 d-block" style="font-size: 11px;">Leave empty to keep existing image</small>
+                </div>
+
+                {{-- Additional Gallery Images --}}
+                <div class="sidebar-card shadow-sm">
+                    <h6 class="fw-bold text-dark mb-2"><i class="fa fa-images text-info me-2"></i>Extra Gallery Photos</h6>
 
                     @if($article->images->isNotEmpty())
-                    <div class="d-flex flex-wrap gap-2 mb-2">
+                    <label class="form-label small fw-bold text-muted mb-1">Existing Gallery Photos:</label>
+                    <div class="d-flex flex-wrap gap-2 mb-3">
                         @foreach($article->images as $image)
                         <div class="position-relative">
-                            <div class="rounded border bg-light d-flex align-items-center justify-content-center" style="width: 90px; height: 90px; overflow: hidden;">
-                                <img src="{{ asset('storage/' . $image->image_path) }}" style="max-width:100%; max-height:100%; object-fit: contain;">
+                            <div class="rounded-3 border bg-light d-flex align-items-center justify-content-center shadow-sm" style="width: 76px; height: 76px; overflow: hidden;">
+                                <img src="{{ asset('storage/' . $image->image_path) }}" style="width:100%; height:100%; object-fit: cover;" onerror="this.parentElement.innerHTML='<i class=\'fa fa-image text-muted\'></i>';">
                             </div>
-                            <label class="position-absolute top-0 end-0 bg-white rounded-circle shadow-sm d-flex align-items-center justify-content-center" style="width: 22px; height: 22px; margin: 3px; cursor: pointer;" title="Remove this image">
+                            <label class="position-absolute top-0 end-0 bg-white rounded-circle shadow-sm d-flex align-items-center justify-content-center" style="width: 22px; height: 22px; margin: 3px; cursor: pointer;" title="Check to delete image">
                                 <input type="checkbox" name="remove_images[]" value="{{ $image->id }}" class="form-check-input m-0" style="cursor: pointer;">
                             </label>
                         </div>
                         @endforeach
                     </div>
-                    <small class="text-muted d-block mb-2">Check an image's box to remove it when you save.</small>
+                    <small class="text-muted d-block mb-3" style="font-size: 11px;">Check the top-right box on any photo to remove it on save.</small>
                     @endif
 
-                    <input type="file" name="gallery_images[]" id="galleryInput" class="form-control" accept="image/*" multiple onchange="previewGallery(event)">
-                    <small class="text-muted mt-1 d-block">Optional. Add more images to appear alongside the article.</small>
-                    <div id="galleryPreview" class="d-flex flex-wrap gap-2 mt-2"></div>
-                </div>
-
-                <div class="mb-3">
-                    <label class="form-label fw-bold">Publish Status</label>
-                    <select name="is_published" class="form-control">
-                        @if(auth()->user() && auth()->user()->isAdmin())
-                            <option value="1" {{ $article->status === 'published' ? 'selected' : '' }}>Published</option>
-                            <option value="0" {{ $article->status !== 'published' ? 'selected' : '' }}>Save as Draft / Pending</option>
-                        @else
-                            <option value="1" {{ $article->status === 'pending' ? 'selected' : '' }}>Submit for Review</option>
-                            <option value="0" {{ $article->status === 'draft' ? 'selected' : '' }}>Save as Draft</option>
-                        @endif
-                    </select>
-                </div>
-                
-                @if(auth()->user() && auth()->user()->isAdmin())
-                <div class="mb-3 form-check mt-3">
-                    <input type="checkbox" class="form-check-input" id="is_featured" name="is_featured" value="1" {{ $article->is_featured ? 'checked' : '' }}>
-                    <label class="form-check-label fw-bold text-primary" for="is_featured"><i class="fa fa-star me-1"></i> Feature in Hero Banner</label>
-                </div>
-                <div class="mb-3 form-check">
-                    <input type="checkbox" class="form-check-input" id="is_breaking" name="is_breaking" value="1" {{ $article->is_breaking ? 'checked' : '' }}>
-                    <label class="form-check-label fw-bold text-danger" for="is_breaking"><i class="fa fa-bolt me-1"></i> Mark as Breaking News</label>
-                </div>
-                @endif
-                
-                <div class="mt-4 pt-3 border-top">
-                    <button type="submit" class="btn btn-primary w-100 fw-bold py-2"><i class="fa fa-save me-2"></i> {{ auth()->user() && auth()->user()->isAdmin() ? 'Update Article' : 'Update & Submit' }}</button>
+                    <label class="form-label small fw-bold text-muted mb-1">Add More Photos:</label>
+                    <input type="file" name="gallery_images[]" id="galleryInput" class="form-control form-control-sm" accept="image/*" multiple onchange="handleGalleryPreview(event)">
+                    <div id="galleryPreview" class="d-flex flex-wrap gap-2 mt-3"></div>
                 </div>
             </div>
         </div>
     </form>
 </div>
+@endsection
 
 @section('scripts')
+{{-- TinyMCE 6 Rich Text Editor (Word Processor) --}}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/tinymce/6.8.3/tinymce.min.js"></script>
 <script>
-    function previewImage(event) {
-        const reader = new FileReader();
-        reader.onload = function(){
-            const output = document.getElementById('imagePreview');
-            output.src = reader.result;
-            document.getElementById('imagePreviewWrap').style.display = 'flex';
-        };
-        reader.readAsDataURL(event.target.files[0]);
+    document.addEventListener('DOMContentLoaded', function () {
+        tinymce.init({
+            selector: '#articleEditor',
+            min_height: 620,
+            height: 650,
+            menubar: 'file edit view insert format tools table help',
+            plugins: [
+                'advlist', 'autolink', 'lists', 'link', 'image', 'charmap', 'preview',
+                'anchor', 'searchreplace', 'visualblocks', 'code', 'fullscreen',
+                'insertdatetime', 'media', 'table', 'help', 'wordcount', 'codesample', 'directionality'
+            ],
+            toolbar1: 'undo redo | blocks fontfamily fontsize | bold italic underline strikethrough | forecolor backcolor | removeformat',
+            toolbar2: 'alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | table link image media hr | fullscreen preview code',
+            toolbar_mode: 'sliding',
+            font_family_formats: 'Outfit=outfit,sans-serif; Inter=inter,sans-serif; Arial=arial,helvetica,sans-serif; Georgia=georgia,palatino; Times New Roman=times new roman,times; Courier New=courier new,courier;',
+            font_size_formats: '11px 12px 14px 16px 18px 20px 24px 28px 32px 36px',
+            content_style: `
+                body {
+                    font-family: 'Outfit', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+                    font-size: 16px;
+                    line-height: 1.75;
+                    padding: 24px;
+                    color: #1e293b;
+                    background-color: #ffffff;
+                }
+                img {
+                    max-width: 100%;
+                    height: auto;
+                    border-radius: 8px;
+                    margin: 12px 0;
+                    display: inline-block;
+                }
+                h1, h2, h3, h4 {
+                    font-weight: 700;
+                    color: #0f172a;
+                    margin-top: 1.2em;
+                    margin-bottom: 0.6em;
+                }
+                blockquote {
+                    border-left: 4px solid #1a56db;
+                    padding-left: 16px;
+                    margin-left: 0;
+                    font-style: italic;
+                    color: #475569;
+                }
+                table {
+                    border-collapse: collapse;
+                    width: 100%;
+                    margin: 16px 0;
+                }
+                table td, table th {
+                    border: 1px solid #cbd5e1;
+                    padding: 8px 12px;
+                }
+            `,
+            image_title: true,
+            automatic_uploads: true,
+            image_caption: true,
+            image_advtab: true,
+            images_upload_handler: function (blobInfo, progress) {
+                return new Promise(function (resolve, reject) {
+                    const formData = new FormData();
+                    formData.append('file', blobInfo.blob(), blobInfo.filename());
+                    formData.append('_token', '{{ csrf_token() }}');
+
+                    fetch('{{ route("admin.articles.upload-editor-image") }}', {
+                        method: 'POST',
+                        body: formData
+                    })
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error('HTTP error ' + response.status);
+                        }
+                        return response.json();
+                    })
+                    .then(result => {
+                        if (result && result.location) {
+                            resolve(result.location);
+                        } else {
+                            reject('Image upload failed');
+                        }
+                    })
+                    .catch(error => {
+                        reject('Image upload failed: ' + error.message);
+                    });
+                });
+            },
+            branding: false,
+            promotion: false,
+            statusbar: true,
+            elementpath: true
+        });
+    });
+
+    // Handle Featured Image Preview with Placeholder Fallback
+    function handleImagePreview(event) {
+        const file = event.target.files[0];
+        const preview = document.getElementById('imagePreview');
+        const placeholder = document.getElementById('imagePlaceholder');
+        const clearBtn = document.getElementById('clearImageBtn');
+
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                preview.src = e.target.result;
+                preview.classList.remove('d-none');
+                placeholder.classList.add('d-none');
+                clearBtn.classList.remove('d-none');
+            };
+            reader.readAsDataURL(file);
+        } else {
+            clearFeaturedImage();
+        }
     }
 
-    function previewGallery(event) {
+    function clearFeaturedImage() {
+        const input = document.getElementById('featuredImageInput');
+        const preview = document.getElementById('imagePreview');
+        const placeholder = document.getElementById('imagePlaceholder');
+        const clearBtn = document.getElementById('clearImageBtn');
+
+        input.value = '';
+        preview.src = '';
+        preview.classList.add('d-none');
+        placeholder.classList.remove('d-none');
+        clearBtn.classList.add('d-none');
+    }
+
+    // Handle Extra Gallery Images Preview
+    function handleGalleryPreview(event) {
         const container = document.getElementById('galleryPreview');
         container.innerHTML = '';
         Array.from(event.target.files).forEach(function (file) {
             const reader = new FileReader();
-            reader.onload = function () {
+            reader.onload = function (e) {
                 const thumb = document.createElement('div');
-                thumb.className = 'rounded border bg-light d-flex align-items-center justify-content-center';
-                thumb.style.cssText = 'width: 90px; height: 90px; overflow: hidden;';
-                thumb.innerHTML = `<img src="${reader.result}" style="max-width:100%; max-height:100%; object-fit: contain;">`;
+                thumb.className = 'rounded-3 border bg-light d-flex align-items-center justify-content-center shadow-sm position-relative';
+                thumb.style.cssText = 'width: 76px; height: 76px; overflow: hidden;';
+                thumb.innerHTML = `<img src="${e.target.result}" style="width:100%; height:100%; object-fit: cover;">`;
                 container.appendChild(thumb);
             };
             reader.readAsDataURL(file);
         });
     }
 </script>
-@endsection
 @endsection

@@ -1,6 +1,6 @@
 @extends('admin.layout')
 
-@section('title', 'Platform Dashboard')
+@section('title', $isAdmin ? 'Platform Dashboard (Chief Editor)' : 'Journalist Desk')
 
 @section('styles')
 <style>
@@ -11,40 +11,45 @@
         padding: 20px;
         border: 1px solid var(--border-color);
         position: relative;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
     }
     .kpi-title {
         color: var(--text-dark);
-        font-size: 14px;
+        font-size: 13px;
         font-weight: 600;
-        margin-bottom: 10px;
+        margin-bottom: 8px;
         display: flex;
         justify-content: space-between;
+        align-items: center;
     }
     .kpi-title i {
-        color: #d1d5db;
+        color: #94a3b8;
+        font-size: 15px;
     }
     .kpi-value {
-        font-size: 28px;
-        font-weight: 700;
+        font-size: 26px;
+        font-weight: 800;
         color: var(--text-dark);
         display: flex;
         align-items: baseline;
     }
+    .kpi-sub {
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--text-muted);
+        margin-top: 6px;
+    }
     .kpi-change {
-        font-size: 13px;
-        font-weight: 600;
-        margin-left: 10px;
+        font-size: 12px;
+        font-weight: 700;
+        margin-left: 8px;
     }
-    .text-success-custom { color: var(--brand-primary); }
-    .text-danger-custom { color: var(--brand-danger); }
-    
-    .kpi-chart-img {
-        width: 100%;
-        height: 40px;
-        object-fit: cover;
-        opacity: 0.7;
-        margin-top: 10px;
-    }
+    .text-success-custom { color: #16a34a; }
+    .text-danger-custom { color: #dc2626; }
+    .text-warning-custom { color: #d97706; }
 
     /* Main Chart Area */
     .chart-panel {
@@ -58,7 +63,7 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
-        margin-bottom: 30px;
+        margin-bottom: 24px;
     }
     .chart-legend {
         display: flex;
@@ -75,165 +80,365 @@
         border-radius: 50%;
         margin-right: 6px;
     }
-    .legend-1::before { background-color: var(--brand-primary); }
+    .legend-views::before { background-color: #22c55e; }
+    .legend-articles::before { background-color: #1a56db; }
 
-    .time-filters {
+    /* Geo Panels */
+    .geo-card {
+        background: #fff;
+        border-radius: 12px;
+        border: 1px solid var(--border-color);
+        padding: 20px;
+        height: 100%;
+    }
+    .geo-header {
         display: flex;
-        background: var(--bg-color);
-        border-radius: 8px;
-        padding: 4px;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 16px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--border-color);
     }
-    .time-filter {
-        padding: 6px 16px;
-        font-size: 13px;
-        font-weight: 600;
-        color: var(--text-muted);
-        cursor: pointer;
-        border-radius: 6px;
+    .geo-title {
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--text-dark);
+        margin: 0;
     }
-    .time-filter.active {
-        background: var(--brand-primary);
-        color: #fff;
+    .geo-badge {
+        font-size: 11px;
+        font-weight: 700;
+        padding: 3px 8px;
+        border-radius: 20px;
+        background: #f1f5f9;
+        color: #475569;
     }
-
-    .fake-chart {
-        width: 100%;
-        height: 250px;
-        background: repeating-linear-gradient(
-            to bottom,
-            transparent,
-            transparent 49px,
-            #f3f4f6 49px,
-            #f3f4f6 50px
-        );
-        position: relative;
+    .country-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 8px 0;
+        border-bottom: 1px dashed #f1f5f9;
     }
-    .chart-line {
-        position: absolute;
-        top: 50px; left: 0; right: 0; height: 100px;
-        border-top: 3px solid var(--brand-primary);
-        border-radius: 50% 50% 0 0 / 20px 20px 0 0;
-        opacity: 0.8;
+    .country-row:last-child {
+        border-bottom: none;
     }
-    
-    .chart-fill {
-        position: absolute;
-        top: 50px; left: 0; right: 0; height: 175px;
-        background: linear-gradient(to bottom, var(--brand-primary-light), transparent);
-        border-radius: 50% 50% 0 0 / 20px 20px 0 0;
-        opacity: 0.3;
+    .country-flag {
+        font-size: 20px;
+        line-height: 1;
+        margin-right: 8px;
+    }
+    .progress-compact {
+        height: 6px;
+        border-radius: 3px;
+        background-color: #f1f5f9;
+        margin-top: 4px;
+        overflow: hidden;
     }
 </style>
 @endsection
 
 @section('content')
-<!-- KPI Cards -->
-<div class="row g-4 row-cols-1 row-cols-md-2 row-cols-xl-5">
-    <!-- Total Views -->
+
+{{-- Chief Editor Pending Approval Alert --}}
+@if($isAdmin && $pendingArticles > 0)
+<div class="alert alert-warning mb-4 d-flex align-items-center justify-content-between p-3 border-0 shadow-sm" style="border-radius: 10px; background-color: #fef3c7; border-left: 4px solid #f59e0b !important;">
+    <div class="d-flex align-items-center">
+        <i class="fa fa-bell text-warning fs-4 me-3"></i>
+        <div>
+            <h6 class="fw-bold mb-1 text-dark">Chief Editor Review Required</h6>
+            <span class="text-muted small">There are <strong>{{ $pendingArticles }}</strong> journalist {{ $pendingArticles === 1 ? 'article' : 'articles' }} submitted and waiting for your approval before publishing live.</span>
+        </div>
+    </div>
+    <a href="{{ route('admin.articles.index', ['status' => 'pending']) }}" class="btn btn-warning btn-sm fw-bold px-3">
+        <i class="fa fa-check-circle me-1"></i> Review & Approve Articles
+    </a>
+</div>
+@endif
+
+<!-- Real Data KPI Cards -->
+<div class="row g-3 row-cols-1 row-cols-sm-2 row-cols-xl-5">
+    <!-- Real Views -->
     <div class="col">
-        <div class="kpi-card">
-            <div class="kpi-title">Total Platform Views <i class="fa fa-eye"></i></div>
-            <div class="kpi-value text-primary" id="kpi-views">
-                {{ number_format($totalViews ?? 0) }}
+        <div class="kpi-card shadow-sm">
+            <div>
+                <div class="kpi-title">{{ $isAdmin ? 'Real Platform Views' : 'My Article Views' }} <i class="fa fa-chart-line text-dark"></i></div>
+                <div class="kpi-value text-dark" id="kpi-views">
+                    {{ number_format($totalViews) }}
+                </div>
             </div>
-            <svg class="kpi-chart-img" viewBox="0 0 100 30" preserveAspectRatio="none">
-                <polyline points="0,25 20,20 40,15 60,10 80,15 100,5" fill="none" stroke="var(--brand-primary)" stroke-width="2"/>
-            </svg>
+            <div class="kpi-sub d-flex align-items-center justify-content-between">
+                <span><i class="fa fa-users me-1 text-dark"></i> Unique: <strong id="kpi-unique">{{ number_format($uniqueVisitors) }}</strong></span>
+                <span class="badge bg-light text-dark border" style="font-size: 10px;">Live Data</span>
+            </div>
         </div>
     </div>
 
-    <!-- Articles -->
+    <!-- Total Articles -->
     <div class="col">
-        <div class="kpi-card">
-            <div class="kpi-title">Total Articles <i class="fa fa-newspaper"></i></div>
-            <div class="kpi-value" id="kpi-articles">
-                {{ number_format($totalArticles ?? 0) }}
+        <div class="kpi-card shadow-sm">
+            <div>
+                <div class="kpi-title">{{ $isAdmin ? 'Total Articles' : 'My Total Articles' }} <i class="fa fa-newspaper text-dark"></i></div>
+                <div class="kpi-value" id="kpi-articles">
+                    {{ number_format($totalArticles) }}
+                </div>
             </div>
-            <!-- Sparkline -->
-            <svg class="kpi-chart-img" viewBox="0 0 100 30" preserveAspectRatio="none">
-                <polyline points="0,20 20,25 40,15 60,20 80,5 100,10" fill="none" stroke="var(--brand-primary)" stroke-width="2"/>
-            </svg>
-        </div>
-    </div>
-    
-    <!-- Users -->
-    <div class="col">
-        <div class="kpi-card">
-            <div class="kpi-title">Platform Users <i class="fa fa-users"></i></div>
-            <div class="kpi-value" id="kpi-users">
-                {{ number_format($totalUsers ?? 0) }}
+            <div class="kpi-sub d-flex justify-content-between">
+                <span>Published: <strong>{{ number_format($totalArticles - $pendingArticles) }}</strong></span>
+                <a href="{{ route('admin.articles.index') }}" class="text-decoration-none">Manage &rarr;</a>
             </div>
-            <svg class="kpi-chart-img" viewBox="0 0 100 30" preserveAspectRatio="none">
-                <polyline points="0,15 20,20 40,10 60,15 80,5 100,5" fill="none" stroke="var(--brand-primary)" stroke-width="2"/>
-            </svg>
         </div>
     </div>
 
-    <!-- Comments -->
+    <!-- Pending Articles -->
     <div class="col">
-        <div class="kpi-card">
-            <div class="kpi-title">Pending Comments <i class="fa fa-comments"></i></div>
-            <div class="kpi-value">
-                <span id="kpi-comments">{{ number_format($pendingComments ?? 0) }}</span>
-                @if(isset($pendingComments) && $pendingComments > 0)
-                    <span class="kpi-change text-danger-custom" id="kpi-comments-status">Require review</span>
-                @else
-                    <span class="kpi-change text-success-custom" id="kpi-comments-status">All clear</span>
-                @endif
+        <div class="kpi-card shadow-sm">
+            <div>
+                <div class="kpi-title">{{ $isAdmin ? 'Pending Approval' : 'Awaiting Approval' }} <i class="fa fa-hourglass-half text-dark"></i></div>
+                <div class="kpi-value text-dark">
+                    <span id="kpi-pending-articles">{{ number_format($pendingArticles) }}</span>
+                    @if($pendingArticles > 0)
+                        <span class="kpi-change text-warning-custom">Need review</span>
+                    @else
+                        <span class="kpi-change text-success-custom">Cleared</span>
+                    @endif
+                </div>
             </div>
-            <svg class="kpi-chart-img" viewBox="0 0 100 30" preserveAspectRatio="none">
-                <polyline points="0,25 20,15 40,20 60,10 80,15 100,10" fill="none" stroke="{{ isset($pendingComments) && $pendingComments > 0 ? 'var(--brand-danger)' : 'var(--brand-primary)' }}" stroke-width="2"/>
-            </svg>
+            <div class="kpi-sub d-flex justify-content-between">
+                <span>Chief Editor Queue</span>
+                <a href="{{ route('admin.articles.index', ['status' => 'pending']) }}" class="text-decoration-none">View &rarr;</a>
+            </div>
         </div>
     </div>
 
-    <!-- Ad Requests -->
+    <!-- Pending Comments -->
     <div class="col">
-        <div class="kpi-card">
-            <div class="kpi-title">New Ad Requests <i class="fa fa-bullhorn"></i></div>
-            <div class="kpi-value">
-                <span id="kpi-ads">{{ number_format($activeAdRequests ?? 0) }}</span>
-                @if(isset($activeAdRequests) && $activeAdRequests > 0)
-                    <span class="kpi-change text-success-custom" id="kpi-ads-status">Action needed</span>
-                @endif
+        <div class="kpi-card shadow-sm">
+            <div>
+                <div class="kpi-title">{{ $isAdmin ? 'Pending Comments' : 'My Pending Comments' }} <i class="fa fa-comments text-dark"></i></div>
+                <div class="kpi-value">
+                    <span id="kpi-comments">{{ number_format($pendingComments) }}</span>
+                    @if($pendingComments > 0)
+                        <span class="kpi-change text-danger-custom" id="kpi-comments-status">Action needed</span>
+                    @else
+                        <span class="kpi-change text-success-custom" id="kpi-comments-status">All clear</span>
+                    @endif
+                </div>
             </div>
-            <svg class="kpi-chart-img" viewBox="0 0 100 30" preserveAspectRatio="none">
-                <polyline points="0,25 20,15 40,20 60,5 80,10 100,5" fill="none" stroke="var(--brand-primary)" stroke-width="2"/>
-            </svg>
+            <div class="kpi-sub d-flex justify-content-between">
+                <span>Reader comments</span>
+                <a href="{{ route('admin.comments.index') }}" class="text-decoration-none">Moderate &rarr;</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- System Users / Ads -->
+    <div class="col">
+        <div class="kpi-card shadow-sm">
+            @if($isAdmin)
+                <div>
+                    <div class="kpi-title">New Ad Requests <i class="fa fa-bullhorn text-dark"></i></div>
+                    <div class="kpi-value">
+                        <span id="kpi-ads">{{ number_format($activeAdRequests) }}</span>
+                        @if($activeAdRequests > 0)
+                            <span class="kpi-change text-success-custom" id="kpi-ads-status">Pending</span>
+                        @endif
+                    </div>
+                </div>
+                <div class="kpi-sub d-flex justify-content-between">
+                    <span>Staff count: <strong>{{ $totalUsers }}</strong></span>
+                    <a href="{{ route('admin.ads.index') }}" class="text-decoration-none">Manage &rarr;</a>
+                </div>
+            @else
+                <div>
+                    <div class="kpi-title">Journalist Role <i class="fa fa-user-check text-dark"></i></div>
+                    <div class="kpi-value fs-5 text-dark">
+                        {{ auth()->user()->name }}
+                    </div>
+                </div>
+                <div class="kpi-sub text-muted">
+                    <span>Strict isolated workspace</span>
+                </div>
+            @endif
         </div>
     </div>
 </div>
 
-<!-- Main Chart -->
-<div class="chart-panel">
+<!-- Audience Geography & Real Visitor Locations Section -->
+<div class="row g-4 mt-2">
+    <!-- Top Countries -->
+    <div class="col-lg-6 col-xl-4">
+        <div class="geo-card shadow-sm">
+            <div class="geo-header">
+                <div>
+                    <h6 class="geo-title"><i class="fa fa-globe-africa text-dark me-2"></i>Visitor Locations (Countries)</h6>
+                    <small class="text-muted">Real-time geolocation tracking</small>
+                </div>
+                <span class="geo-badge"><i class="fa fa-circle text-dark me-1" style="font-size: 8px;"></i> Real IP</span>
+            </div>
+
+            @if($topCountries->isNotEmpty())
+                <div class="d-flex flex-column gap-2">
+                    @foreach($topCountries as $country)
+                    <div>
+                        <div class="country-row">
+                            <div class="d-flex align-items-center">
+                                <span class="country-flag">{{ $country->flag }}</span>
+                                <div>
+                                    <span class="fw-bold text-dark fs-6">{{ $country->country }}</span>
+                                    <span class="text-muted small ms-1">({{ $country->country_code }})</span>
+                                </div>
+                            </div>
+                            <div class="text-end">
+                                <span class="fw-bold text-dark">{{ number_format($country->visit_count) }}</span>
+                                <span class="text-muted small">visits ({{ $country->percentage }}%)</span>
+                            </div>
+                        </div>
+                        <div class="progress progress-compact">
+                            <div class="progress-bar bg-dark" role="progressbar" style="width: {{ $country->percentage }}%"></div>
+                        </div>
+                    </div>
+                    @endforeach
+                </div>
+            @else
+                <div class="text-center py-4 text-muted">
+                    <i class="fa fa-map-marker-alt fa-2x mb-2 text-dark opacity-50"></i>
+                    <p class="small mb-0">Waiting for live visitors. Real visitor locations will show here automatically as users browse the site.</p>
+                </div>
+            @endif
+        </div>
+    </div>
+
+    <!-- Top Cities -->
+    <div class="col-lg-6 col-xl-3">
+        <div class="geo-card shadow-sm">
+            <div class="geo-header">
+                <div>
+                    <h6 class="geo-title"><i class="fa fa-city text-dark me-2"></i>Top Visitor Cities</h6>
+                    <small class="text-muted">Real regional concentration</small>
+                </div>
+            </div>
+
+            @if($topCities->isNotEmpty())
+                <ul class="list-unstyled mb-0">
+                    @foreach($topCities as $city)
+                    <li class="d-flex align-items-center justify-content-between py-2 border-bottom">
+                        <div class="d-flex align-items-center">
+                            <span class="badge bg-light text-dark border me-2">
+                                {{ \App\Services\GeoLocationService::countryFlag($city->country_code) }}
+                            </span>
+                            <div>
+                                <strong class="text-dark d-block" style="font-size: 13px;">{{ $city->city }}</strong>
+                                <small class="text-muted">{{ $city->country }}</small>
+                            </div>
+                        </div>
+                        <span class="badge bg-light text-dark border fw-bold px-2 py-1">
+                            {{ number_format($city->visit_count) }} hits
+                        </span>
+                    </li>
+                    @endforeach
+                </ul>
+            @else
+                <div class="text-center py-4 text-muted">
+                    <i class="fa fa-compass fa-2x mb-2 text-dark opacity-50"></i>
+                    <p class="small mb-0">No city records yet. As visitors browse the site, cities will appear here.</p>
+                </div>
+            @endif
+        </div>
+    </div>
+
+    <!-- Real-Time Recent Visitors Feed -->
+    <div class="col-xl-5">
+        <div class="geo-card shadow-sm">
+            <div class="geo-header">
+                <div>
+                    <h6 class="geo-title"><i class="fa fa-satellite-dish text-dark me-2"></i>Recent Visitor Activity</h6>
+                    <small class="text-muted">Live incoming traffic stream</small>
+                </div>
+                <span class="badge bg-light text-dark border px-2 py-1">Live</span>
+            </div>
+
+            @if($recentVisitors->isNotEmpty())
+                <div class="table-responsive" style="max-height: 280px; overflow-y: auto;">
+                    <table class="table table-sm table-hover align-middle mb-0" style="font-size: 12px;">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Location</th>
+                                <th>Page / Article</th>
+                                <th>Device</th>
+                                <th class="text-end">Time</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach($recentVisitors as $log)
+                            <tr>
+                                <td>
+                                    <span class="me-1">{{ $log->flag }}</span>
+                                    <strong>{{ $log->city ?: $log->country }}</strong>, {{ $log->country_code }}
+                                </td>
+                                <td style="max-width: 140px;" class="text-truncate" title="{{ $log->article->title ?? $log->url }}">
+                                    @if($log->article)
+                                        <i class="fa fa-newspaper text-dark me-1"></i>{{ $log->article->title }}
+                                    @else
+                                        <span class="text-muted">{{ parse_url($log->url, PHP_URL_PATH) ?: '/' }}</span>
+                                    @endif
+                                </td>
+                                <td>
+                                    @if($log->device === 'Mobile')
+                                        <i class="fa fa-mobile-alt text-dark" title="Mobile"></i>
+                                    @elseif($log->device === 'Tablet')
+                                        <i class="fa fa-tablet-alt text-dark" title="Tablet"></i>
+                                    @else
+                                        <i class="fa fa-desktop text-dark" title="Desktop"></i>
+                                    @endif
+                                </td>
+                                <td class="text-end text-muted">
+                                    {{ $log->created_at->diffForHumans(null, true, true) }}
+                                </td>
+                            </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
+            @else
+                <div class="text-center py-4 text-muted">
+                    <p class="small mb-0">No live sessions recorded yet.</p>
+                </div>
+            @endif
+        </div>
+    </div>
+</div>
+
+<!-- Main Traffic Chart -->
+<div class="chart-panel shadow-sm">
     <div class="chart-header">
         <div class="d-flex align-items-center">
-            <h5 class="fw-bold mb-0 me-4">Platform Traffic & Content Generation</h5>
+            <h5 class="fw-bold mb-0 me-4">Real Platform Traffic & Publishing History</h5>
             <div class="chart-legend">
-                <span class="legend-item legend-1" style="border-left-color: #22c55e;">Total Views</span>
-                <span class="legend-item legend-1 ms-3">Articles Created</span>
+                <span class="legend-item legend-views">Real Visitor Views</span>
+                <span class="legend-item legend-articles ms-3">Articles Created</span>
             </div>
         </div>
         <div class="time-filters">
-            <div class="time-filter active">Months</div>
+            <div class="time-filter active">Last 6 Months</div>
         </div>
     </div>
     
-    <div style="height: 300px; width: 100%; position: relative;">
+    <div style="height: 280px; width: 100%; position: relative;">
         <canvas id="trafficChart"></canvas>
     </div>
 </div>
 
-<!-- Table -->
-<div class="admin-panel mt-4">
-    <div class="admin-panel-header border-0 pb-0">
-        <h5 class="fw-bold mb-0">Recent Articles</h5>
-        <div class="d-flex gap-2">
-            <div class="table-search">
-                <i class="fa fa-search text-muted"></i>
-                <input type="text" placeholder="Search articles...">
-            </div>
+<!-- Recent Articles Editorial Table -->
+<div class="admin-panel mt-4 shadow-sm">
+    <div class="admin-panel-header border-0 pb-0 flex-wrap gap-2">
+        <div>
+            <h5 class="fw-bold mb-0">{{ $isAdmin ? 'Recent Platform Articles' : 'My Recent Articles' }}</h5>
+            <small class="text-muted">{{ $isAdmin ? 'Chief Editor overview of recent submissions and publications' : 'Your latest drafted and submitted articles' }}</small>
         </div>
+        <a href="{{ route('admin.articles.index') }}" class="btn btn-sm btn-outline-primary fw-bold">
+            View All Articles <i class="fa fa-arrow-right ms-1"></i>
+        </a>
     </div>
     
     <div class="table-responsive">
@@ -242,41 +447,70 @@
                 <tr>
                     <th>Title</th>
                     <th>Category</th>
+                    @if($isAdmin)
+                    <th>Journalist</th>
+                    @endif
                     <th>Status</th>
                     <th>Views</th>
-                    <th>Published</th>
-                    <th>Action</th>
+                    <th>Date</th>
+                    <th class="text-end">Action</th>
                 </tr>
             </thead>
             <tbody>
-                @forelse($recentArticles ?? [] as $article)
+                @forelse($recentArticles as $article)
                 <tr>
-                    <td class="fw-bold text-truncate" style="max-width: 300px;">{{ $article->title }}</td>
+                    <td class="fw-bold text-truncate" style="max-width: 280px;">
+                        {{ $article->title }}
+                    </td>
                     <td><span class="badge-soft-primary">{{ $article->category->name ?? 'General' }}</span></td>
+                    @if($isAdmin)
+                    <td>
+                        <span class="badge bg-light text-dark border">
+                            <i class="fa fa-user me-1 text-primary"></i>
+                            {{ $article->author->name ?? 'Unknown' }}
+                        </span>
+                    </td>
+                    @endif
                     <td>
                         @if($article->status === 'published')
-                            <span class="text-success fw-bold"><i class="fa fa-check-circle me-1"></i> Published</span>
-                        @elseif($article->status === 'archived')
-                            <span class="text-secondary fw-bold"><i class="fa fa-archive me-1"></i> Archived</span>
+                            <span class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1"><i class="fa fa-check-circle me-1"></i> Published</span>
+                        @elseif($article->status === 'pending')
+                            <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle px-2 py-1"><i class="fa fa-hourglass-half me-1"></i> Pending Review</span>
                         @else
-                            <span class="text-warning fw-bold"><i class="fa fa-clock me-1"></i> Draft</span>
+                            <span class="badge bg-secondary-subtle text-secondary border border-secondary-subtle px-2 py-1"><i class="fa fa-clock me-1"></i> Draft</span>
                         @endif
                     </td>
                     <td>{{ number_format($article->views ?? 0) }}</td>
                     <td>{{ $article->created_at->format('M d, Y') }}</td>
-                    <td>
-                        <a href="{{ route('frontend.article', $article->slug ?? 'default-slug') }}" target="_blank" class="btn btn-sm btn-light border"><i class="fa fa-eye"></i></a>
-                        <a href="{{ route('admin.articles.edit', $article->id) }}" class="btn btn-sm btn-light border ms-1"><i class="fa fa-pen text-primary"></i></a>
+                    <td class="text-end">
+                        <div class="d-flex justify-content-end gap-1">
+                            @if($isAdmin && $article->status === 'pending')
+                                <form action="{{ route('admin.articles.approve', $article->id) }}" method="POST" class="m-0" onsubmit="return confirm('Approve and publish this article?')">
+                                    @csrf
+                                    <button type="submit" class="btn btn-sm btn-success border fw-bold" title="Chief Editor: Approve & Publish">
+                                        <i class="fa fa-check"></i>
+                                    </button>
+                                </form>
+                            @endif
+
+                            @if($article->status === 'published')
+                                <a href="{{ route('frontend.article', $article->slug ?? 'default-slug') }}" target="_blank" class="btn btn-sm btn-light border" title="View live"><i class="fa fa-eye"></i></a>
+                            @endif
+
+                            <a href="{{ route('admin.articles.edit', $article->id) }}" class="btn btn-sm btn-light border ms-1" title="Edit"><i class="fa fa-pen text-primary"></i></a>
+                        </div>
                     </td>
                 </tr>
                 @empty
                 <tr>
-                    <td colspan="6" class="text-center py-4 text-muted">No articles found in the database.</td>
+                    <td colspan="{{ $isAdmin ? 7 : 6 }}" class="text-center py-4 text-muted">No articles found in the database.</td>
                 </tr>
                 @endforelse
             </tbody>
         </table>
     </div>
+</div>
+@endsection
 
 @section('scripts')
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -299,13 +533,13 @@
                 labels: labels,
                 datasets: [
                     {
-                        label: 'Total Views',
+                        label: 'Real Visitor Views',
                         data: dataViews,
                         borderColor: '#22c55e',
-                        backgroundColor: 'rgba(34, 197, 94, 0.1)',
+                        backgroundColor: 'rgba(34, 197, 94, 0.08)',
                         borderWidth: 3,
                         fill: true,
-                        tension: 0.4,
+                        tension: 0.35,
                         yAxisID: 'y',
                         pointBackgroundColor: '#fff',
                         pointBorderColor: '#22c55e',
@@ -318,9 +552,9 @@
                         data: dataCreated,
                         borderColor: '#1a56db',
                         backgroundColor: 'transparent',
-                        borderWidth: 3,
+                        borderWidth: 2,
                         fill: false,
-                        tension: 0.4,
+                        tension: 0.35,
                         yAxisID: 'y1',
                         borderDash: [5, 5],
                         pointBackgroundColor: '#fff',
@@ -371,25 +605,32 @@
             }
         });
 
-        // Real-time polling every 5 seconds
+        // Real-time polling every 5 seconds for real stats
         setInterval(async () => {
             try {
                 const response = await fetch("{{ route('admin.dashboard.realtime') }}");
                 const data = await response.json();
                 
-                // Format numbers with commas
-                const format = num => new Intl.NumberFormat().format(num);
+                const format = num => new Intl.NumberFormat().format(num || 0);
 
-                document.getElementById('kpi-views').textContent = format(data.totalViews);
-                document.getElementById('kpi-articles').textContent = format(data.totalArticles);
-                document.getElementById('kpi-users').textContent = format(data.totalUsers);
+                const viewsEl = document.getElementById('kpi-views');
+                if (viewsEl) viewsEl.textContent = format(data.totalViews);
+
+                const uniqueEl = document.getElementById('kpi-unique');
+                if (uniqueEl) uniqueEl.textContent = format(data.uniqueVisitors);
+
+                const articlesEl = document.getElementById('kpi-articles');
+                if (articlesEl) articlesEl.textContent = format(data.totalArticles);
                 
+                const pendingArticlesEl = document.getElementById('kpi-pending-articles');
+                if (pendingArticlesEl) pendingArticlesEl.textContent = format(data.pendingArticles);
+
                 const commentsEl = document.getElementById('kpi-comments');
                 const commentsStatus = document.getElementById('kpi-comments-status');
                 if (commentsEl) commentsEl.textContent = format(data.pendingComments);
                 if (commentsStatus) {
                     if (data.pendingComments > 0) {
-                        commentsStatus.textContent = 'Require review';
+                        commentsStatus.textContent = 'Action needed';
                         commentsStatus.className = 'kpi-change text-danger-custom';
                     } else {
                         commentsStatus.textContent = 'All clear';
@@ -398,22 +639,11 @@
                 }
 
                 const adsEl = document.getElementById('kpi-ads');
-                const adsStatus = document.getElementById('kpi-ads-status');
                 if (adsEl) adsEl.textContent = format(data.activeAdRequests);
-                if (adsStatus) {
-                    if (data.activeAdRequests > 0) {
-                        adsStatus.textContent = 'Action needed';
-                        adsStatus.className = 'kpi-change text-success-custom';
-                    } else {
-                        adsStatus.textContent = '';
-                    }
-                }
             } catch (err) {
-                console.error("Failed to fetch real-time stats", err);
+                // Ignore transient polling errors
             }
         }, 5000);
     });
 </script>
-@endsection
-</div>
 @endsection

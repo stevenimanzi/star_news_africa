@@ -72,12 +72,24 @@
 
         <!-- Featured image -->
         @if ($article->featured_image)
-        <div class="article-featured-image">
-          <img src="{{ str_starts_with($article->featured_image, 'http') ? $article->featured_image : asset('storage/' . $article->featured_image) }}" alt="{{ $article->title }}" loading="eager">
+        <div class="article-featured-image" id="featuredImgWrap">
+          <img src="{{ str_starts_with($article->featured_image, 'http') ? $article->featured_image : asset('storage/' . $article->featured_image) }}" 
+               alt="{{ $article->title }}" 
+               loading="eager" 
+               onerror="document.getElementById('featuredImgWrap').style.display='none'; document.getElementById('featuredFallbackWrap').style.display='flex';">
+        </div>
+        <div id="featuredFallbackWrap" class="article-featured-image" style="background:#f1f5f9;height:220px;display:none;align-items:center;justify-content:center;border-radius:var(--radius-lg);margin-bottom:28px;">
+          <div class="text-center text-muted">
+            <i class="fa fa-newspaper fa-4x mb-2 text-secondary opacity-50 d-block"></i>
+            <span class="fw-semibold">Star News Africa</span>
+          </div>
         </div>
         @else
-        <div class="article-featured-image" style="background:var(--light);height:240px;display:flex;align-items:center;justify-content:center;border-radius:var(--radius-lg);margin-bottom:28px;">
-          <i class="fa fa-newspaper fa-4x" style="color:var(--light-border);"></i>
+        <div class="article-featured-image" style="background:#f1f5f9;height:220px;display:flex;align-items:center;justify-content:center;border-radius:var(--radius-lg);margin-bottom:28px;">
+          <div class="text-center text-muted">
+            <i class="fa fa-newspaper fa-4x mb-2 text-secondary opacity-50 d-block"></i>
+            <span class="fw-semibold">Star News Africa</span>
+          </div>
         </div>
         @endif
 
@@ -204,7 +216,7 @@
         <!-- Trending widget -->
         <div class="widget mt-4">
           <div class="widget-header">
-            <i class="fa fa-fire"></i> Izigezweho ubu
+            <i class="fa fa-fire"></i> Amakuru agezweho
           </div>
           <div class="widget-body">
             @if(isset($trendingArticles) && $trendingArticles->count() > 0)

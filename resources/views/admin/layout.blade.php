@@ -150,7 +150,7 @@
         .nav-item i {
             width: 20px;
             margin-right: 12px;
-            color: var(--text-muted);
+            color: #111827 !important;
             text-align: center;
         }
         .nav-item:hover {
@@ -162,7 +162,17 @@
             color: var(--brand-primary);
         }
         .nav-item.active i {
-            color: var(--brand-primary);
+            color: #111827 !important;
+        }
+
+        /* Black Icons Across Admin */
+        .admin-sidebar i,
+        .admin-header i,
+        .header-actions .icon-btn i,
+        .search-bar i,
+        .kpi-title i,
+        .geo-title i {
+            color: #111827 !important;
         }
 
         .sidebar-footer {
@@ -270,10 +280,9 @@
 
     <!-- Sidebar -->
     <aside class="admin-sidebar d-none d-md-flex flex-column">
-        <div class="sidebar-brand">
-            <a href="{{ route('frontend.index') }}" target="_blank" class="d-flex align-items-center text-decoration-none">
-                <img src="{{ asset('images/logo.png') }}" alt="Logo">
-                <div class="brand-text ms-2">Star News Africa<br><span class="text-primary">Dashboard</span></div>
+        <div class="sidebar-brand text-center">
+            <a href="{{ route('frontend.index') }}" target="_blank" class="d-inline-flex align-items-center justify-content-center text-decoration-none w-100">
+                <img src="{{ asset('images/logo.png') }}" alt="Star News Africa" style="max-height: 42px; width: auto; object-fit: contain;">
             </a>
         </div>
         
@@ -284,7 +293,7 @@
             </a>
             
             <a href="{{ route('admin.articles.index') }}" class="nav-item {{ request()->routeIs('admin.articles.*') ? 'active' : '' }}">
-                <i class="fa fa-newspaper"></i> Manage Articles
+                <i class="fa fa-newspaper"></i> {{ auth()->check() && auth()->user()->isAdmin() ? 'Manage Articles' : 'My Articles' }}
             </a>
             @if(auth()->check() && auth()->user()->role === 'admin')
             <a href="{{ route('admin.categories.index') }}" class="nav-item {{ request()->routeIs('admin.categories.*') ? 'active' : '' }}">
@@ -322,8 +331,8 @@
             @endif
             <form method="POST" action="{{ route('logout') }}" class="mt-2">
                 @csrf
-                <button type="submit" class="nav-item w-100 text-start border-0 bg-transparent text-danger">
-                    <i class="fa fa-sign-out-alt text-danger"></i> Logout
+                <button type="submit" class="nav-item w-100 text-start border-0 bg-transparent text-dark">
+                    <i class="fa fa-sign-out-alt"></i> Logout
                 </button>
             </form>
         </div>
@@ -407,8 +416,10 @@
                             <div class="fw-bold">{{ auth()->user()->name }}</div>
                             <div class="text-muted small">{{ auth()->user()->email }}</div>
                         </li>
-                        <li><a class="dropdown-item py-2" href="{{ route('admin.users.edit', auth()->id()) }}"><i class="fa fa-user me-2 text-muted"></i> My Profile</a></li>
-                        <li><a class="dropdown-item py-2" href="{{ route('admin.settings.index') }}"><i class="fa fa-cog me-2 text-muted"></i> Settings</a></li>
+                        @if(auth()->user()->isAdmin())
+                            <li><a class="dropdown-item py-2" href="{{ route('admin.users.edit', auth()->id()) }}"><i class="fa fa-user me-2 text-muted"></i> My Profile</a></li>
+                            <li><a class="dropdown-item py-2" href="{{ route('admin.settings.index') }}"><i class="fa fa-cog me-2 text-muted"></i> Settings</a></li>
+                        @endif
                         <li><hr class="dropdown-divider"></li>
                         <li>
                             <form action="{{ route('logout') }}" method="POST" class="m-0">

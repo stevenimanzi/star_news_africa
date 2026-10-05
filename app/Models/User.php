@@ -35,6 +35,11 @@ class User extends Authenticatable
         return $this->belongsToMany(Article::class, 'bookmarks')->withTimestamps();
     }
 
+    public function articles(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(Article::class);
+    }
+
     public function isAdmin(): bool
     {
         return $this->role === 'admin';
@@ -42,6 +47,6 @@ class User extends Authenticatable
 
     public function isAuthor(): bool
     {
-        return $this->role === 'author';
+        return $this->role === 'author' || $this->role === 'journalist' || $this->role === 'user';
     }
 }
