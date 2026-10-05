@@ -135,6 +135,53 @@
         margin-top: 4px;
         overflow: hidden;
     }
+
+    /* Mobile Responsiveness for Cards & Panels */
+    @media (max-width: 575.98px) {
+        .kpi-card {
+            padding: 12px 10px !important;
+            border-radius: 10px !important;
+            min-height: 100px;
+        }
+        .kpi-title {
+            font-size: 11px !important;
+            margin-bottom: 3px !important;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .kpi-title i {
+            font-size: 12px !important;
+        }
+        .kpi-value {
+            font-size: 20px !important;
+            margin-bottom: 2px !important;
+        }
+        .kpi-sub {
+            font-size: 10px !important;
+            margin-top: 3px !important;
+            line-height: 1.2;
+        }
+        .kpi-sub a {
+            font-size: 10px !important;
+        }
+        .geo-card {
+            padding: 14px 12px !important;
+            border-radius: 10px !important;
+        }
+        .geo-title {
+            font-size: 13.5px !important;
+        }
+        .chart-panel {
+            padding: 14px 12px !important;
+            border-radius: 10px !important;
+        }
+        .chart-header {
+            flex-direction: column;
+            align-items: flex-start !important;
+            gap: 10px;
+        }
+    }
 </style>
 @endsection
 
@@ -142,7 +189,7 @@
 
 {{-- Chief Editor Pending Approval Alert --}}
 @if($isAdmin && $pendingArticles > 0)
-<div class="alert alert-warning mb-4 d-flex align-items-center justify-content-between p-3 border-0 shadow-sm" style="border-radius: 10px; background-color: #fef3c7; border-left: 4px solid #f59e0b !important;">
+<div class="alert alert-warning mb-3 d-flex flex-column flex-sm-row align-items-start align-items-sm-center justify-content-between gap-3 p-3 border-0 shadow-sm" style="border-radius: 10px; background-color: #fef3c7; border-left: 4px solid #f59e0b !important;">
     <div class="d-flex align-items-center">
         <i class="fa fa-bell text-warning fs-4 me-3"></i>
         <div>
@@ -150,40 +197,40 @@
             <span class="text-muted small">There are <strong>{{ $pendingArticles }}</strong> journalist {{ $pendingArticles === 1 ? 'article' : 'articles' }} submitted and waiting for your approval before publishing live.</span>
         </div>
     </div>
-    <a href="{{ route('admin.articles.index', ['status' => 'pending']) }}" class="btn btn-warning btn-sm fw-bold px-3">
+    <a href="{{ route('admin.articles.index', ['status' => 'pending']) }}" class="btn btn-warning btn-sm fw-bold px-3 text-nowrap">
         <i class="fa fa-check-circle me-1"></i> Review & Approve Articles
     </a>
 </div>
 @endif
 
-<!-- Real Data KPI Cards -->
-<div class="row g-3 row-cols-1 row-cols-sm-2 row-cols-xl-5">
+<!-- Real Data KPI Cards: Exactly 2 cards per row on mobile screens -->
+<div class="row g-2 g-md-3">
     <!-- Real Views -->
-    <div class="col">
+    <div class="col-6 col-lg-4 col-xl">
         <div class="kpi-card shadow-sm">
             <div>
-                <div class="kpi-title">{{ $isAdmin ? 'Real Platform Views' : 'My Article Views' }} <i class="fa fa-chart-line text-dark"></i></div>
+                <div class="kpi-title text-truncate">{{ $isAdmin ? 'Real Platform Views' : 'My Article Views' }} <i class="fa fa-chart-line text-dark"></i></div>
                 <div class="kpi-value text-dark" id="kpi-views">
                     {{ number_format($totalViews) }}
                 </div>
             </div>
-            <div class="kpi-sub d-flex align-items-center justify-content-between">
+            <div class="kpi-sub d-flex align-items-center justify-content-between flex-wrap gap-1">
                 <span><i class="fa fa-users me-1 text-dark"></i> Unique: <strong id="kpi-unique">{{ number_format($uniqueVisitors) }}</strong></span>
-                <span class="badge bg-light text-dark border" style="font-size: 10px;">Live Data</span>
+                <span class="badge bg-light text-dark border d-none d-sm-inline-block" style="font-size: 10px;">Live Data</span>
             </div>
         </div>
     </div>
 
     <!-- Total Articles -->
-    <div class="col">
+    <div class="col-6 col-lg-4 col-xl">
         <div class="kpi-card shadow-sm">
             <div>
-                <div class="kpi-title">{{ $isAdmin ? 'Total Articles' : 'My Total Articles' }} <i class="fa fa-newspaper text-dark"></i></div>
+                <div class="kpi-title text-truncate">{{ $isAdmin ? 'Total Articles' : 'My Total Articles' }} <i class="fa fa-newspaper text-dark"></i></div>
                 <div class="kpi-value" id="kpi-articles">
                     {{ number_format($totalArticles) }}
                 </div>
             </div>
-            <div class="kpi-sub d-flex justify-content-between">
+            <div class="kpi-sub d-flex justify-content-between align-items-center flex-wrap gap-1">
                 <span>Published: <strong>{{ number_format($totalArticles - $pendingArticles) }}</strong></span>
                 <a href="{{ route('admin.articles.index') }}" class="text-decoration-none">Manage &rarr;</a>
             </div>
@@ -191,67 +238,67 @@
     </div>
 
     <!-- Pending Articles -->
-    <div class="col">
+    <div class="col-6 col-lg-4 col-xl">
         <div class="kpi-card shadow-sm">
             <div>
-                <div class="kpi-title">{{ $isAdmin ? 'Pending Approval' : 'Awaiting Approval' }} <i class="fa fa-hourglass-half text-dark"></i></div>
+                <div class="kpi-title text-truncate">{{ $isAdmin ? 'Pending Approval' : 'Awaiting Approval' }} <i class="fa fa-hourglass-half text-dark"></i></div>
                 <div class="kpi-value text-dark">
                     <span id="kpi-pending-articles">{{ number_format($pendingArticles) }}</span>
                     @if($pendingArticles > 0)
-                        <span class="kpi-change text-warning-custom">Need review</span>
+                        <span class="kpi-change text-warning-custom d-none d-sm-inline">Review</span>
                     @else
-                        <span class="kpi-change text-success-custom">Cleared</span>
+                        <span class="kpi-change text-success-custom d-none d-sm-inline">Cleared</span>
                     @endif
                 </div>
             </div>
-            <div class="kpi-sub d-flex justify-content-between">
-                <span>Chief Editor Queue</span>
+            <div class="kpi-sub d-flex justify-content-between align-items-center flex-wrap gap-1">
+                <span class="text-truncate">Chief Queue</span>
                 <a href="{{ route('admin.articles.index', ['status' => 'pending']) }}" class="text-decoration-none">View &rarr;</a>
             </div>
         </div>
     </div>
 
     <!-- Pending Comments -->
-    <div class="col">
+    <div class="col-6 col-lg-4 col-xl">
         <div class="kpi-card shadow-sm">
             <div>
-                <div class="kpi-title">{{ $isAdmin ? 'Pending Comments' : 'My Pending Comments' }} <i class="fa fa-comments text-dark"></i></div>
+                <div class="kpi-title text-truncate">{{ $isAdmin ? 'Pending Comments' : 'My Comments' }} <i class="fa fa-comments text-dark"></i></div>
                 <div class="kpi-value">
                     <span id="kpi-comments">{{ number_format($pendingComments) }}</span>
                     @if($pendingComments > 0)
-                        <span class="kpi-change text-danger-custom" id="kpi-comments-status">Action needed</span>
+                        <span class="kpi-change text-danger-custom d-none d-sm-inline" id="kpi-comments-status">Action</span>
                     @else
-                        <span class="kpi-change text-success-custom" id="kpi-comments-status">All clear</span>
+                        <span class="kpi-change text-success-custom d-none d-sm-inline" id="kpi-comments-status">Clear</span>
                     @endif
                 </div>
             </div>
-            <div class="kpi-sub d-flex justify-content-between">
-                <span>Reader comments</span>
+            <div class="kpi-sub d-flex justify-content-between align-items-center flex-wrap gap-1">
+                <span class="text-truncate">Comments</span>
                 <a href="{{ route('admin.comments.index') }}" class="text-decoration-none">Moderate &rarr;</a>
             </div>
         </div>
     </div>
 
     <!-- System Users / Ads -->
-    <div class="col">
+    <div class="col-12 col-sm-6 col-lg-4 col-xl">
         <div class="kpi-card shadow-sm">
             @if($isAdmin)
                 <div>
-                    <div class="kpi-title">New Ad Requests <i class="fa fa-bullhorn text-dark"></i></div>
+                    <div class="kpi-title text-truncate">New Ad Requests <i class="fa fa-bullhorn text-dark"></i></div>
                     <div class="kpi-value">
                         <span id="kpi-ads">{{ number_format($activeAdRequests) }}</span>
                         @if($activeAdRequests > 0)
-                            <span class="kpi-change text-success-custom" id="kpi-ads-status">Pending</span>
+                            <span class="kpi-change text-success-custom ms-2" id="kpi-ads-status">Pending</span>
                         @endif
                     </div>
                 </div>
-                <div class="kpi-sub d-flex justify-content-between">
+                <div class="kpi-sub d-flex justify-content-between align-items-center flex-wrap gap-1">
                     <span>Staff count: <strong>{{ $totalUsers }}</strong></span>
                     <a href="{{ route('admin.ads.index') }}" class="text-decoration-none">Manage &rarr;</a>
                 </div>
             @else
                 <div>
-                    <div class="kpi-title">Journalist Role <i class="fa fa-user-check text-dark"></i></div>
+                    <div class="kpi-title text-truncate">Journalist Role <i class="fa fa-user-check text-dark"></i></div>
                     <div class="kpi-value fs-5 text-dark">
                         {{ auth()->user()->name }}
                     </div>
@@ -265,9 +312,9 @@
 </div>
 
 <!-- Audience Geography & Real Visitor Locations Section -->
-<div class="row g-4 mt-2">
+<div class="row g-3 g-md-4 mt-2">
     <!-- Top Countries -->
-    <div class="col-lg-6 col-xl-4">
+    <div class="col-12 col-lg-6 col-xl-4">
         <div class="geo-card shadow-sm">
             <div class="geo-header">
                 <div>
@@ -310,7 +357,7 @@
     </div>
 
     <!-- Top Cities -->
-    <div class="col-lg-6 col-xl-3">
+    <div class="col-12 col-lg-6 col-xl-3">
         <div class="geo-card shadow-sm">
             <div class="geo-header">
                 <div>
@@ -348,7 +395,7 @@
     </div>
 
     <!-- Real-Time Recent Visitors Feed -->
-    <div class="col-xl-5">
+    <div class="col-12 col-xl-5">
         <div class="geo-card shadow-sm">
             <div class="geo-header">
                 <div>
@@ -411,12 +458,12 @@
 
 <!-- Main Traffic Chart -->
 <div class="chart-panel shadow-sm">
-    <div class="chart-header">
-        <div class="d-flex align-items-center">
-            <h5 class="fw-bold mb-0 me-4">Real Platform Traffic & Publishing History</h5>
-            <div class="chart-legend">
+    <div class="chart-header flex-wrap gap-3">
+        <div class="d-flex align-items-center flex-wrap gap-3">
+            <h5 class="fw-bold mb-0">Real Platform Traffic & Publishing History</h5>
+            <div class="chart-legend flex-wrap gap-3">
                 <span class="legend-item legend-views">Real Visitor Views</span>
-                <span class="legend-item legend-articles ms-3">Articles Created</span>
+                <span class="legend-item legend-articles">Articles Created</span>
             </div>
         </div>
         <div class="time-filters">

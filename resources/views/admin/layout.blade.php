@@ -274,16 +274,97 @@
             font-size: 12px;
             font-weight: 600;
         }
+
+        /* Responsive Sidebar Drawer & Backdrop */
+        .sidebar-backdrop {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(15, 23, 42, 0.55);
+            backdrop-filter: blur(2px);
+            z-index: 1040;
+            display: none;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+        .sidebar-backdrop.show {
+            display: block;
+            opacity: 1;
+        }
+
+        @media (max-width: 767.98px) {
+            .admin-sidebar {
+                transform: translateX(-100%);
+                width: 280px !important;
+                max-width: 85vw;
+                box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.25);
+                z-index: 1050 !important;
+                display: flex !important;
+            }
+            .admin-sidebar.show {
+                transform: translateX(0) !important;
+            }
+            .admin-header {
+                left: 0 !important;
+                padding: 0 14px !important;
+                height: 60px !important;
+            }
+            .admin-main {
+                margin-left: 0 !important;
+                margin-top: 60px !important;
+                padding: 16px 12px !important;
+            }
+            .sidebar-brand {
+                height: 60px !important;
+                padding: 0 16px !important;
+                justify-content: space-between !important;
+            }
+            .admin-header .fw-bold.fs-5 {
+                font-size: 0.95rem !important;
+            }
+            .header-actions {
+                margin-left: auto !important;
+            }
+            .header-actions .icon-btn {
+                width: 34px;
+                height: 34px;
+                margin-left: 6px;
+            }
+            .avatar-circle {
+                width: 34px;
+                height: 34px;
+            }
+            .admin-panel {
+                padding: 16px 12px !important;
+                border-radius: 10px !important;
+                margin-bottom: 16px !important;
+            }
+            .admin-panel-header {
+                flex-direction: column;
+                align-items: stretch !important;
+                gap: 12px;
+            }
+            .table-search {
+                min-width: 100% !important;
+                width: 100% !important;
+            }
+        }
     </style>
 </head>
 <body>
 
     <!-- Sidebar -->
-    <aside class="admin-sidebar d-none d-md-flex flex-column">
-        <div class="sidebar-brand text-center">
-            <a href="{{ route('frontend.index') }}" target="_blank" class="d-inline-flex align-items-center justify-content-center text-decoration-none w-100">
+    <aside class="admin-sidebar flex-column" id="adminSidebar">
+        <div class="sidebar-brand text-center d-flex align-items-center justify-content-between">
+            <a href="{{ route('frontend.index') }}" target="_blank" class="d-inline-flex align-items-center justify-content-center text-decoration-none">
                 <img src="{{ asset('images/logo.png') }}" alt="Star News Africa" style="max-height: 42px; width: auto; object-fit: contain;">
             </a>
+            <!-- Mobile Close Button -->
+            <button type="button" class="btn btn-sm btn-light border-0 d-md-none p-2 rounded-circle" id="sidebarClose" aria-label="Close Navigation">
+                <i class="fa fa-times text-dark fs-6"></i>
+            </button>
         </div>
         
         <div class="sidebar-nav">
@@ -338,9 +419,18 @@
         </div>
     </aside>
 
+    <!-- Sidebar Backdrop for Mobile -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
     <!-- Header -->
     <header class="admin-header">
-        <div class="fw-bold fs-5">@yield('title', 'Platform Dashboard')</div>
+        <div class="d-flex align-items-center gap-2">
+            <!-- Mobile Menu Toggle Button -->
+            <button class="btn btn-light d-md-none border-0 p-2 me-1 rounded-2 shadow-none" id="mobileMenuToggle" aria-label="Open Navigation" type="button">
+                <i class="fa fa-bars fs-5 text-dark"></i>
+            </button>
+            <div class="fw-bold fs-5 text-truncate" style="max-width: 200px;">@yield('title', 'Platform Dashboard')</div>
+        </div>
         
         <div class="d-flex align-items-center">
             <form action="{{ route('admin.search') }}" method="GET" class="search-bar d-none d-md-flex m-0 position-relative" id="globalSearchForm">
@@ -573,6 +663,39 @@
 
                 rowCheckboxes.forEach(cb => {
                     cb.addEventListener('change', updateBulkActionUI);
+                });
+            }
+
+            // Mobile Menu Toggle & Drawer Logic
+            const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+            const sidebarClose = document.getElementById('sidebarClose');
+            const adminSidebar = document.getElementById('adminSidebar');
+            const sidebarBackdrop = document.getElementById('sidebarBackdrop');
+
+            function openMobileSidebar() {
+                if (adminSidebar) adminSidebar.classList.add('show');
+                if (sidebarBackdrop) sidebarBackdrop.classList.add('show');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeMobileSidebar() {
+                if (adminSidebar) adminSidebar.classList.remove('show');
+                if (sidebarBackdrop) sidebarBackdrop.classList.remove('show');
+                document.body.style.overflow = '';
+            }
+
+            if (mobileMenuToggle) mobileMenuToggle.addEventListener('click', openMobileSidebar);
+            if (sidebarClose) sidebarClose.addEventListener('click', closeMobileSidebar);
+            if (sidebarBackdrop) sidebarBackdrop.addEventListener('click', closeMobileSidebar);
+
+            // Auto-close drawer on navigation item click on small screens
+            if (adminSidebar) {
+                adminSidebar.querySelectorAll('.nav-item').forEach(item => {
+                    item.addEventListener('click', () => {
+                        if (window.innerWidth < 768) {
+                            closeMobileSidebar();
+                        }
+                    });
                 });
             }
         });

@@ -1031,7 +1031,6 @@ img { max-width: 100%; height: auto; }
 .admin-content { margin-left: 240px; padding: 28px; }
 
 @media (max-width: 991px) {
-  .admin-sidebar { display: none; }
   .admin-content { margin-left: 0; padding: 16px; }
 }
 
