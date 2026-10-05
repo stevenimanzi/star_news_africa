@@ -4,7 +4,7 @@
 
 @section('content')
 <div class="admin-panel">
-    <div class="admin-panel-header flex-wrap gap-3">
+    <div class="admin-panel-header flex-column flex-sm-row align-items-stretch align-items-sm-center justify-content-between gap-3">
         <div>
             <h5 class="fw-bold mb-1">
                 {{ $isAdmin ? 'Articles Editorial Desk' : 'My Articles' }}
@@ -14,7 +14,7 @@
             </small>
         </div>
 
-        <div class="d-flex align-items-center gap-2">
+        <div class="d-flex align-items-center gap-2 flex-grow-1 flex-sm-grow-0 justify-content-between justify-content-sm-end w-100 w-sm-auto">
             <form id="bulkDeleteForm" action="{{ route('admin.articles.bulk-destroy') }}" method="POST" class="d-none me-2" onsubmit="return confirm('Are you sure you want to delete all selected articles?')">
                 @csrf
                 <button type="submit" class="btn btn-danger btn-sm fw-bold px-3">
@@ -22,7 +22,7 @@
                 </button>
             </form>
 
-            <form action="{{ route('admin.articles.index') }}" method="GET" class="table-search m-0">
+            <form action="{{ route('admin.articles.index') }}" method="GET" class="table-search m-0 flex-grow-1" style="min-width: 0;">
                 <i class="fa fa-search"></i>
                 <input type="text" name="q" value="{{ request('q') }}" placeholder="Search articles...">
                 @if(request('status'))
@@ -37,13 +37,13 @@
     </div>
 
     <!-- Status Tabs -->
-    <div class="d-flex border-bottom px-3 pt-2 bg-light gap-2 flex-wrap">
+    <div class="d-flex border-bottom px-2 px-sm-3 pt-2 bg-light gap-2 overflow-x-auto flex-nowrap flex-sm-wrap" style="-webkit-overflow-scrolling: touch;">
         <a href="{{ route('admin.articles.index', request()->only('q')) }}" 
-           class="btn btn-sm {{ !request('status') ? 'btn-primary' : 'btn-light border' }} fw-bold mb-2">
+           class="btn btn-sm {{ !request('status') ? 'btn-primary' : 'btn-light border' }} fw-bold mb-2 text-nowrap">
             All ({{ $totalCount }})
         </a>
         <a href="{{ route('admin.articles.index', array_merge(request()->only('q'), ['status' => 'pending'])) }}" 
-           class="btn btn-sm {{ request('status') === 'pending' ? 'btn-warning text-dark' : 'btn-light border' }} fw-bold mb-2 position-relative">
+           class="btn btn-sm {{ request('status') === 'pending' ? 'btn-warning text-dark' : 'btn-light border' }} fw-bold mb-2 position-relative text-nowrap">
             <i class="fa fa-hourglass-half me-1"></i> Pending Review
             @if($pendingCount > 0)
                 <span class="badge bg-danger ms-1">{{ $pendingCount }}</span>
@@ -52,22 +52,22 @@
             @endif
         </a>
         <a href="{{ route('admin.articles.index', array_merge(request()->only('q'), ['status' => 'published'])) }}" 
-           class="btn btn-sm {{ request('status') === 'published' ? 'btn-success' : 'btn-light border' }} fw-bold mb-2">
+           class="btn btn-sm {{ request('status') === 'published' ? 'btn-success' : 'btn-light border' }} fw-bold mb-2 text-nowrap">
             <i class="fa fa-check-circle me-1"></i> Published ({{ $publishedCount }})
         </a>
         <a href="{{ route('admin.articles.index', array_merge(request()->only('q'), ['status' => 'draft'])) }}" 
-           class="btn btn-sm {{ request('status') === 'draft' ? 'btn-secondary text-white' : 'btn-light border' }} fw-bold mb-2">
+           class="btn btn-sm {{ request('status') === 'draft' ? 'btn-secondary text-white' : 'btn-light border' }} fw-bold mb-2 text-nowrap">
             <i class="fa fa-clock me-1"></i> Drafts ({{ $draftCount }})
         </a>
     </div>
 
     @if($isAdmin && $pendingCount > 0 && !request('status'))
-    <div class="alert alert-warning m-3 mb-0 d-flex align-items-center justify-content-between p-3 border-0 shadow-sm" style="border-radius: 8px;">
+    <div class="alert alert-warning m-2 m-sm-3 mb-0 d-flex flex-column flex-sm-row align-items-start align-items-sm-center justify-content-between gap-2 p-3 border-0 shadow-sm" style="border-radius: 8px;">
         <div>
             <i class="fa fa-exclamation-triangle me-2 fs-5"></i>
             <strong>Chief Editor Attention:</strong> There {{ $pendingCount == 1 ? 'is' : 'are' }} <strong>{{ $pendingCount }}</strong> journalist {{ $pendingCount == 1 ? 'article' : 'articles' }} waiting for your approval before publishing.
         </div>
-        <a href="{{ route('admin.articles.index', ['status' => 'pending']) }}" class="btn btn-warning btn-sm fw-bold">
+        <a href="{{ route('admin.articles.index', ['status' => 'pending']) }}" class="btn btn-warning btn-sm fw-bold text-nowrap">
             Review Pending Articles
         </a>
     </div>

@@ -30,12 +30,20 @@
             --border-color: #e5e7eb;
         }
 
+        html, body {
+            max-width: 100vw;
+            width: 100%;
+            overflow-x: clip;
+            position: relative;
+        }
+
         body {
             font-family: 'Inter', sans-serif;
             background-color: var(--bg-color);
             color: var(--text-dark);
             margin: 0;
-            overflow-x: hidden;
+            overflow-x: clip;
+            min-height: 100vh;
         }
 
         /* Top Header */
@@ -47,11 +55,14 @@
             top: 0;
             right: 0;
             left: var(--sidebar-width);
-            z-index: 1000;
+            z-index: 1030;
             display: flex;
             align-items: center;
             padding: 0 30px;
             justify-content: space-between;
+            width: calc(100% - var(--sidebar-width));
+            max-width: 100vw;
+            transition: left 0.28s ease, width 0.28s ease;
         }
 
         .search-bar {
@@ -185,6 +196,11 @@
             margin-left: var(--sidebar-width);
             margin-top: 70px;
             padding: 30px;
+            min-width: 0;
+            max-width: 100%;
+            overflow-x: hidden;
+            width: calc(100% - var(--sidebar-width));
+            box-sizing: border-box;
         }
 
         /* Shared Panel Styling */
@@ -194,6 +210,10 @@
             padding: 24px;
             border: 1px solid var(--border-color);
             margin-bottom: 24px;
+            max-width: 100%;
+            min-width: 0;
+            overflow: hidden;
+            box-sizing: border-box;
         }
         
         .admin-panel-header {
@@ -203,6 +223,8 @@
             margin-bottom: 20px;
             border-bottom: 1px solid #f3f4f6;
             padding-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 12px;
         }
 
         .table-search {
@@ -226,6 +248,20 @@
             font-size: 13px;
         }
         
+        .table-responsive {
+            width: 100% !important;
+            max-width: 100% !important;
+            overflow-x: auto !important;
+            -webkit-overflow-scrolling: touch;
+            margin-bottom: 0;
+            display: block;
+        }
+        .table-responsive > table {
+            min-width: 620px;
+            margin-bottom: 0;
+            width: 100%;
+        }
+
         table {
             width: 100%;
             border-collapse: separate;
@@ -308,13 +344,21 @@
             }
             .admin-header {
                 left: 0 !important;
-                padding: 0 14px !important;
+                right: 0 !important;
+                width: 100% !important;
+                max-width: 100vw !important;
+                padding: 0 12px !important;
                 height: 60px !important;
             }
             .admin-main {
                 margin-left: 0 !important;
                 margin-top: 60px !important;
-                padding: 16px 12px !important;
+                padding: 14px 10px !important;
+                max-width: 100vw !important;
+                width: 100% !important;
+                min-width: 0 !important;
+                overflow-x: hidden !important;
+                box-sizing: border-box !important;
             }
             .sidebar-brand {
                 height: 60px !important;
@@ -323,32 +367,41 @@
             }
             .admin-header .fw-bold.fs-5 {
                 font-size: 0.95rem !important;
+                max-width: 150px !important;
+                white-space: nowrap !important;
+                overflow: hidden !important;
+                text-overflow: ellipsis !important;
             }
             .header-actions {
                 margin-left: auto !important;
             }
             .header-actions .icon-btn {
-                width: 34px;
-                height: 34px;
-                margin-left: 6px;
+                width: 32px !important;
+                height: 32px !important;
+                margin-left: 4px !important;
             }
             .avatar-circle {
-                width: 34px;
-                height: 34px;
+                width: 32px !important;
+                height: 32px !important;
             }
             .admin-panel {
-                padding: 16px 12px !important;
+                padding: 14px 10px !important;
                 border-radius: 10px !important;
                 margin-bottom: 16px !important;
+                max-width: 100% !important;
+                min-width: 0 !important;
+                overflow: hidden !important;
+                box-sizing: border-box !important;
             }
             .admin-panel-header {
-                flex-direction: column;
+                flex-direction: column !important;
                 align-items: stretch !important;
-                gap: 12px;
+                gap: 12px !important;
             }
             .table-search {
-                min-width: 100% !important;
+                min-width: 0 !important;
                 width: 100% !important;
+                flex: 1 1 auto;
             }
         }
     </style>
