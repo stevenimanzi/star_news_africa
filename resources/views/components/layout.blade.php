@@ -177,7 +177,7 @@
 
         <!-- Categories -->
         <div class="col-lg-3 col-md-6">
-          <h5 class="footer-heading"><i class="fa fa-th-list me-2"></i>Inzego</h5>
+          <h5 class="footer-heading"><i class="fa fa-th-list me-2"></i>IBYICIRO</h5>
           <ul class="footer-links footer-links-cols">
             @if(isset($navCategories))
               @foreach($navCategories as $cat)
@@ -223,8 +223,8 @@
   <div class="footer-bottom">
     <div class="container-xl">
       <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
-        <p class="mb-0">&copy; {{ date('Y') }} Star News Africa | Yakozwe na IMANZI Labs.</p>
-        <p class="mb-0 d-none d-md-block">Yateguwe kandi Yakozwe na Steven IMANZI</p>
+        <p class="mb-0">&copy; {{ date('Y') }} Star News Africa</p>
+        <p class="mb-0">Designed and Developed by <a href="https://stevenimanzi-46e0f.web.app/" target="_blank" rel="noopener" class="text-white text-decoration-underline fw-semibold">Steven IMANZI</a></p>
         <p class="mb-0"><a href="#" id="scrollTop"><i class="fa fa-arrow-up me-1"></i>Subira Hejuru</a></p>
       </div>
     </div>
