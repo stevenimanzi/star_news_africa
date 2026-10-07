@@ -6,9 +6,19 @@
     :image="$article->featured_image ? (str_starts_with($article->featured_image, 'http') ? $article->featured_image : asset('storage/' . $article->featured_image)) : asset('images/default-social.jpg')" 
     :url="url()->current()"
     type="article"
+    :keywords="$article->seo_keywords"
     :isArticle="true"
     :article="$article"
 />
+
+@php
+    $articleImgSrc = $article->featured_image ? (str_starts_with($article->featured_image, 'http') ? $article->featured_image : asset('storage/' . $article->featured_image)) : null;
+@endphp
+@if($articleImgSrc)
+    @push('head')
+        <link rel="preload" as="image" href="{{ $articleImgSrc }}">
+    @endpush
+@endif
 
 <div class="container-xl mt-4">
   <div class="row g-4">
@@ -46,7 +56,7 @@
           @endif
           
           @if ($article->is_breaking)
-            <span class="badge-breaking ms-2">Amakuru Ihuse</span>
+            <span class="badge-breaking ms-2">Amakuru Agezweho</span>
           @endif
 
           <h1 class="article-title">{{ $article->title }}</h1>
@@ -226,7 +236,7 @@
                     <div class="flex-1 min-w-0">
                       <div class="article-list-img mb-1" style="width:100%;height:200px;">
                         <a href="{{ route('frontend.article', $tr->slug) }}">
-                          <img src="{{ $tr->featured_image ? (str_starts_with($tr->featured_image, 'http') ? $tr->featured_image : asset('storage/' . $tr->featured_image)) : 'https://placehold.co/80x64/e2e8f0/94a3b8?text=S' }}" alt="{{ $tr->title }}" loading="lazy" style="width:100%;height:100%;object-fit:cover;border-radius:4px;">
+                          <img src="{{ $tr->featured_image ? (str_starts_with($tr->featured_image, 'http') ? $tr->featured_image : asset('storage/' . $tr->featured_image)) : asset('images/logo.png') }}" alt="{{ $tr->title }}" loading="lazy" style="width:100%;height:100%;object-fit:cover;border-radius:4px;">
                         </a>
                       </div>
                       <h6 style="font-size:.8rem;font-weight:700;margin:0 0 3px;line-height:1.35;">
@@ -430,3 +440,4 @@ function submitComment(e, articleId) {
 </script>
 
 </x-layout>
+

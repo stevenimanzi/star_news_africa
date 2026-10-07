@@ -7,8 +7,15 @@
     RewriteRule (^|/)\.(?!well-known) - [F,L]
     RewriteRule \.(env|sql|log|lock|md|ts|tsx|yml|yaml|sqlite|bak|sh)$ - [F,L,NC]
     RewriteRule ^(composer|package|package-lock|tsconfig)\.json$ - [F,L]
-    RewriteRule ^(app|bootstrap|config|database|node_modules|resources|routes|storage|stubs|vendor)(/|$) - [F,L]
 
+    # Block sensitive private directories
+    RewriteRule ^(app|bootstrap|config|database|node_modules|resources|routes|stubs|vendor)(/|$) - [F,L]
+    RewriteRule ^storage/(framework|logs)(/|$) - [F,L]
+
+    # Rewrite /storage to public/storage
+    RewriteRule ^storage/(.*)$ public/storage/$1 [L]
+
+    # Send all other requests to public folder
     RewriteCond %{REQUEST_URI} !^/public/
     RewriteRule ^(.*)$ public/$1 [L]
 </IfModule>

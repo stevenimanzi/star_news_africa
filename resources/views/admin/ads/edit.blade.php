@@ -9,7 +9,7 @@
         <a href="{{ route('admin.ads.index') }}" class="btn btn-light btn-sm border">Cancel</a>
     </div>
     
-    <form action="{{ route('admin.ads.update', $ad->id) }}" method="POST" enctype="multipart/form-data">
+    <form action="{{ route('admin.ads.update', $ad->id) }}" method="POST" enctype="multipart/form-data" data-upload-progress="true">
         @csrf
         @method('PUT')
         <div class="row g-4">
@@ -31,7 +31,7 @@
                             <img src="{{ str_starts_with($ad->image_path, 'http') ? $ad->image_path : asset('storage/' . $ad->image_path) }}" alt="Ad Image" class="img-fluid rounded" style="max-height: 100px;">
                         </div>
                     @endif
-                    <input type="file" name="image" class="form-control" accept="image/*">
+                    <input type="file" name="image" class="form-control" accept="image/*,video/*">
                     <small class="text-muted mt-1 d-block">Leave empty to keep existing image.</small>
                 </div>
             </div>
@@ -51,7 +51,20 @@
                     <label class="form-label fw-bold">Ad Type</label>
                     <select name="ad_type" class="form-control">
                         <option value="image" {{ $ad->ad_type == 'image' ? 'selected' : '' }}>Standard Image</option>
+                        <option value="video" {{ $ad->ad_type == 'video' ? 'selected' : '' }}>Video Ad</option>
                     </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold text-muted">Start Date (Optional)</label>
+                    <input type="date" name="start_date" class="form-control" value="{{ old('start_date', $ad->start_date ? \Carbon\Carbon::parse($ad->start_date)->format('Y-m-d') : '') }}">
+                    <div class="form-text small">Ad will appear at this date automatically.</div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold text-muted">End Date (Optional)</label>
+                    <input type="date" name="end_date" class="form-control" value="{{ old('end_date', $ad->end_date ? \Carbon\Carbon::parse($ad->end_date)->format('Y-m-d') : '') }}">
+                    <div class="form-text small">Ad will be removed at this date automatically.</div>
                 </div>
                 
                 <div class="mt-4 pt-3 border-top">

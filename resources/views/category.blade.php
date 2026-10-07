@@ -22,9 +22,31 @@
       </div>
 
       <!-- ---- ARTICLES GRID ---- -->
+      @php
+          $catName = trim($category->name);
+          $catLower = strtolower($catName);
+          $firstChar = substr($catLower, 0, 1);
+          
+          if (str_contains($catLower, 'mahanga')) {
+              $amakuruMashya = "Amakuru yo mu mahanga";
+              $amakuruAgezweho = "Amakuru agezweho mu mahanga";
+          } else {
+              if (in_array($firstChar, ['a','e','i','o','u'])) {
+                  $displayCat = 'mu ' . substr($catLower, 1);
+              } else {
+                  if (in_array($catLower, ['sport', 'buzima', 'ishuri'])) {
+                      $displayCat = 'mu ' . $catLower;
+                  } else {
+                      $displayCat = 'muri ' . $catLower;
+                  }
+              }
+              $amakuruMashya = "Amakuru Mashya " . $displayCat;
+              $amakuruAgezweho = "Amakuru agezweho " . $displayCat;
+          }
+      @endphp
       <div class="section-header">
         <h2 class="section-title">
-          <i class="fa fa-newspaper cat-icon"></i> Amakuru Mashya muri {{ $category->name }}
+          <i class="fa fa-newspaper cat-icon"></i> {{ $amakuruMashya }}
         </h2>
         <a href="{{ route('frontend.index') }}" class="section-more"><i class="fa fa-home me-1"></i>Ahabanza</a>
       </div>
@@ -79,13 +101,7 @@
         <!-- Trending widget -->
         <div class="widget mt-4">
           <div class="widget-header">
-            @php
-              // "mu" + category name, eliding a leading U/u (Ubukungu -> mubukungu)
-              $catNameForPhrase = \Illuminate\Support\Str::startsWith($category->name, ['U', 'u'])
-                  ? \Illuminate\Support\Str::lower(\Illuminate\Support\Str::substr($category->name, 1))
-                  : \Illuminate\Support\Str::lower($category->name);
-            @endphp
-            <i class="fa fa-fire"></i> Izigezweho ubu mu{{ $catNameForPhrase }}
+            <i class="fa fa-fire"></i> {{ $amakuruAgezweho }}
           </div>
           <div class="widget-body">
             @if(isset($trendingArticles) && $trendingArticles->count() > 0)
@@ -95,7 +111,7 @@
                     <div class="flex-1 min-w-0">
                       <div class="article-list-img mb-1" style="width:100%;height:200px;">
                         <a href="{{ route('frontend.article', $tr->slug) }}">
-                          <img src="{{ $tr->featured_image ? (str_starts_with($tr->featured_image, 'http') ? $tr->featured_image : asset('storage/' . $tr->featured_image)) : 'https://placehold.co/80x64/e2e8f0/94a3b8?text=S' }}" alt="{{ $tr->title }}" loading="lazy" style="width:100%;height:100%;object-fit:cover;border-radius:4px;">
+                          <img src="{{ $tr->featured_image ? (str_starts_with($tr->featured_image, 'http') ? $tr->featured_image : asset('storage/' . $tr->featured_image)) : asset('images/logo.png') }}" alt="{{ $tr->title }}" loading="lazy" style="width:100%;height:100%;object-fit:cover;border-radius:4px;">
                         </a>
                       </div>
                       <h6 style="font-size:.8rem;font-weight:700;margin:0 0 3px;line-height:1.35;">
@@ -119,3 +135,4 @@
   </div>
 </div>
 </x-layout>
+

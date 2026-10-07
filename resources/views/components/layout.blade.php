@@ -9,19 +9,28 @@
 <x-seo />
 
 <!-- Favicon -->
-<link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon.png') }}">
+<link rel="icon" type="image/png" sizes="16x16" href="{{ asset('favicon.png') }}">
+<link rel="apple-touch-icon" sizes="180x180" href="{{ asset('favicon.png') }}">
+<link rel="shortcut icon" href="{{ asset('favicon.png') }}">
 
-<!-- Google Fonts: Outfit + Noto Sans -->
+<!-- Google Fonts: Subset weights for speed -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Noto+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
 
 <!-- Bootstrap 5 -->
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" as="style">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
-<!-- FontAwesome 6 -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-<!-- Site CSS (Original Design) -->
+<!-- FontAwesome 6 (Deferred) -->
+<link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" as="style">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"></noscript>
+<!-- Site CSS -->
+<link rel="preload" href="{{ asset('css/style.css') }}" as="style">
 <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+
+@stack('head')
 <style>
 /* Completely hide every trace of Google Translate widget, banners, and logos */
 iframe.skiptranslate,
@@ -101,6 +110,7 @@ font {
         <a href="#" target="_blank" rel="noopener" class="social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
         <a href="#" target="_blank" rel="noopener" class="social-icon" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
         
+        {{--
         <!-- Language Switcher -->
         <div class="dropdown d-inline-block ms-3">
             <a href="#" class="dropdown-toggle text-white text-decoration-none" data-bs-toggle="dropdown">
@@ -116,6 +126,7 @@ font {
         
         <!-- Hidden Google Translate Element -->
         <div id="google_translate_element" style="display: none;"></div>
+        --}}
 
         @auth
           <a href="{{ route('admin.dashboard') }}" class="btn btn-sm btn-outline-light ms-2"><i class="fa fa-tachometer-alt me-1"></i>Dashboard</a>
@@ -133,7 +144,7 @@ font {
 <div id="breaking-bar">
   <div class="container-xl">
     <div class="d-flex align-items-center">
-      <span class="breaking-label"><i class="fa fa-bolt me-1"></i>Amakuru Ihuse</span>
+      <span class="breaking-label"><i class="fa fa-bolt me-1"></i>Amakuru Agezweho</span>
       <div class="ticker-wrap">
         <div class="ticker-content"><a href="{{ route('frontend.article', $breakingNews->slug) }}" class="text-white text-decoration-none">{{ $breakingNews->title }}</a></div>
       </div>
@@ -215,7 +226,7 @@ font {
           <div class="footer-brand mb-3">
             <img src="{{ asset('images/logo.png') }}" alt="Star News Africa" class="footer-logo-img">
           </div>
-          <p class="footer-about">Amakuru y'ukuri buri gihe. Tubagezaho amakuru y'isi yose hano akiri umwimerere.</p>
+          <p class="footer-about">Star News Africa Isoko y'amakuru yizewe, kandi abagereraho kugihe</p>
           <div class="social-links mt-3">
             <a href="#" class="social-btn facebook"><i class="fab fa-facebook-f"></i></a>
             <a href="#" class="social-btn twitter"><i class="fab fa-x-twitter"></i></a>
@@ -247,7 +258,7 @@ font {
             <li><a href="{{ route('frontend.advertise') }}">Amatangazo</a></li>
             <li><a href="{{ route('frontend.privacy') }}">Amabwiriza</a></li>
             <li><a href="{{ route('frontend.terms') }}">Amategeko</a></li>
-            <li><a href="{{ route('login') }}">Kwinjira</a></li>
+            
           </ul>
         </div>
 
@@ -282,11 +293,13 @@ font {
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script type="text/javascript">
+{{--
 function googleTranslateElementInit() {
   new google.translate.TranslateElement({pageLanguage: 'rw', autoDisplay: false}, 'google_translate_element');
 }
+--}}
 
-// We drive the hidden Google Translate <select> directly (rather than
+/* // We drive the hidden Google Translate <select> directly (rather than
 // relying on the widget's own "googtrans" cookie auto-detection, which
 // isn't reliably picked up on init) and remember the visitor's choice
 // ourselves so it re-applies on every subsequent page load.
@@ -423,7 +436,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }, 150);
 })();
 
-function submitFooterNewsletter(e) {
+ */function submitFooterNewsletter(e) {
     e.preventDefault();
     const btn = document.getElementById('footerNewsletterBtn');
     const msg = document.getElementById('footerNewsletterMessage');
@@ -464,7 +477,7 @@ function submitFooterNewsletter(e) {
     });
 }
 </script>
-<script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+{{-- <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script> --}}
 
 <style>
 /* Completely hide every trace of Google Translate widget, banners, and logos */
@@ -529,3 +542,4 @@ updateClock();
 </script>
 </body>
 </html>
+

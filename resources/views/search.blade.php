@@ -63,7 +63,7 @@
                     @if($article->category)
                     <a href="{{ route('frontend.category', $article->category->slug) }}" class="category-badge mb-2 d-inline-block" style="background:{{ $article->category->color }}; color:#fff; font-size:0.7rem; font-weight:700; padding:4px 10px; border-radius:4px; text-transform:uppercase; letter-spacing:0.5px; text-decoration:none; box-shadow:0 2px 4px rgba(0,0,0,0.1);">{{ $article->category->name }}</a>
                     @endif
-                    <img src="{{ $article->featured_image ? (str_starts_with($article->featured_image, 'http') ? $article->featured_image : asset('storage/' . $article->featured_image)) : 'https://placehold.co/400x300/e2e8f0/94a3b8?text=Star+News' }}" alt="{{ $article->title }}" loading="lazy">
+                    <img src="{{ $article->featured_image ? (str_starts_with($article->featured_image, 'http') ? $article->featured_image : asset('storage/' . $article->featured_image)) : asset('images/logo.png') }}" alt="{{ $article->title }}" loading="lazy">
                   </a>
                 </div>
                 <div class="article-card-body">
@@ -87,3 +87,4 @@
 </div>
 
 </x-layout>
+

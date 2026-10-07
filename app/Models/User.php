@@ -42,7 +42,12 @@ class User extends Authenticatable
 
     public function isAdmin(): bool
     {
-        return $this->role === 'admin';
+        return in_array($this->role, ['admin', 'platform_admin']);
+    }
+
+    public function isPlatformAdmin(): bool
+    {
+        return $this->role === 'platform_admin';
     }
 
     public function isAuthor(): bool

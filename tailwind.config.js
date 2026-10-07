@@ -8,10 +8,10 @@ export default {
     theme: {
         extend: {
             colors: {
-                'brand-blue': '#00205B',
-                'brand-gold': '#FBB03B',
-                'brand-red': '#ED1C24',
-            }
+                "brand-blue": "#00205B",
+                "brand-gold": "#FBB03B",
+                "brand-red": "#ED1C24",
+            },
         },
     },
     plugins: [],

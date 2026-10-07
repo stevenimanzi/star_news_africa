@@ -17,6 +17,10 @@ return Application::configure(basePath: dirname(__DIR__))
             \App\Http\Middleware\SetLocale::class,
             \App\Http\Middleware\TrackVisitor::class,
         ]);
+        $middleware->alias([
+            'is_admin'          => \App\Http\Middleware\IsAdmin::class,
+            'is_platform_admin' => \App\Http\Middleware\IsPlatformAdmin::class,
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

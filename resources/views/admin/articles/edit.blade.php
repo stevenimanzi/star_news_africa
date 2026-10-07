@@ -146,7 +146,7 @@
     </div>
     @endif
 
-    <form action="{{ route('admin.articles.update', $article->id) }}" method="POST" enctype="multipart/form-data" id="articleForm">
+    <form action="{{ route('admin.articles.update', $article->id) }}" method="POST" enctype="multipart/form-data" id="articleForm" onsubmit="if(typeof tinymce !== 'undefined') tinymce.triggerSave();">
         @csrf
         @method('PUT')
         <div class="row g-4">
@@ -157,6 +157,13 @@
                     <div class="mb-4">
                         <label class="form-label fw-bold text-dark fs-6">Article Headline / Title <span class="text-danger">*</span></label>
                         <input type="text" name="title" class="form-control title-input" required value="{{ old('title', $article->title) }}">
+                    </div>
+
+                    {{-- SEO Keywords Input --}}
+                    <div class="mb-4">
+                        <label class="form-label fw-bold text-dark fs-6">SEO Keywords (Comma separated)</label>
+                        <input type="text" name="seo_keywords" class="form-control" placeholder="e.g. news, rwanda, politics, health, 2026..." value="{{ old('seo_keywords', $article->seo_keywords) }}">
+                        <div class="form-text small text-muted"><i class="fa fa-info-circle me-1"></i> Enter up to 10 keywords separated by commas to strengthen your SEO ranking.</div>
                     </div>
 
                     {{-- Microsoft Word Rich Content Area --}}

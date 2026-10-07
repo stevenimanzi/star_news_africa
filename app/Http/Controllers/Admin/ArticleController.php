@@ -67,9 +67,10 @@ class ArticleController extends Controller
         $request->validate([
             'title' => 'required|max:300',
             'content' => 'required',
+            'seo_keywords' => 'nullable|string|max:500',
             'category_id' => 'required|exists:categories,id',
-            'image' => 'nullable|image|max:2048',
-            'gallery_images.*' => 'nullable|image|max:2048',
+            'image' => 'nullable|image|max:20480',
+            'gallery_images.*' => 'nullable|image|max:20480',
         ]);
 
         $user = auth()->user();
@@ -147,9 +148,10 @@ class ArticleController extends Controller
         $request->validate([
             'title' => 'required|max:300',
             'content' => 'required',
+            'seo_keywords' => 'nullable|string|max:500',
             'category_id' => 'required|exists:categories,id',
-            'image' => 'nullable|image|max:2048',
-            'gallery_images.*' => 'nullable|image|max:2048',
+            'image' => 'nullable|image|max:20480',
+            'gallery_images.*' => 'nullable|image|max:20480',
         ]);
 
         $data = $request->except(['image', 'is_published', 'gallery_images', 'remove_images']);

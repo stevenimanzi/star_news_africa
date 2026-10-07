@@ -25,14 +25,19 @@ class AdController extends Controller
             'title' => 'required|max:150',
             'position' => 'required|in:top-banner,sidebar-top,sidebar-bottom,mid-article,footer-banner',
             'ad_type' => 'required|in:image,video,code',
-            'image' => 'nullable|image|max:2048',
-            'link_url' => 'nullable|url'
+            'image' => 'nullable|file|mimes:jpeg,png,jpg,gif,svg,webp,mp4,webm,mov|max:30480',
+            'link_url' => 'nullable|url', 'start_date' => 'nullable|date', 'end_date' => 'nullable|date|after_or_equal:start_date'
         ]);
 
         $data = $request->except('image');
         
         if ($request->hasFile('image')) {
-            $data['image_path'] = $request->file('image')->store('ads', 'public');
+            $path = $request->file('image')->store('ads', 'public');
+            if ($request->ad_type === 'video') {
+                $data['video_path'] = $path;
+            } else {
+                $data['image_path'] = $path;
+            }
         }
 
         \App\Models\Advertisement::create($data);
@@ -51,14 +56,19 @@ class AdController extends Controller
             'title' => 'required|max:150',
             'position' => 'required|in:top-banner,sidebar-top,sidebar-bottom,mid-article,footer-banner',
             'ad_type' => 'required|in:image,video,code',
-            'image' => 'nullable|image|max:2048',
-            'link_url' => 'nullable|url'
+            'image' => 'nullable|file|mimes:jpeg,png,jpg,gif,svg,webp,mp4,webm,mov|max:30480',
+            'link_url' => 'nullable|url', 'start_date' => 'nullable|date', 'end_date' => 'nullable|date|after_or_equal:start_date'
         ]);
 
         $data = $request->except('image');
         
         if ($request->hasFile('image')) {
-            $data['image_path'] = $request->file('image')->store('ads', 'public');
+            $path = $request->file('image')->store('ads', 'public');
+            if ($request->ad_type === 'video') {
+                $data['video_path'] = $path;
+            } else {
+                $data['image_path'] = $path;
+            }
         }
 
         $ad->update($data);

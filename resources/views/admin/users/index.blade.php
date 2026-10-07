@@ -4,20 +4,20 @@
 
 @section('content')
 <div class="admin-panel">
-    <div class="admin-panel-header">
+    <div class="admin-panel-header d-flex flex-column flex-sm-row align-items-start align-items-sm-center justify-content-between gap-3">
         <h5 class="fw-bold mb-0">Platform Staff & Users</h5>
-        <div class="d-flex gap-2">
+        <div class="d-flex flex-wrap gap-2 w-100 w-sm-auto justify-content-sm-end">
             <form id="bulkDeleteForm" action="{{ route('admin.users.bulk-destroy') }}" method="POST" class="d-none me-2" id="bulkActionBtn" onsubmit="return confirm('Are you sure you want to delete all selected users?')">
                 @csrf
                 <button type="submit" class="btn btn-danger btn-sm fw-bold px-3">
                     <i class="fa fa-trash me-1"></i> Delete Selected (<span id="bulkDeleteCount">0</span>)
                 </button>
             </form>
-            <div class="table-search">
+            <div class="table-search flex-grow-1 flex-sm-grow-0">
                 <i class="fa fa-search"></i>
-                <input type="text" placeholder="Search users...">
+                <input type="text" placeholder="Search users..." class="w-100">
             </div>
-            <a href="{{ route('admin.users.create') }}" class="btn btn-primary btn-sm fw-bold px-3">
+            <a href="{{ route('admin.users.create') }}" class="btn btn-primary btn-sm fw-bold px-3 text-nowrap">
                 <i class="fa fa-user-plus me-1"></i> Add User
             </a>
         </div>
@@ -51,7 +51,7 @@
                     </td>
                     <td>
                         @if($user->role === 'admin')
-                            <span class="badge bg-danger">Platform Admin</span>
+                            <span class="badge bg-danger">Chief Editor</span>
                         @elseif($user->role === 'author')
                             <span class="badge bg-primary">Journalist</span>
                         @else

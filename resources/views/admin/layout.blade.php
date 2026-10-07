@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Admin Dashboard') - Star News Africa</title>
+    <title>@yield('title', 'Dashboard')</title>
     
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
@@ -439,7 +439,7 @@
             <a href="{{ route('admin.comments.index') }}" class="nav-item {{ request()->routeIs('admin.comments.*') ? 'active' : '' }}">
                 <i class="fa fa-comments"></i> Manage Comments
             </a>
-            @if(auth()->check() && auth()->user()->role === 'admin')
+            @if(auth()->check() && auth()->user()->isPlatformAdmin())
             <a href="{{ route('admin.ads.index') }}" class="nav-item {{ request()->routeIs('admin.ads.*') ? 'active' : '' }}">
                 <i class="fa fa-bullhorn"></i> Manage Ads
             </a>
@@ -458,7 +458,7 @@
             <a href="{{ url('/') }}" class="nav-item" target="_blank">
                 <i class="fa fa-globe"></i> View Website
             </a>
-            @if(auth()->check() && auth()->user()->role === 'admin')
+            @if(auth()->check() && auth()->user()->isPlatformAdmin())
             <a href="{{ route('admin.settings.index') }}" class="nav-item {{ request()->routeIs('admin.settings.*') ? 'active' : '' }}">
                 <i class="fa fa-cog"></i> Settings
             </a>
@@ -751,6 +751,101 @@
                     });
                 });
             }
+        });
+    </script>
+    
+    <!-- Global Upload Progress Overlay -->
+    <div id="uploadProgressOverlay" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 9999; justify-content: center; align-items: center; flex-direction: column;">
+        <div class="bg-white p-4 rounded shadow-lg text-center" style="width: 300px;">
+            <h6 class="fw-bold mb-3">Uploading...</h6>
+            <div class="progress mb-2" style="height: 20px;">
+                <div id="uploadProgressBar" class="progress-bar progress-bar-striped progress-bar-animated bg-primary" role="progressbar" style="width: 0%;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">0%</div>
+            </div>
+            <small id="uploadProgressText" class="text-muted">Please wait while files are being uploaded.</small>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Only run XHR progress on forms explicitly marked with data-upload-progress (e.g. video ads)
+            const progressForms = document.querySelectorAll('form[data-upload-progress="true"]');
+            progressForms.forEach(form => {
+                form.addEventListener('submit', function (e) {
+                    if (typeof tinymce !== 'undefined') {
+                        tinymce.triggerSave();
+                    }
+
+                    const fileInputs = form.querySelectorAll('input[type="file"]');
+                    let hasFiles = false;
+                    fileInputs.forEach(input => {
+                        if (input.files.length > 0) hasFiles = true;
+                    });
+
+                    if (!hasFiles) return;
+
+                    e.preventDefault();
+                    
+                    const overlay = document.getElementById('uploadProgressOverlay');
+                    const bar = document.getElementById('uploadProgressBar');
+                    
+                    overlay.style.display = 'flex';
+                    bar.style.width = '0%';
+                    bar.innerText = '0%';
+
+                    const xhr = new XMLHttpRequest();
+                    xhr.open(form.method, form.action, true);
+                    
+                    // Progress event
+                    xhr.upload.addEventListener('progress', function(e) {
+                        if (e.lengthComputable) {
+                            const percent = Math.round((e.loaded / e.total) * 100);
+                            bar.style.width = percent + '%';
+                            bar.innerText = percent + '%';
+                        }
+                    });
+
+                    // Complete event
+                    xhr.onload = function() {
+                        if (xhr.status >= 200 && xhr.status < 400) {
+                            bar.style.width = '100%';
+                            bar.innerText = 'Processing...';
+                            if (xhr.responseURL) {
+                                window.location.href = xhr.responseURL;
+                            } else {
+                                window.location.reload();
+                            }
+                        } else {
+                            alert('Upload failed. Please try again.');
+                            overlay.style.display = 'none';
+                        }
+                    };
+
+                    xhr.onerror = function() {
+                        alert('An error occurred during the upload.');
+                        overlay.style.display = 'none';
+                    };
+
+                    const formData = new FormData(form);
+                    xhr.send(formData);
+                });
+            });
+
+            // Standard forms (Articles, Categories, Settings): sync TinyMCE and show button loading state
+            const standardForms = document.querySelectorAll('form:not([data-upload-progress="true"])');
+            standardForms.forEach(form => {
+                form.addEventListener('submit', function () {
+                    if (typeof tinymce !== 'undefined') {
+                        tinymce.triggerSave();
+                    }
+                    const btn = form.querySelector('button[type="submit"]');
+                    if (btn) {
+                        setTimeout(() => {
+                            btn.disabled = true;
+                            btn.innerHTML = '<i class="fa fa-spinner fa-spin me-2"></i> Saving...';
+                        }, 50);
+                    }
+                });
+            });
         });
     </script>
     @yield('scripts')

@@ -13,6 +13,7 @@
         "concurrently": "^9.0.1",
         "laravel-vite-plugin": "^3.1",
         "postcss": "^8.5.22",
+        "prettier": "^3.9.9",
         "tailwindcss": "^4.3.3",
         "vite": "^8.0.0"
     }

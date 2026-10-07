@@ -5,14 +5,18 @@
     'url' => '',
     'type' => 'website',
     'isArticle' => false,
-    'article' => null
+    'article' => null,
+    'keywords' => ''
 ])
 @php
-if(empty($image)) { $image = asset('images/default-social.jpg'); }
+if(empty($image)) { $image = asset('images/logo.png'); }
 if(empty($url)) { $url = url()->current(); }
 @endphp
 <title>{{ $title }} | Star News Africa</title>
 <meta name="description" content="{{ $description }}">
+@if(!empty($keywords))
+<meta name="keywords" content="{{ $keywords }}">
+@endif
 <meta property="og:type" content="{{ $type }}">
 <meta property="og:url" content="{{ $url }}">
 <meta property="og:title" content="{{ $title }}">

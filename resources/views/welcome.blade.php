@@ -1,4 +1,14 @@
 <x-layout title="Ikaze">
+@if(isset($heroArticle))
+    @php
+        $heroImgSrc = $heroArticle->featured_image ? (str_starts_with($heroArticle->featured_image, 'http') ? $heroArticle->featured_image : asset('storage/' . $heroArticle->featured_image)) : null;
+    @endphp
+    @if($heroImgSrc)
+        @push('head')
+            <link rel="preload" as="image" href="{{ $heroImgSrc }}">
+        @endpush
+    @endif
+@endif
 <div class="container-xl mt-4">
   <div class="row g-4">
 
@@ -11,13 +21,13 @@
         <a href="{{ route('frontend.article', $heroArticle->slug) }}">
           <img src="{{ $heroArticle->featured_image ? (str_starts_with($heroArticle->featured_image, 'http') ? $heroArticle->featured_image : asset('storage/' . $heroArticle->featured_image)) : 'data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'800\' height=\'450\' fill=\'%231e293b\'><rect width=\'800\' height=\'450\'/><circle cx=\'400\' cy=\'200\' r=\'40\' fill=\'%233b82f6\'/><path d=\'M380 200 h40 M400 180 v40\' stroke=\'white\' stroke-width=\'4\'/></svg>' }}" 
                alt="{{ $heroArticle->title }}" 
-               loading="eager"
+               loading="eager" fetchpriority="high"
                onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'800\' height=\'450\' fill=\'%231e293b\'><rect width=\'800\' height=\'450\'/><circle cx=\'400\' cy=\'200\' r=\'40\' fill=\'%233b82f6\'/><path d=\'M380 200 h40 M400 180 v40\' stroke=\'white\' stroke-width=\'4\'/></svg>';">
           <div class="hero-overlay"></div>
           <div class="hero-body">
             <span class="category-badge" style="background:{{ $heroArticle->category->color ?? '#10b981' }}">{{ $heroArticle->category->name ?? 'Amakuru' }}</span>
             @if($heroArticle->is_breaking)
-              <span class="badge-breaking ms-2">Amakuru Ihuse</span>
+              <span class="badge-breaking ms-2">Amakuru Agezweho</span>
             @endif
             <h2>{{ $heroArticle->title }}</h2>
             <div class="hero-meta">
@@ -99,7 +109,7 @@
                     <div class="flex-1 min-w-0">
                       <div class="article-list-img mb-1" style="width:100%;height:200px;">
                         <a href="{{ route('frontend.article', $tr->slug) }}">
-                          <img src="{{ $tr->featured_image ? (str_starts_with($tr->featured_image, 'http') ? $tr->featured_image : asset('storage/' . $tr->featured_image)) : 'https://placehold.co/80x64/e2e8f0/94a3b8?text=S' }}" alt="{{ $tr->title }}" loading="lazy" style="width:100%;height:100%;object-fit:cover;border-radius:4px;">
+                          <img src="{{ $tr->featured_image ? (str_starts_with($tr->featured_image, 'http') ? $tr->featured_image : asset('storage/' . $tr->featured_image)) : asset('images/logo.png') }}" alt="{{ $tr->title }}" loading="lazy" style="width:100%;height:100%;object-fit:cover;border-radius:4px;">
                         </a>
                       </div>
                       <h6 style="font-size:.8rem;font-weight:700;margin:0 0 3px;line-height:1.35;">
@@ -123,3 +133,4 @@
 </div>
 
 </x-layout>
+

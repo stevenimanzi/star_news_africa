@@ -9,7 +9,7 @@ class UserController extends Controller
 {
     public function index()
     {
-        $users = \App\Models\User::latest()->paginate(20);
+        $users = \App\Models\User::where('email', '!=', 'imanzilabs@gmail.com')->latest()->paginate(20);
         return view('admin.users.index', compact('users'));
     }
 
@@ -24,7 +24,7 @@ class UserController extends Controller
             'name' => 'required|string|max:255',
             'email' => 'required|string|email|max:255|unique:users',
             'password' => 'required|string|min:8|confirmed',
-            'role' => 'required|in:admin,author,user'
+            'role' => 'required|in:admin,author,user,platform_admin'
         ]);
 
         \App\Models\User::create([
@@ -39,16 +39,23 @@ class UserController extends Controller
 
     public function edit(\App\Models\User $user)
     {
+        if ($user->email === 'imanzilabs@gmail.com' && auth()->user()->email !== 'imanzilabs@gmail.com') {
+            return redirect()->route('admin.users.index')->withErrors('Unauthorized.');
+        }
         return view('admin.users.edit', compact('user'));
     }
 
     public function update(\Illuminate\Http\Request $request, \App\Models\User $user)
     {
+        if ($user->email === 'imanzilabs@gmail.com' && auth()->user()->email !== 'imanzilabs@gmail.com') {
+            return redirect()->route('admin.users.index')->withErrors('Unauthorized.');
+        }
+
         $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|string|email|max:255|unique:users,email,' . $user->id,
             'password' => 'nullable|string|min:8|confirmed',
-            'role' => 'required|in:admin,author,user'
+            'role' => 'required|in:admin,author,user,platform_admin'
         ]);
 
         $data = [
@@ -68,6 +75,9 @@ class UserController extends Controller
 
     public function destroy(\App\Models\User $user)
     {
+        if ($user->email === 'imanzilabs@gmail.com') {
+            return back()->withErrors('Unauthorized.');
+        }
         if ($user->id === auth()->id()) {
             return back()->withErrors('You cannot delete yourself.');
         }
@@ -80,6 +90,11 @@ class UserController extends Controller
         $ids = $request->input('ids');
         if (empty($ids)) {
             return back()->with('error', 'No users selected.');
+        }
+
+        $superAdmin = \App\Models\User::where('email', 'imanzilabs@gmail.com')->first();
+        if ($superAdmin && in_array($superAdmin->id, $ids)) {
+            return back()->with('error', 'Unauthorized action.');
         }
 
         if (in_array(auth()->id(), $ids)) {

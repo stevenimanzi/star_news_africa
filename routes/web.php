@@ -75,15 +75,30 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
         Route::post('articles/{article}/reject', [App\Http\Controllers\Admin\ArticleController::class, 'reject'])->name('articles.reject');
         Route::post('categories/bulk-delete', [App\Http\Controllers\Admin\CategoryController::class, 'bulkDestroy'])->name('categories.bulk-destroy');
         Route::resource('categories', App\Http\Controllers\Admin\CategoryController::class);
-        
-        Route::post('ads/bulk-delete', [App\Http\Controllers\Admin\AdController::class, 'bulkDestroy'])->name('ads.bulk-destroy');
-        Route::resource('ads', App\Http\Controllers\Admin\AdController::class);
-        
+
         Route::post('users/bulk-delete', [App\Http\Controllers\Admin\UserController::class, 'bulkDestroy'])->name('users.bulk-destroy');
         Route::resource('users', App\Http\Controllers\Admin\UserController::class);
-        
+
         Route::get('/settings', [App\Http\Controllers\Admin\SettingController::class, 'index'])->name('settings.index');
         Route::post('/settings', [App\Http\Controllers\Admin\SettingController::class, 'update'])->name('settings.update');
         Route::get('/subscribers', [AdminController::class, 'subscribers'])->name('subscribers');
     });
+
+    // Super Admin (Platform Admin) Only Routes
+    Route::middleware([\App\Http\Middleware\IsPlatformAdmin::class])->group(function () {
+        Route::post('ads/bulk-delete', [App\Http\Controllers\Admin\AdController::class, 'bulkDestroy'])->name('ads.bulk-destroy');
+        Route::resource('ads', App\Http\Controllers\Admin\AdController::class);
+    });
 });
+
+// Direct public storage fallback route for images, videos & media
+Route::get('/storage/{path}', function ($path) {
+    $filePath = storage_path('app/public/' . $path);
+    if (!file_exists($filePath)) {
+        abort(404);
+    }
+    return response()->file($filePath, [
+        'Cache-Control' => 'public, max-age=31536000',
+    ]);
+})->where('path', '.*');
+
