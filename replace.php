@@ -1,8 +1,13 @@
-<?php
-$c = file_get_contents('resources/views/components/layout.blade.php');
-$target = '<link rel="icon" type="image/png" href="{{ asset(''favicon.png'') }}">';
-$replace = '<link rel="icon" type="image/png" sizes="32x32" href="{{ asset(''favicon.png'') }}">' . PHP_EOL .
-           '  <link rel="apple-touch-icon" sizes="180x180" href="{{ asset(''favicon.png'') }}">' . PHP_EOL .
-           '  <link rel="shortcut icon" href="{{ asset(''favicon.png'') }}">';
-$c = str_replace($target, $replace, $c);
-file_put_contents('resources/views/components/layout.blade.php', $c);
+﻿<?php
+$content = file_get_contents('resources/views/article.blade.php');
+
+$content = preg_replace('/<span><i class="fa fa-eye"><\/i> \{\{ number_format\(\$article->views\) \}\} abasomyi<\/span>/', '', $content);
+$content = preg_replace('/<span class="ms-2"><i class="fa fa-clock text-muted"><\/i>.*?min z\'usoma<\/span>/u', '', $content);
+$content = preg_replace(
+    '/<small class="text-muted">\s*<i class="fa fa-eye me-1"><\/i>\{\{ number_format\(\$tr->views\) \}\}\s*<\/small>/',
+    '<small class="text-muted" style="font-size: 0.75rem;">' . "\n                        " . '<i class="fa fa-user me-1"></i>{{ $tr->author->name ?? \'Star News\' }} &nbsp;&bull;&nbsp; {{ $tr->published_at ? $tr->published_at->format(\'d/m/Y\') : $tr->created_at->format(\'d/m/Y\') }}' . "\n                      " . '</small>',
+    $content
+);
+
+file_put_contents('resources/views/article.blade.php', $content);
+echo "Replaced";

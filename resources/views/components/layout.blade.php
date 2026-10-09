@@ -1,12 +1,16 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="notranslate" translate="no">
+<html lang="rw" class="notranslate" translate="no">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="csrf-token" content="{{ csrf_token() }}">
 <!-- Prevent all browser-native and widget translation UI bars -->
 <meta name="google" content="notranslate">
-<x-seo />
+@if(isset($seo))
+    {{ $seo }}
+@else
+    <x-seo />
+@endif
 
 <!-- Favicon -->
 <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon.png') }}">
@@ -27,8 +31,8 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"></noscript>
 <!-- Site CSS -->
-<link rel="preload" href="{{ asset('css/style.css') }}" as="style">
-<link rel="stylesheet" href="{{ asset('css/style.css') }}">
+<link rel="preload" href="{{ asset('css/style.css?v=1791527624') }}" as="style">
+<link rel="stylesheet" href="{{ asset('css/style.css?v=1791527624') }}">
 
 @stack('head')
 <style>
@@ -91,44 +95,26 @@ font {
 <!-- ===== TOP BAR ===== -->
 <div id="top-bar">
   <div class="container-xl">
-    <div class="d-flex justify-content-between align-items-stretch" style="min-height: 38px;">
+    <div class="d-flex justify-content-between align-items-center" style="min-height: 38px;">
       <div class="top-bar-left d-flex align-items-center gap-3 h-100">
         <a href="{{ url('/') }}" class="top-bar-logo d-flex align-items-center" aria-label="Star News Africa - Home">
-          <img src="{{ asset('images/logo.png') }}" alt="Star News Africa" class="top-bar-logo-img">
+          <img src="{{ asset('images/logo.png?v=1791471037') }}" alt="Star News Africa" class="top-bar-logo-img">
         </a>
         <span class="top-bar-divider d-none d-sm-block"></span>
         <span class="d-flex align-items-center"><i class="fa fa-calendar-alt me-2"></i>{{ date('d/m/Y') }}</span>
         <span class="d-none d-md-flex align-items-center"><i class="fa fa-clock me-2"></i><span id="live-clock"></span></span>
       </div>
-      <div class="top-bar-right d-flex align-items-center gap-2 h-100">
-        <a href="{{ route('frontend.bookmarks') }}" class="top-bar-saved d-flex align-items-center justify-content-center {{ request()->routeIs('frontend.bookmarks') ? 'active' : '' }}" aria-label="Amakuru Yabitswe" title="Amakuru Yabitswe">
-          <i class="fa fa-bookmark"></i>
-        </a>
+      <div class="top-bar-right d-flex align-items-center gap-3 h-100 text-light" style="font-size: 0.85rem; font-weight: 500;">
+        <span class="d-none d-lg-flex align-items-center" title="Iteganyagihe"><i class="fa fa-cloud-sun text-warning me-2" style="font-size: 1rem;"></i> Kigali, 24°C</span>
+        <span class="top-bar-divider d-none d-lg-block"></span>
+        <span class="d-none d-md-flex align-items-center" title="Ivunjisha" style="min-width: 140px;"><i class="fa fa-chart-line text-white me-2"></i> <span id="live-currency-display" style="transition: opacity 0.4s ease-in-out;">Bara...</span></span>
         <span class="top-bar-divider d-none d-md-block"></span>
-        <a href="#" target="_blank" rel="noopener" class="social-icon" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-        <a href="#" target="_blank" rel="noopener" class="social-icon" aria-label="X / Twitter"><i class="fab fa-x-twitter"></i></a>
-        <a href="#" target="_blank" rel="noopener" class="social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-        <a href="#" target="_blank" rel="noopener" class="social-icon" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
-        
-        {{--
-        <!-- Language Switcher -->
-        <div class="dropdown d-inline-block ms-3">
-            <a href="#" class="dropdown-toggle text-white text-decoration-none" data-bs-toggle="dropdown">
-                <i class="fa fa-globe me-1"></i>Ururimi
-            </a>
-            <ul class="dropdown-menu dropdown-menu-end shadow-sm" style="min-width: 120px;">
-                <li><a class="dropdown-item" href="#" onclick="translatePage('en'); return false;">English</a></li>
-                <li><a class="dropdown-item" href="#" onclick="translatePage('fr'); return false;">Français</a></li>
-                <li><a class="dropdown-item" href="#" onclick="translatePage('sw'); return false;">Swahili</a></li>
-                <li><a class="dropdown-item" href="#" onclick="translatePage('rw'); return false;">Kinyarwanda</a></li>
-            </ul>
-        </div>
-        
-        <!-- Hidden Google Translate Element -->
-        <div id="google_translate_element" style="display: none;"></div>
-        --}}
+        <a href="{{ route('frontend.advertise') }}" class="text-white text-decoration-none hover-opacity d-none d-sm-flex"><i class="fa fa-bullhorn me-1"></i> Amamaza hano</a>
+        <span class="top-bar-divider d-none d-sm-block"></span>
+        <a href="{{ route('frontend.contact') }}" class="text-white text-decoration-none hover-opacity"><i class="fa fa-envelope me-1"></i> Twandikire</a>
 
         @auth
+          <a href="{{ route('admin.articles.create') }}" class="btn btn-sm btn-primary ms-2 fw-bold" style="background-color: #e63946; border-color: #e63946;"><i class="fa fa-pen me-1"></i>Andika</a>
           <a href="{{ route('admin.dashboard') }}" class="btn btn-sm btn-outline-light ms-2"><i class="fa fa-tachometer-alt me-1"></i>Dashboard</a>
         @endauth
       </div>
@@ -157,8 +143,11 @@ font {
 <nav id="primary-nav" class="navbar navbar-expand-lg sticky-top" style="z-index: 1030;">
   <div class="container-xl">
     <a href="{{ url('/') }}" class="nav-brand" aria-label="Star News Africa - Home">
-      <img src="{{ asset('images/logo.png') }}" alt="Star News Africa" class="nav-brand-img">
-    </a>
+        <img src="{{ asset('images/logo.png?v=1791471037') }}" alt="Star News Africa" class="nav-brand-img">
+      </a>
+      <div class="d-flex d-lg-none flex-grow-1 justify-content-center align-items-center text-white px-2" style="font-size: 0.8rem; overflow: hidden; white-space: nowrap;">
+         <i class="fa fa-chart-line text-white me-1"></i> <span id="live-currency-mobile" style="transition: opacity 0.4s ease-in-out;">Bara...</span>
+      </div>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
@@ -170,7 +159,7 @@ font {
           </a>
         </li>
         @if(isset($navCategories))
-          @php $primaryCats = $navCategories->take(9); $moreCats = $navCategories->skip(9); @endphp
+          @php $primaryCats = $navCategories->take(7); $moreCats = $navCategories->skip(7); @endphp
           @foreach($primaryCats as $cat)
           <li class="nav-item">
             <a class="nav-link {{ request()->is('category/'.$cat->slug) ? 'active' : '' }}" href="{{ route('frontend.category', $cat->slug) }}" style="--cat-color: {{ $cat->color }}">
@@ -186,7 +175,7 @@ font {
             <ul class="dropdown-menu shadow-sm">
               @foreach($moreCats as $cat)
               <li>
-                <a class="dropdown-item {{ request()->is('category/'.$cat->slug) ? 'active' : '' }}" href="{{ route('frontend.category', $cat->slug) }}" style="border-left: 3px solid {{ $cat->color }};">
+                <a class="dropdown-item {{ request()->is('category/'.$cat->slug) ? 'active' : '' }}" href="{{ route('frontend.category', $cat->slug) }}" >
                   {{ $cat->name }}
                 </a>
               </li>
@@ -224,7 +213,7 @@ font {
         <!-- Brand column -->
         <div class="col-lg-3 col-md-6">
           <div class="footer-brand mb-3">
-            <img src="{{ asset('images/logo.png') }}" alt="Star News Africa" class="footer-logo-img">
+            <img src="{{ asset('images/logo.png?v=1791471037') }}" alt="Star News Africa" class="footer-logo-img">
           </div>
           <p class="footer-about">Star News Africa Isoko y'amakuru yizewe, kandi abagereraho kugihe</p>
           <div class="social-links mt-3">
@@ -539,6 +528,85 @@ function updateClock() {
 }
 setInterval(updateClock, 1000);
 updateClock();
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const currencySpan = document.getElementById("live-currency-display");
+    if (!currencySpan) return;
+
+    const cacheKey = "sn_currency_rates_v2";
+    const cachedData = localStorage.getItem(cacheKey);
+    const cacheTime = localStorage.getItem(cacheKey + "_time");
+    const now = new Date().getTime();
+    
+    function startTicker(rates) {
+        // Based on 1 USD
+        const rwf = rates.RWF;
+        const kes = rates.KES;
+        const ugx = rates.UGX;
+        const eur = rates.EUR;
+        const gbp = rates.GBP;
+        
+        // Formatting numbers nicely
+        const formatNumber = (num) => new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 }).format(num);
+
+        const pairs = [
+            `1 USD = ${formatNumber(rwf)} RWF`,
+            `1 EUR = ${formatNumber(rwf / eur)} RWF`,
+            `1 GBP = ${formatNumber(rwf / gbp)} RWF`,
+            `1,000 RWF = ${formatNumber(1000 / rwf)} USD`,
+            `1,000 RWF = ${formatNumber((1000 / rwf) * kes)} KES`,
+            `1,000 RWF = ${formatNumber((1000 / rwf) * ugx)} UGX`
+        ];
+        
+        // Initial set
+                const currencySpanMobile = document.getElementById("live-currency-mobile");
+        
+        // Initial set
+        if(currencySpan) currencySpan.innerText = pairs[0];
+        if(currencySpanMobile) currencySpanMobile.innerText = pairs[0];
+        let idx = 1;
+        
+        setInterval(() => {
+            if(currencySpan) currencySpan.style.opacity = 0;
+            if(currencySpanMobile) currencySpanMobile.style.opacity = 0;
+            setTimeout(() => {
+                if(currencySpan) {
+                    currencySpan.innerText = pairs[idx];
+                    currencySpan.style.opacity = 1;
+                }
+                if(currencySpanMobile) {
+                    currencySpanMobile.innerText = pairs[idx];
+                    currencySpanMobile.style.opacity = 1;
+                }
+                idx = (idx + 1) % pairs.length;
+            }, 400); 
+        }, 3000); // 3 seconds interval
+    }
+
+    // Cache for 2 hours (7200000 ms) to avoid API limits
+    if (cachedData && cacheTime && (now - cacheTime < 7200000)) {
+        startTicker(JSON.parse(cachedData));
+    } else {
+        // Fetch real-time exchange rates (Free Open Exchange API)
+        fetch("https://open.er-api.com/v6/latest/USD")
+            .then(res => res.json())
+            .then(data => {
+                if(data && data.rates && data.rates.RWF) {
+                    localStorage.setItem(cacheKey, JSON.stringify(data.rates));
+                    localStorage.setItem(cacheKey + "_time", now);
+                    startTicker(data.rates);
+                } else {
+                    currencySpan.innerText = "1 USD = 1,350 RWF"; // fallback
+                }
+            })
+            .catch(err => {
+                console.error("Exchange rate error:", err);
+                currencySpan.innerText = "1 USD = 1,350 RWF"; // fallback
+            });
+    }
+});
 </script>
 </body>
 </html>

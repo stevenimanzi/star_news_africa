@@ -9,13 +9,19 @@ class SettingController extends Controller
 {
     public function index()
     {
-        $settings = \App\Models\Setting::all()->pluck('value', 'key');
+        $settings = \App\Models\Setting::all()->pluck('setting_value', 'setting_key');
         return view('admin.settings.index', compact('settings'));
     }
 
     public function update(\Illuminate\Http\Request $request)
     {
-        // Simple update mock
+        $data = $request->except(['_token', '_method']);
+        foreach ($data as $key => $value) {
+            \App\Models\Setting::updateOrCreate(
+                ['setting_key' => $key],
+                ['setting_value' => $value]
+            );
+        }
         return back()->with('success', 'Settings updated successfully.');
     }
 }

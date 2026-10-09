@@ -4,12 +4,8 @@
     // Fetch active advertisement for the requested position
     $ad = \App\Models\Advertisement::where('position', $position)
         ->where('is_active', true)
-        ->where(function($q) {
-            $q->whereNull('start_date')->orWhere('start_date', '<=', now());
-        })
-        ->where(function($q) {
-            $q->whereNull('end_date')->orWhere('end_date', '>=', now());
-        })
+        
+        
         ->inRandomOrder()
         ->first();
 @endphp
@@ -36,11 +32,24 @@
             </a>
         @elseif($ad->ad_type === 'video')
             <a href="{{ $ad->link_url ?? '#' }}" target="_blank" rel="noopener noreferrer" class="w-100 d-block">
-                <video autoplay loop muted playsinline preload="auto" class="img-fluid w-100 rounded shadow-sm border border-gray-200" style="height: auto; object-fit: contain;">
+                <video id="ad-video-{{ $ad->id }}" autoplay muted playsinline preload="auto" class="img-fluid w-100 rounded shadow-sm border border-gray-200" style="height: auto; object-fit: contain;">
                     <source src="{{ str_starts_with($ad->video_path, 'http') ? $ad->video_path : asset('storage/' . $ad->video_path) }}">
                     Your browser does not support the video tag.
                 </video>
             </a>
+            <script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const video = document.getElementById("ad-video-{{ $ad->id }}");
+        if (video) {
+            video.addEventListener("timeupdate", function() {
+                if (video.duration && video.currentTime >= video.duration - 0.2) {
+                    video.currentTime = 0;
+                    video.play();
+                }
+            });
+        }
+    });
+</script>
         @elseif($ad->ad_type === 'code')
             {!! $ad->embed_code !!}
         @endif

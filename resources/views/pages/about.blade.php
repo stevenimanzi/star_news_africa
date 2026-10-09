@@ -21,7 +21,7 @@
 
                 <h3 class="fw-bold mt-5 mb-4" style="font-family: serif; font-size: 2rem;">Intego Yacu</h3>
                 <p class="mb-5">
-                    Kugeza amakuru y'ukuri, agezweho, kandi adafite aho abogamiye ku basomyi bacu muri Afurika no ku isi yose. Twiyemeje kuba isoko ryizewe cyane ry'amakuru, duhesha abasomyi bacu ubumenyi bufite agaciro. Mu gihe amakuru y'ibinyoma agenda yiyongera, amahame yacu y'ubunyamakuru ni urukuta rurinda ukuri.
+                    Kugeza amakuru y'ukuri, agezweho, kandi adafite aho abogamiye ku basomyi bacu muri Afurika no ku isi yose. Twiyemeje kuba isoko y'amakuru yizewe, kandi abagereraho kugihe, duhesha abasomyi bacu ubumenyi bufite agaciro. Mu gihe amakuru y'ibinyoma agenda yiyongera, amahame yacu y'ubunyamakuru ni urukuta rurinda ukuri.
                 </p>
 
                 <h3 class="fw-bold mt-5 mb-4" style="font-family: serif; font-size: 2rem;">Icyerekezo Cyacu</h3>

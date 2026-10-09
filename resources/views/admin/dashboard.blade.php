@@ -282,7 +282,7 @@
     <!-- System Users / Ads -->
     <div class="col-12 col-sm-6 col-lg-4 col-xl">
         <div class="kpi-card shadow-sm">
-            @if($isAdmin)
+            @if(auth()->user()->role === 'platform_admin')
                 <div>
                     <div class="kpi-title text-truncate">New Ad Requests <i class="fa fa-bullhorn text-dark"></i></div>
                     <div class="kpi-value">
@@ -295,6 +295,16 @@
                 <div class="kpi-sub d-flex justify-content-between align-items-center flex-wrap gap-1">
                     <span>Staff count: <strong>{{ $totalUsers }}</strong></span>
                     <a href="{{ route('admin.ads.index') }}" class="text-decoration-none">Manage &rarr;</a>
+                </div>
+            @elseif($isAdmin)
+                <div>
+                    <div class="kpi-title text-truncate">Platform Staff <i class="fa fa-users text-dark"></i></div>
+                    <div class="kpi-value">
+                        <span>{{ number_format($totalUsers) }}</span>
+                    </div>
+                </div>
+                <div class="kpi-sub d-flex justify-content-between align-items-center flex-wrap gap-1">
+                    <span>Manage roles & authors</span>
                 </div>
             @else
                 <div>

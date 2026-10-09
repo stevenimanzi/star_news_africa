@@ -15,30 +15,59 @@
     <!-- ======================== MAIN CONTENT ======================== -->
     <div class="col-xl-8 col-lg-8">
 
-      <!-- ---- HERO ARTICLE ---- -->
-      @if(isset($heroArticle))
-      <div class="hero-article mb-4">
-        <a href="{{ route('frontend.article', $heroArticle->slug) }}">
-          <img src="{{ $heroArticle->featured_image ? (str_starts_with($heroArticle->featured_image, 'http') ? $heroArticle->featured_image : asset('storage/' . $heroArticle->featured_image)) : 'data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'800\' height=\'450\' fill=\'%231e293b\'><rect width=\'800\' height=\'450\'/><circle cx=\'400\' cy=\'200\' r=\'40\' fill=\'%233b82f6\'/><path d=\'M380 200 h40 M400 180 v40\' stroke=\'white\' stroke-width=\'4\'/></svg>' }}" 
-               alt="{{ $heroArticle->title }}" 
-               loading="eager" fetchpriority="high"
-               onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'800\' height=\'450\' fill=\'%231e293b\'><rect width=\'800\' height=\'450\'/><circle cx=\'400\' cy=\'200\' r=\'40\' fill=\'%233b82f6\'/><path d=\'M380 200 h40 M400 180 v40\' stroke=\'white\' stroke-width=\'4\'/></svg>';">
-          <div class="hero-overlay"></div>
-          <div class="hero-body">
-            <span class="category-badge" style="background:{{ $heroArticle->category->color ?? '#10b981' }}">{{ $heroArticle->category->name ?? 'Amakuru' }}</span>
-            @if($heroArticle->is_breaking)
-              <span class="badge-breaking ms-2">Amakuru Agezweho</span>
-            @endif
-            <h2>{{ $heroArticle->title }}</h2>
-            <div class="hero-meta">
-              <span><i class="fa fa-user me-1"></i>{{ $heroArticle->author->name ?? 'Star News' }}</span>
-              <span><i class="fa fa-calendar-alt me-1"></i>{{ $heroArticle->published_at ? $heroArticle->published_at->format('d/m/Y') : $heroArticle->created_at->format('d/m/Y') }}</span>
-              <span><i class="fa fa-eye me-1"></i>{{ number_format($heroArticle->views) }}</span>
-            </div>
+      <!-- ---- BENTO BOX HERO SECTION ---- -->
+      <div class="row g-3 mb-4">
+        <!-- Main Bento Featured -->
+        <div class="col-lg-8">
+          @if(isset($heroArticle))
+          <div class="bento-hero-card position-relative rounded-4 overflow-hidden shadow-sm h-100" style="min-height: 420px; display: block;">
+            <a href="{{ route('frontend.article', $heroArticle->slug) }}" class="d-block w-100 h-100 text-decoration-none">
+              <img src="{{ $heroArticle->featured_image ? (str_starts_with($heroArticle->featured_image, 'http') ? $heroArticle->featured_image : asset('storage/' . $heroArticle->featured_image)) : asset('images/logo.png') }}" 
+                   alt="{{ $heroArticle->title }}" class="position-absolute top-0 start-0 w-100 h-100 object-fit-cover" loading="eager" fetchpriority="high">
+              <div class="bento-overlay position-absolute top-0 start-0 w-100 h-100" style="background: linear-gradient(180deg, rgba(0,0,0,0) 20%, rgba(0,0,0,0.85) 90%);"></div>
+              <div class="bento-content position-absolute bottom-0 start-0 p-4 w-100">
+                <div class="mb-2">
+                  <span class="badge px-3 py-2 text-uppercase fw-bold" style="background:{{ $heroArticle->category->color ?? '#10b981' }}; font-size: 0.75rem; letter-spacing: 0.5px;">{{ $heroArticle->category->name ?? 'Amakuru' }}</span>
+                  @if($heroArticle->is_breaking)
+                    <span class="badge bg-danger px-3 py-2 text-uppercase fw-bold ms-2" style="font-size: 0.75rem;"><i class="fa fa-bolt me-1"></i>Agezweho</span>
+                  @endif
+                </div>
+                <h2 class="text-white fw-bold mb-2" style="font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1.25; text-shadow: 0 2px 4px rgba(0,0,0,0.5);">{{ $heroArticle->title }}</h2>
+                <div class="d-none d-md-block text-light opacity-75 mb-3" style="font-size: 1rem; line-height: 1.5; text-shadow: 0 1px 2px rgba(0,0,0,0.5);">
+                  {{ \Illuminate\Support\Str::limit($heroArticle->excerpt ?? strip_tags($heroArticle->content), 120) }}
+                </div>
+                <div class="text-white-50 small d-flex gap-3 align-items-center" style="font-size: 0.85rem;">
+                  <span><i class="fa fa-user me-1"></i>{{ $heroArticle->author->name ?? 'Star News' }}</span>
+                  <span><i class="fa fa-calendar-alt me-1"></i>{{ $heroArticle->published_at ? $heroArticle->published_at->format('d/m/Y') : $heroArticle->created_at->format('d/m/Y') }}</span>
+                </div>
+              </div>
+            </a>
           </div>
-        </a>
+          @endif
+        </div>
+        
+        <!-- Side Bento Secondary -->
+        <div class="col-lg-4 d-flex flex-column gap-3">
+          @if(isset($latestArticles) && $latestArticles->count() >= 2)
+            @foreach($latestArticles->take(2) as $bentoArticle)
+            <div class="bento-secondary-card position-relative rounded-4 overflow-hidden shadow-sm flex-fill" style="min-height: 200px; display: block;">
+              <a href="{{ route('frontend.article', $bentoArticle->slug) }}" class="d-block w-100 h-100 text-decoration-none">
+                <img src="{{ $bentoArticle->featured_image ? (str_starts_with($bentoArticle->featured_image, 'http') ? $bentoArticle->featured_image : asset('storage/' . $bentoArticle->featured_image)) : asset('images/logo.png') }}" 
+                     alt="{{ $bentoArticle->title }}" class="position-absolute top-0 start-0 w-100 h-100 object-fit-cover" loading="lazy">
+                <div class="bento-overlay position-absolute top-0 start-0 w-100 h-100" style="background: linear-gradient(180deg, rgba(0,0,0,0) 10%, rgba(0,0,0,0.85) 90%);"></div>
+                <div class="bento-content position-absolute bottom-0 start-0 p-3 w-100">
+                  <span class="badge px-2 py-1 mb-2 text-uppercase fw-bold" style="background:{{ $bentoArticle->category->color ?? '#10b981' }}; font-size: 0.65rem;">{{ $bentoArticle->category->name ?? 'Amakuru' }}</span>
+                  <h3 class="text-white fw-bold mb-1" style="font-size: 1.1rem; line-height: 1.35; text-shadow: 0 1px 3px rgba(0,0,0,0.5);">{{ $bentoArticle->title }}</h3>
+                  <div class="text-white-50 small" style="font-size: 0.75rem;">
+                    <i class="fa fa-user me-1"></i>{{ $bentoArticle->author->name ?? 'Star News' }} &nbsp;&bull;&nbsp; {{ $bentoArticle->published_at ? $bentoArticle->published_at->format('d/m/Y') : $bentoArticle->created_at->format('d/m/Y') }}
+                  </div>
+                </div>
+              </a>
+            </div>
+            @endforeach
+          @endif
+        </div>
       </div>
-      @endif
 
       <!-- ---- TOP BANNER AD ---- -->
       <div class="mb-3">
@@ -72,11 +101,9 @@
                   <h3><a href="{{ route('frontend.article', $article->slug) }}">{{ $article->title }}</a></h3>
                   <p class="article-excerpt">{{ \Illuminate\Support\Str::limit($article->excerpt ?? strip_tags($article->content), 80) }}</p>
                   <div class="article-meta">
+                    <span><i class="fa fa-user"></i> {{ $article->author->name ?? 'Star News' }}</span>
+                    <span class="separator">·</span>
                     <span><i class="fa fa-calendar-alt"></i> {{ $article->published_at ? $article->published_at->format('d/m/Y') : $article->created_at->format('d/m/Y') }}</span>
-                    <span class="separator">·</span>
-                    <span><i class="fa fa-eye"></i> {{ number_format($article->views) }}</span>
-                    <span class="separator">·</span>
-                    <span><i class="fa fa-clock"></i> {{ $article->reading_time }} min</span>
                   </div>
                 </div>
               </div>
@@ -105,7 +132,6 @@
             @if(isset($trendingArticles) && $trendingArticles->count() > 0)
                 @foreach ($trendingArticles as $ti => $tr)
                   <div class="d-flex align-items-start gap-3 mb-3 pb-3 {{ $ti < count($trendingArticles)-1 ? 'border-bottom' : '' }}">
-                    <div class="trending-num {{ $ti < 3 ? 'top' : '' }}">{{ sprintf('%02d', $ti+1) }}</div>
                     <div class="flex-1 min-w-0">
                       <div class="article-list-img mb-1" style="width:100%;height:200px;">
                         <a href="{{ route('frontend.article', $tr->slug) }}">
@@ -115,8 +141,8 @@
                       <h6 style="font-size:.8rem;font-weight:700;margin:0 0 3px;line-height:1.35;">
                         <a href="{{ route('frontend.article', $tr->slug) }}" class="text-dark">{{ $tr->title }}</a>
                       </h6>
-                      <small class="text-muted">
-                        <i class="fa fa-eye me-1"></i>{{ number_format($tr->views) }}
+                      <small class="text-muted" style="font-size: 0.75rem;">
+                        <i class="fa fa-user me-1"></i>{{ $tr->author->name ?? 'Star News' }} &nbsp;&bull;&nbsp; {{ $tr->published_at ? $tr->published_at->format('d/m/Y') : $tr->created_at->format('d/m/Y') }}
                       </small>
                     </div>
                   </div>

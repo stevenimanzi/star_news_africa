@@ -65,7 +65,7 @@
                             <form action="{{ route('admin.users.destroy', $user->id) }}" method="POST" class="m-0">
                                 @csrf
                                 @method('DELETE')
-                                <button type="submit" class="btn btn-sm btn-light border text-danger" onclick="return confirm('Delete this user?')"><i class="fa fa-trash"></i></button>
+                                <button type="submit" class="btn btn-sm btn-light border text-danger" onclick="return confirm('Delete this user?')" {{ ($user->id === auth()->id() || $user->email === 'imanzilabs@gmail.com') ? 'disabled' : '' }}><i class="fa fa-trash"></i></button>
                             </form>
                         </div>
                     </td>

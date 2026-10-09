@@ -21,8 +21,8 @@
       <div class="col-lg-4 mb-4">
         <div class="card border-0 shadow-sm rounded-4 h-100" style="background: linear-gradient(135deg, var(--secondary), #1e3a5f); color: white;">
           <div class="card-body p-4 p-md-5">
-            <h3 class="fw-bold mb-4">Tuvugishe</h3>
-            <p class="mb-4 text-white-50">Vugana n'itsinda ryacu ry'amatangazo cyangwa ukoreshe iyi form kugira ngo utwoherereze amakuru y'itangazo ryawe.</p>
+            <h3 class="fw-bold mb-4 text-white" style="color: white !important;">Tuvugishe</h3>
+            <p class="mb-4" style="color: rgba(255,255,255,0.8) !important;">Vugana n'itsinda ryacu ry'amatangazo cyangwa ukoreshe iyi form kugira ngo utwoherereze amakuru y'itangazo ryawe.</p>
 
             <div class="d-flex align-items-center mb-4">
               <div class="bg-white bg-opacity-25 rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px;">

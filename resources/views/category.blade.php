@@ -74,9 +74,9 @@
                   <h3><a href="{{ route('frontend.article', $article->slug) }}">{{ $article->title }}</a></h3>
                   <p class="article-excerpt">{{ \Illuminate\Support\Str::limit($article->excerpt ?? strip_tags($article->content), 80) }}</p>
                   <div class="article-meta">
-                    <span><i class="fa fa-calendar-alt"></i> {{ $article->published_at ? $article->published_at->format('d/m/Y') : $article->created_at->format('d/m/Y') }}</span>
+                    <span><i class="fa fa-user"></i> {{ $article->author->name ?? 'Star News' }}</span>
                     <span class="separator">·</span>
-                    <span><i class="fa fa-eye"></i> {{ number_format($article->views) }}</span>
+                    <span><i class="fa fa-calendar-alt"></i> {{ $article->published_at ? $article->published_at->format('d/m/Y') : $article->created_at->format('d/m/Y') }}</span>
                   </div>
                 </div>
               </div>
@@ -107,7 +107,6 @@
             @if(isset($trendingArticles) && $trendingArticles->count() > 0)
                 @foreach ($trendingArticles as $ti => $tr)
                   <div class="d-flex align-items-start gap-3 mb-3 pb-3 {{ $ti < count($trendingArticles)-1 ? 'border-bottom' : '' }}">
-                    <div class="trending-num {{ $ti < 3 ? 'top' : '' }}">{{ sprintf('%02d', $ti+1) }}</div>
                     <div class="flex-1 min-w-0">
                       <div class="article-list-img mb-1" style="width:100%;height:200px;">
                         <a href="{{ route('frontend.article', $tr->slug) }}">
@@ -117,8 +116,8 @@
                       <h6 style="font-size:.8rem;font-weight:700;margin:0 0 3px;line-height:1.35;">
                         <a href="{{ route('frontend.article', $tr->slug) }}" class="text-dark">{{ $tr->title }}</a>
                       </h6>
-                      <small class="text-muted">
-                        <i class="fa fa-eye me-1"></i>{{ number_format($tr->views) }}
+                      <small class="text-muted" style="font-size: 0.75rem;">
+                        <i class="fa fa-user me-1"></i>{{ $tr->author->name ?? 'Star News' }} &nbsp;&bull;&nbsp; {{ $tr->published_at ? $tr->published_at->format('d/m/Y') : $tr->created_at->format('d/m/Y') }}
                       </small>
                     </div>
                   </div>

@@ -1,18 +1,20 @@
 <x-layout title="{{ $article->title }}">
 
+<x-slot name="seo">
 <x-seo 
     :title="$article->title" 
     :description="$article->excerpt ?? \Illuminate\Support\Str::limit(strip_tags($article->content), 150)" 
-    :image="$article->featured_image ? (str_starts_with($article->featured_image, 'http') ? $article->featured_image : asset('storage/' . $article->featured_image)) : asset('images/default-social.jpg')" 
+    :image="$article->featured_image ? (str_starts_with($article->featured_image, 'http') ? $article->featured_image : 'https://starnewsafrica.com/storage/' . $article->featured_image) : asset('images/default-social.jpg')" 
     :url="url()->current()"
     type="article"
     :keywords="$article->seo_keywords"
     :isArticle="true"
     :article="$article"
 />
+</x-slot>
 
 @php
-    $articleImgSrc = $article->featured_image ? (str_starts_with($article->featured_image, 'http') ? $article->featured_image : asset('storage/' . $article->featured_image)) : null;
+    $articleImgSrc = $article->featured_image ? (str_starts_with($article->featured_image, 'http') ? $article->featured_image : 'https://starnewsafrica.com/storage/' . $article->featured_image) : null;
 @endphp
 @if($articleImgSrc)
     @push('head')
@@ -75,15 +77,13 @@
               @endif
             </span>
             <span><i class="fa fa-calendar-alt"></i> {{ $article->published_at ? $article->published_at->format('d/m/Y') : $article->created_at->format('d/m/Y') }}</span>
-            <span><i class="fa fa-eye"></i> {{ number_format($article->views) }} abasomyi</span>
-            <span class="ms-2"><i class="fa fa-clock text-muted"></i> ⏱️ {{ $article->reading_time }} min z'usoma</span>
           </div>
         </header>
 
         <!-- Featured image -->
         @if ($article->featured_image)
         <div class="article-featured-image" id="featuredImgWrap">
-          <img src="{{ str_starts_with($article->featured_image, 'http') ? $article->featured_image : asset('storage/' . $article->featured_image) }}" 
+          <img src="{{ str_starts_with($article->featured_image, 'http') ? $article->featured_image : 'https://starnewsafrica.com/storage/' . $article->featured_image }}" 
                alt="{{ $article->title }}" 
                loading="eager" 
                onerror="document.getElementById('featuredImgWrap').style.display='none'; document.getElementById('featuredFallbackWrap').style.display='flex';">
@@ -132,20 +132,10 @@
             <i class="fa fa-heart {{ $userLiked ? 'text-white' : 'text-secondary' }} me-2" id="like-icon"></i><span id="likes-count">{{ $likesCount }}</span>
           </button>
 
-          <button id="bookmark-btn" class="btn {{ $userBookmarked ? 'btn-primary text-white' : 'btn-light' }} shadow-sm" style="border-radius:20px; font-weight:600;" onclick="toggleBookmark({{ $article->id }})">
-            <i class="fa fa-bookmark {{ $userBookmarked ? 'text-white' : 'text-secondary' }} me-2" id="bookmark-icon"></i> <span id="bookmark-text">{{ $userBookmarked ? 'Byabitswe' : 'Bika Usome Nyuma' }}</span>
-          </button>
-
           <div class="ms-auto d-flex gap-2">
-            <a href="https://www.facebook.com/sharer/sharer.php?u={{ urlencode(url()->current()) }}" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm" style="border-radius:20px;">
-              <i class="fab fa-facebook-f"></i> Facebook
-            </a>
-            <a href="https://twitter.com/intent/tweet?text={{ urlencode($article->title) }}&url={{ urlencode(url()->current()) }}" target="_blank" rel="noopener" class="btn btn-outline-dark btn-sm" style="border-radius:20px;">
-              <i class="fab fa-x-twitter"></i> Twitter
-            </a>
-            <a href="https://wa.me/?text={{ urlencode($article->title . ' ' . url()->current()) }}" target="_blank" rel="noopener" class="btn btn-outline-success btn-sm" style="border-radius:20px;">
-              <i class="fab fa-whatsapp"></i> WhatsApp
-            </a>
+            <button onclick="if(navigator.share){ navigator.share({title: '{{ addslashes($article->title) }}', url: '{{ url()->current() }}'}) } else { prompt('Koporora iyi link kugira ngo usangize abandi:', '{{ url()->current() }}'); }" class="btn btn-primary text-white btn-sm fw-bold shadow-sm" style="border-radius:20px;">
+              <i class="fa fa-share-nodes me-1"></i> Sangiza abandi inkuru
+            </button>
           </div>
         </div>
 
@@ -232,7 +222,6 @@
             @if(isset($trendingArticles) && $trendingArticles->count() > 0)
                 @foreach ($trendingArticles as $ti => $tr)
                   <div class="d-flex align-items-start gap-3 mb-3 pb-3 {{ $ti < count($trendingArticles)-1 ? 'border-bottom' : '' }}">
-                    <div class="trending-num {{ $ti < 3 ? 'top' : '' }}">{{ sprintf('%02d', $ti+1) }}</div>
                     <div class="flex-1 min-w-0">
                       <div class="article-list-img mb-1" style="width:100%;height:200px;">
                         <a href="{{ route('frontend.article', $tr->slug) }}">
@@ -242,8 +231,8 @@
                       <h6 style="font-size:.8rem;font-weight:700;margin:0 0 3px;line-height:1.35;">
                         <a href="{{ route('frontend.article', $tr->slug) }}" class="text-dark">{{ $tr->title }}</a>
                       </h6>
-                      <small class="text-muted">
-                        <i class="fa fa-eye me-1"></i>{{ number_format($tr->views) }}
+                      <small class="text-muted" style="font-size: 0.75rem;">
+                        <i class="fa fa-user me-1"></i>{{ $tr->author->name ?? 'Star News' }} &nbsp;&bull;&nbsp; {{ $tr->published_at ? $tr->published_at->format('d/m/Y') : $tr->created_at->format('d/m/Y') }}
                       </small>
                     </div>
                   </div>
@@ -331,45 +320,7 @@ function toggleLike(articleId) {
     .catch(error => console.error('Error:', error));
 }
 
-function toggleBookmark(id) {
-    const btn = document.getElementById('bookmark-btn');
-    const icon = document.getElementById('bookmark-icon');
-    const text = document.getElementById('bookmark-text');
-    
-    fetch(`/article/${id}/bookmark`, {
-        method: 'POST',
-        headers: {
-            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
-            'Accept': 'application/json',
-            'Content-Type': 'application/json'
-        }
-    })
-    .then(response => response.json())
-    .then(data => {
-        if(data.success) {
-            if(data.bookmarked) {
-                btn.classList.remove('btn-light');
-                btn.classList.add('btn-primary', 'text-white');
-                icon.classList.remove('text-secondary');
-                icon.classList.add('text-white');
-                text.innerText = 'Byabitswe';
-            } else {
-                btn.classList.add('btn-light');
-                btn.classList.remove('btn-primary', 'text-white');
-                icon.classList.add('text-secondary');
-                icon.classList.remove('text-white');
-                text.innerText = 'Bika Usome Nyuma';
-            }
-        } else if (typeof showToast === 'function') {
-            showToast(data.message || 'Ntibyashoboye kubika iyi nkuru.', 'error');
-        }
-    })
-    .catch(error => {
-        if (typeof showToast === 'function') {
-            showToast('Habaye ikosa. Ongera ugerageze.', 'error');
-        }
-    });
-}
+
 
 function submitComment(e, articleId) {
     e.preventDefault();
@@ -440,4 +391,3 @@ function submitComment(e, articleId) {
 </script>
 
 </x-layout>
-

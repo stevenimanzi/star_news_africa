@@ -429,7 +429,7 @@
             <a href="{{ route('admin.articles.index') }}" class="nav-item {{ request()->routeIs('admin.articles.*') ? 'active' : '' }}">
                 <i class="fa fa-newspaper"></i> {{ auth()->check() && auth()->user()->isAdmin() ? 'Manage Articles' : 'My Articles' }}
             </a>
-            @if(auth()->check() && auth()->user()->role === 'admin')
+            @if(auth()->check() && auth()->user()->isAdmin())
             <a href="{{ route('admin.categories.index') }}" class="nav-item {{ request()->routeIs('admin.categories.*') ? 'active' : '' }}">
                 <i class="fa fa-folder-open"></i> Manage Categories
             </a>
@@ -444,7 +444,7 @@
                 <i class="fa fa-bullhorn"></i> Manage Ads
             </a>
             @endif
-            @if(auth()->check() && auth()->user()->role === 'admin')
+            @if(auth()->check() && auth()->user()->isAdmin())
             <a href="{{ route('admin.users.index') }}" class="nav-item {{ request()->routeIs('admin.users.*') ? 'active' : '' }}">
                 <i class="fa fa-users"></i> Users & Staff
             </a>
