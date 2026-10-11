@@ -39,6 +39,9 @@ Route::get('/author/{id}', [FrontendController::class, 'author'])->name('fronten
 Route::get('/search', [FrontendController::class, 'search'])->name('frontend.search');
 Route::get('/search/ajax', [FrontendController::class, 'ajaxSearch'])->name('frontend.search.ajax');
 
+// Real-time live currency rates
+Route::get('/api/currency-rates', [FrontendController::class, 'currencyRates'])->name('frontend.currency-rates');
+
 // Interactions
 Route::post('/subscribe', [\App\Http\Controllers\NewsletterController::class, 'store'])->name('frontend.subscribe');
 Route::middleware('auth')->group(function () {

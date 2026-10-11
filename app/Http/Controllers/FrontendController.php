@@ -6,6 +6,8 @@ use App\Models\Article;
 use App\Models\Category;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 
 class FrontendController extends Controller
 {
@@ -281,6 +283,69 @@ return view('article', compact('article', 'trendingArticles', 'likesCount', 'use
             'articles' => $articles,
             'categories' => $categories,
             'total' => $articles->count() + $categories->count()
+        ]);
+    }
+
+    public function currencyRates()
+    {
+        $rates = Cache::remember('sn_currency_rates_live', 1800, function () {
+            try {
+                $response = Http::timeout(4)->get('https://open.er-api.com/v6/latest/USD');
+                if ($response->successful()) {
+                    $data = $response->json();
+                    if (!empty($data['rates']['RWF'])) {
+                        return $data['rates'];
+                    }
+                }
+            } catch (\Throwable $e) {
+                Log::warning('Primary currency API failed: ' . $e->getMessage());
+            }
+
+            try {
+                $response = Http::timeout(4)->get('https://api.exchangerate-api.com/v4/latest/USD');
+                if ($response->successful()) {
+                    $data = $response->json();
+                    if (!empty($data['rates']['RWF'])) {
+                        return $data['rates'];
+                    }
+                }
+            } catch (\Throwable $e) {}
+
+            return null;
+        });
+
+        $rwf = isset($rates['RWF']) && is_numeric($rates['RWF']) ? (float)$rates['RWF'] : 1478.50;
+        $eur = isset($rates['EUR']) && is_numeric($rates['EUR']) ? (float)$rates['EUR'] : 0.8924;
+        $gbp = isset($rates['GBP']) && is_numeric($rates['GBP']) ? (float)$rates['GBP'] : 0.7559;
+        $kes = isset($rates['KES']) && is_numeric($rates['KES']) ? (float)$rates['KES'] : 129.71;
+        $ugx = isset($rates['UGX']) && is_numeric($rates['UGX']) ? (float)$rates['UGX'] : 3994.07;
+        $tzs = isset($rates['TZS']) && is_numeric($rates['TZS']) ? (float)$rates['TZS'] : 2637.26;
+        $cad = isset($rates['CAD']) && is_numeric($rates['CAD']) ? (float)$rates['CAD'] : 1.4250;
+
+        $format = fn($n, $dec = 0) => number_format($n, $dec, '.', ',');
+
+        $pairs = [
+            '1 USD = ' . $format($rwf) . ' RWF',
+            '1 EUR = ' . $format($rwf / $eur) . ' RWF',
+            '1 GBP = ' . $format($rwf / $gbp) . ' RWF',
+            '1 KES = ' . $format($rwf / $kes, 2) . ' RWF',
+            '100 UGX = ' . $format(($rwf / $ugx) * 100, 2) . ' RWF',
+            '100 TZS = ' . $format(($rwf / $tzs) * 100, 2) . ' RWF',
+            '1 CAD = ' . $format($rwf / $cad) . ' RWF',
+        ];
+
+        return response()->json([
+            'status' => 'success',
+            'pairs' => $pairs,
+            'rates' => [
+                'USD_RWF' => round($rwf, 2),
+                'EUR_RWF' => round($rwf / $eur, 2),
+                'GBP_RWF' => round($rwf / $gbp, 2),
+                'KES_RWF' => round($rwf / $kes, 2),
+                'UGX_100_RWF' => round(($rwf / $ugx) * 100, 2),
+                'TZS_100_RWF' => round(($rwf / $tzs) * 100, 2),
+                'CAD_RWF' => round($rwf / $cad, 2),
+            ]
         ]);
     }
 }

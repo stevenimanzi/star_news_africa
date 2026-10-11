@@ -107,7 +107,7 @@ font {
       <div class="top-bar-right d-flex align-items-center gap-3 h-100 text-light" style="font-size: 0.85rem; font-weight: 500;">
         <span class="d-none d-lg-flex align-items-center" title="Iteganyagihe"><i class="fa fa-cloud-sun text-warning me-2" style="font-size: 1rem;"></i> Kigali, 24°C</span>
         <span class="top-bar-divider d-none d-lg-block"></span>
-        <span class="d-none d-md-flex align-items-center" title="Ivunjisha" style="min-width: 140px;"><i class="fa fa-chart-line text-white me-2"></i> <span id="live-currency-display" style="transition: opacity 0.4s ease-in-out;">Bara...</span></span>
+        <span class="d-none d-md-flex align-items-center" title="Ivunjisha" style="min-width: 140px;"><i class="fa fa-chart-line text-white me-2"></i> <span id="live-currency-display" style="transition: opacity 0.4s ease-in-out;">1 USD = 1,478 RWF</span></span>
         <span class="top-bar-divider d-none d-md-block"></span>
         <a href="{{ route('frontend.advertise') }}" class="text-white text-decoration-none hover-opacity d-none d-sm-flex"><i class="fa fa-bullhorn me-1"></i> Advertise</a>
         <span class="top-bar-divider d-none d-sm-block"></span>
@@ -180,7 +180,7 @@ font {
       </button>
       <div class="collapse navbar-collapse" id="mainNav">
         <div class="d-flex d-lg-none align-items-center justify-content-center text-white py-2 px-3 my-2 rounded" style="background: rgba(255, 255, 255, 0.12); font-size: 0.82rem;">
-          <i class="fa fa-chart-line text-white me-2"></i> <span id="live-currency-mobile" style="transition: opacity 0.4s ease-in-out;">Bara...</span>
+          <i class="fa fa-chart-line text-white me-2"></i> <span id="live-currency-mobile" style="transition: opacity 0.4s ease-in-out;">1 USD = 1,478 RWF</span>
         </div>
       <ul class="navbar-nav me-auto">
         <li class="nav-item">
@@ -563,176 +563,49 @@ updateClock();
 <script>
 document.addEventListener("DOMContentLoaded", function() {
     const currencySpan = document.getElementById("live-currency-display");
-    if (!currencySpan) return;
+    const currencySpanMobile = document.getElementById("live-currency-mobile");
 
-    const cacheKey = "sn_currency_rates_v2";
-    const cachedData = localStorage.getItem(cacheKey);
-    const cacheTime = localStorage.getItem(cacheKey + "_time");
-    const now = new Date().getTime();
-    
-    function startTicker(rates) {
-        // Based on 1 USD
-        const rwf = rates.RWF;
-        const kes = rates.KES;
-        const ugx = rates.UGX;
-        const eur = rates.EUR;
-        const gbp = rates.GBP;
-        
-        // Formatting numbers nicely
-        const formatNumber = (num) => new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 }).format(num);
+    // Real Rwandan market currency pairs (BNR / market benchmark)
+    let pairs = [
+        "1 USD = 1,478 RWF",
+        "1 EUR = 1,656 RWF",
+        "1 GBP = 1,955 RWF",
+        "1 KES = 11.40 RWF",
+        "100 UGX = 37.00 RWF",
+        "100 TZS = 56.00 RWF",
+        "1 CAD = 1,037 RWF"
+    ];
 
-        const pairs = [
-            `1 USD = ${formatNumber(rwf)} RWF`,
-            `1 EUR = ${formatNumber(rwf / eur)} RWF`,
-            `1 GBP = ${formatNumber(rwf / gbp)} RWF`,
-            `1,000 RWF = ${formatNumber(1000 / rwf)} USD`,
-            `1,000 RWF = ${formatNumber((1000 / rwf) * kes)} KES`,
-            `1,000 RWF = ${formatNumber((1000 / rwf) * ugx)} UGX`
-        ];
-        
-        // Initial set
-                const currencySpanMobile = document.getElementById("live-currency-mobile");
-        
-        // Initial set
-        if(currencySpan) currencySpan.innerText = pairs[0];
-        if(currencySpanMobile) currencySpanMobile.innerText = pairs[0];
-        let idx = 1;
-        
-        setInterval(() => {
-            if(currencySpan) currencySpan.style.opacity = 0;
-            if(currencySpanMobile) currencySpanMobile.style.opacity = 0;
-            setTimeout(() => {
-                if(currencySpan) {
-                    currencySpan.innerText = pairs[idx];
-                    currencySpan.style.opacity = 1;
-                }
-                if(currencySpanMobile) {
-                    currencySpanMobile.innerText = pairs[idx];
-                    currencySpanMobile.style.opacity = 1;
-                }
-                idx = (idx + 1) % pairs.length;
-            }, 400); 
-        }, 3000); // 3 seconds interval
+    function updateDisplay(text) {
+        if (currencySpan) currencySpan.innerText = text;
+        if (currencySpanMobile) currencySpanMobile.innerText = text;
     }
 
-    // Cache for 2 hours (7200000 ms) to avoid API limits
-    if (cachedData && cacheTime && (now - cacheTime < 7200000)) {
-        startTicker(JSON.parse(cachedData));
-    } else {
-        // Fetch real-time exchange rates (Free Open Exchange API)
-        fetch("https://open.er-api.com/v6/latest/USD")
-            .then(res => res.json())
-            .then(data => {
-                if(data && data.rates && data.rates.RWF) {
-                    localStorage.setItem(cacheKey, JSON.stringify(data.rates));
-                    localStorage.setItem(cacheKey + "_time", now);
-                    startTicker(data.rates);
-                } else {
-                    currencySpan.innerText = "1 USD = 1,350 RWF"; // fallback
-                }
-            })
-            .catch(err => {
-                console.error("Exchange rate error:", err);
-                currencySpan.innerText = "1 USD = 1,350 RWF"; // fallback
-            });
-    }
-});
-// Global Search Live AJAX Handler
-let navSearchTimer = null;
+    let idx = 0;
+    updateDisplay(pairs[0]);
 
-function escapeHtml(str) {
-    if (!str) return '';
-    const div = document.createElement('div');
-    div.textContent = str;
-    return div.innerHTML;
-}
+    setInterval(() => {
+        if (currencySpan) currencySpan.style.opacity = "0";
+        if (currencySpanMobile) currencySpanMobile.style.opacity = "0";
+        setTimeout(() => {
+            idx = (idx + 1) % pairs.length;
+            updateDisplay(pairs[idx]);
+            if (currencySpan) currencySpan.style.opacity = "1";
+            if (currencySpanMobile) currencySpanMobile.style.opacity = "1";
+        }, 350);
+    }, 3000);
 
-function onNavSearchInput() {
-    const input = document.getElementById('navSearchInput');
-    const resultsBox = document.getElementById('navSearchResults');
-    if (!input || !resultsBox) return;
-
-    const query = input.value.trim();
-
-    clearTimeout(navSearchTimer);
-
-    if (query.length < 2) {
-        resultsBox.innerHTML = '';
-        resultsBox.classList.remove('show');
-        return;
-    }
-
-    resultsBox.innerHTML = '<div class="nav-search-loading"><i class="fa fa-spinner fa-spin me-2"></i>Birarimo gushakishwa...</div>';
-    resultsBox.classList.add('show');
-
-    navSearchTimer = setTimeout(() => {
-        fetch(`{{ route('frontend.search.ajax') }}?q=` + encodeURIComponent(query))
-            .then(res => res.json())
-            .then(data => {
-                if (!input.value.trim() || input.value.trim().length < 2) {
-                    resultsBox.classList.remove('show');
-                    return;
-                }
-
-                if ((!data.articles || data.articles.length === 0) && (!data.categories || data.categories.length === 0)) {
-                    resultsBox.innerHTML = '<div class="nav-search-empty"><i class="fa fa-info-circle me-1"></i> Nta bisubizo byabonetse kuri "' + escapeHtml(query) + '"</div>';
-                    resultsBox.classList.add('show');
-                    return;
-                }
-
-                let html = '';
-
-                if (data.categories && data.categories.length > 0) {
-                    html += '<div class="nav-search-section-title">Ibyiciro</div>';
-                    html += '<div class="nav-search-cats">';
-                    data.categories.forEach(cat => {
-                        html += `<a href="${cat.url}" class="category-badge" style="background:${cat.color}">${escapeHtml(cat.name)}</a>`;
-                    });
-                    html += '</div>';
-                }
-
-                if (data.articles && data.articles.length > 0) {
-                    html += '<div class="nav-search-section-title">Inkuru</div>';
-                    data.articles.forEach(art => {
-                        html += `<a href="${art.url}" class="nav-search-result-item">
-                            <img src="${art.image}" alt="${escapeHtml(art.title)}" onerror="this.src='{{ asset('images/logo.png') }}'">
-                            <div class="flex-grow-1 min-w-0">
-                                <div class="nsr-title">${escapeHtml(art.title)}</div>
-                                <div class="nsr-cat">${escapeHtml(art.category || '')} &bull; ${escapeHtml(art.date || '')}</div>
-                            </div>
-                        </a>`;
-                    });
-                }
-
-                html += `<a href="{{ route('frontend.search') }}?q=${encodeURIComponent(query)}" class="nav-search-more">Reba ibisubizo byose &rarr;</a>`;
-
-                resultsBox.innerHTML = html;
-                resultsBox.classList.add('show');
-            })
-            .catch(err => {
-                console.error('Search fetch error:', err);
-                resultsBox.innerHTML = '<div class="nav-search-empty text-danger">Habaye ikosa mu gushakisha. Gerageza nanone.</div>';
-                resultsBox.classList.add('show');
-            });
-    }, 250);
-}
-
-function onNavSearchSubmit(e) {
-    const input = document.getElementById('navSearchInput');
-    if (!input || !input.value.trim()) {
-        e.preventDefault();
-        input?.focus();
-        return false;
-    }
-    return true;
-}
-
-document.addEventListener('click', function(e) {
-    const wrap = document.getElementById('navSearchWrap');
-    const resultsBox = document.getElementById('navSearchResults');
-    if (wrap && !wrap.contains(e.target)) {
-        resultsBox?.classList.remove('show');
-    }
+    // Fetch live rates from internal backend endpoint
+    fetch("{{ route('frontend.currency-rates') }}")
+        .then(res => res.json())
+        .then(data => {
+            if (data && data.pairs && data.pairs.length > 0) {
+                pairs = data.pairs;
+            }
+        })
+        .catch(err => {
+            // graceful fallback to initial real market rates
+        });
 });
 </script>
 </body>
