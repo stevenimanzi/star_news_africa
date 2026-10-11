@@ -38,7 +38,7 @@
                 </div>
                 <div class="text-white-50 small d-flex gap-3 align-items-center" style="font-size: 0.85rem;">
                   <span><i class="fa fa-user me-1"></i>{{ $heroArticle->author->name ?? 'Star News' }}</span>
-                  <span><i class="fa fa-calendar-alt me-1"></i>{{ $heroArticle->published_at ? $heroArticle->published_at->format('d/m/Y') : $heroArticle->created_at->format('d/m/Y') }}</span>
+                  <span><i class="fa fa-calendar-alt me-1"></i>{{ $heroArticle->published_rwanda_time }}</span>
                 </div>
               </div>
             </a>
@@ -59,7 +59,7 @@
                   <span class="badge px-2 py-1 mb-2 text-uppercase fw-bold" style="background:{{ $bentoArticle->category->color ?? '#10b981' }}; font-size: 0.65rem;">{{ $bentoArticle->category->name ?? 'Amakuru' }}</span>
                   <h3 class="text-white fw-bold mb-1" style="font-size: 1.1rem; line-height: 1.35; text-shadow: 0 1px 3px rgba(0,0,0,0.5);">{{ $bentoArticle->title }}</h3>
                   <div class="text-white-50 small" style="font-size: 0.75rem;">
-                    <i class="fa fa-user me-1"></i>{{ $bentoArticle->author->name ?? 'Star News' }} &nbsp;&bull;&nbsp; {{ $bentoArticle->published_at ? $bentoArticle->published_at->format('d/m/Y') : $bentoArticle->created_at->format('d/m/Y') }}
+                    <i class="fa fa-user me-1"></i>{{ $bentoArticle->author->name ?? 'Star News' }} &nbsp;&bull;&nbsp; {{ ($bentoArticle->published_at ?? $bentoArticle->created_at)->format('d/m/Y H:i') }}
                   </div>
                 </div>
               </a>
@@ -96,14 +96,14 @@
                 </div>
                 <div class="article-card-body">
                   @if($article->category)
-                  <a href="{{ route('frontend.category', $article->category->slug) }}" class="category-badge mb-2 d-inline-block" style="background:{{ $article->category->color }}; color:#fff; font-size:0.7rem; font-weight:700; padding:4px 10px; border-radius:4px; text-transform:uppercase; letter-spacing:0.5px; text-decoration:none; box-shadow:0 2px 4px rgba(0,0,0,0.1);">{{ $article->category->name }}</a>
+                  <a href="{{ route('frontend.category', $article->category->slug) }}" class="mb-2 d-inline-block text-uppercase" style="color:{{ $article->category->color }}; font-size:0.75rem; font-weight:800; letter-spacing:0.5px; text-decoration:none;">/ {{ $article->category->name }}</a>
                   @endif
                   <h3><a href="{{ route('frontend.article', $article->slug) }}">{{ $article->title }}</a></h3>
                   <p class="article-excerpt">{{ \Illuminate\Support\Str::limit($article->excerpt ?? strip_tags($article->content), 80) }}</p>
                   <div class="article-meta">
                     <span><i class="fa fa-user"></i> {{ $article->author->name ?? 'Star News' }}</span>
                     <span class="separator">·</span>
-                    <span><i class="fa fa-calendar-alt"></i> {{ $article->published_at ? $article->published_at->format('d/m/Y') : $article->created_at->format('d/m/Y') }}</span>
+                    <span><i class="fa fa-calendar-alt"></i> {{ $article->published_rwanda_time }}</span>
                   </div>
                 </div>
               </div>
@@ -142,7 +142,7 @@
                         <a href="{{ route('frontend.article', $tr->slug) }}" class="text-dark">{{ $tr->title }}</a>
                       </h6>
                       <small class="text-muted" style="font-size: 0.75rem;">
-                        <i class="fa fa-user me-1"></i>{{ $tr->author->name ?? 'Star News' }} &nbsp;&bull;&nbsp; {{ $tr->published_at ? $tr->published_at->format('d/m/Y') : $tr->created_at->format('d/m/Y') }}
+                        <i class="fa fa-user me-1"></i>{{ $tr->author->name ?? 'Star News' }} &nbsp;&bull;&nbsp; {{ ($tr->published_at ?? $tr->created_at)->format('d/m/Y H:i') }}
                       </small>
                     </div>
                   </div>

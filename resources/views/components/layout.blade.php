@@ -101,7 +101,7 @@ font {
           <img src="{{ asset('images/logo.png?v=1791471037') }}" alt="Star News Africa" class="top-bar-logo-img">
         </a>
         <span class="top-bar-divider d-none d-sm-block"></span>
-        <span class="d-flex align-items-center"><i class="fa fa-calendar-alt me-2"></i>{{ date('d/m/Y') }}</span>
+        <span class="d-flex align-items-center"><i class="fa fa-calendar-alt me-2"></i>{{ now('Africa/Kigali')->format('d/m/Y') }}</span>
         <span class="d-none d-md-flex align-items-center"><i class="fa fa-clock me-2"></i><span id="live-clock"></span></span>
       </div>
       <div class="top-bar-right d-flex align-items-center gap-3 h-100 text-light" style="font-size: 0.85rem; font-weight: 500;">

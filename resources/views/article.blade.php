@@ -76,7 +76,7 @@
                 {{ $article->author->name ?? 'Star News' }}
               @endif
             </span>
-            <span><i class="fa fa-calendar-alt"></i> {{ $article->published_at ? $article->published_at->format('d/m/Y') : $article->created_at->format('d/m/Y') }}</span>
+            <span><i class="fa fa-calendar-alt me-1"></i> {{ $article->published_rwanda_date }} <i class="fa fa-clock ms-2 me-1"></i> {{ $article->published_rwanda_hour }}</span>
           </div>
         </header>
 
@@ -111,17 +111,51 @@
         <!-- Additional Images Gallery -->
         @if($article->images->isNotEmpty())
         <div class="article-gallery mb-4">
-          <h6 class="fw-bold mb-3"><i class="fa fa-images me-2 text-primary"></i>Andi Mafoto</h6>
-          <div class="row g-3">
-            @foreach($article->images as $image)
-            <div class="col-6 col-md-4">
-              <a href="{{ asset('storage/' . $image->image_path) }}" target="_blank" rel="noopener" class="article-gallery-item d-block rounded overflow-hidden">
-                <img src="{{ asset('storage/' . $image->image_path) }}" alt="{{ $article->title }}" loading="lazy">
-              </a>
-            </div>
-            @endforeach
-          </div>
+  <h6 class="fw-bold mb-3"><i class="fa fa-images me-2 text-primary"></i>Andi Mafoto</h6>
+  
+  <div id="articleImageCarousel" class="carousel slide position-relative" data-bs-ride="carousel" data-bs-interval="5000">
+      @if($article->images->count() > 1)
+      <span class="badge bg-dark bg-opacity-75 text-white position-absolute top-0 end-0 m-3 px-3 py-1 rounded-pill shadow-sm" style="z-index: 4; font-size: 0.78rem;">
+        <i class="fa fa-images me-1"></i> <span id="articleImageCarousel_counter">1 / {{ $article->images->count() }}</span>
+      </span>
+      @endif
+    <div class="carousel-indicators">
+      @foreach($article->images as $index => $image)
+        <button type="button" data-bs-target="#articleImageCarousel" data-bs-slide-to="{{ $index }}" class="{{ $index == 0 ? 'active' : '' }}" aria-current="{{ $index == 0 ? 'true' : 'false' }}" aria-label="Slide {{ $index + 1 }}"></button>
+      @endforeach
+    </div>
+    
+    <div class="carousel-inner rounded shadow-sm bg-dark" style="aspect-ratio: 16 / 9; max-height: 480px; overflow: hidden;">
+      @foreach($article->images as $index => $image)
+      <div class="carousel-item {{ $index == 0 ? 'active' : '' }}">
+        <a href="{{ asset('storage/' . $image->image_path) }}" target="_blank" rel="noopener" class="d-block w-100">
+          <img src="{{ asset('storage/' . $image->image_path) }}" class="d-block w-100" style="width: 100%; height: 100%; aspect-ratio: 16 / 9; max-height: 480px; object-fit: cover;" alt="{{ $image->caption ?? $article->title }}" loading="lazy">
+        </a>
+        @if(!empty($image->caption))
+        <div class="position-absolute bottom-0 start-0 w-100" style="background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.4) 70%, transparent 100%); padding: 30px 15px 15px 15px; pointer-events: none;">
+          <p class="mb-0 text-white text-center" style="font-size: 0.95rem; font-weight: 500; text-shadow: 1px 1px 3px #000; margin: 0 auto; max-width: 90%;">{{ $image->caption }}</p>
         </div>
+        @endif
+      </div>
+      @endforeach
+    </div>
+    
+    @if($article->images->count() > 1)
+    <button class="carousel-control-prev" type="button" data-bs-target="#articleImageCarousel" data-bs-slide="prev" style="width: 10%; background: linear-gradient(90deg, rgba(0,0,0,0.4), transparent); opacity: 0.8;">
+      <div class="d-flex align-items-center justify-content-center rounded-circle" style="width: 40px; height: 40px; background: rgba(0,0,0,0.5); backdrop-filter: blur(2px);">
+        <i class="fa fa-chevron-left text-white" style="font-size: 18px;"></i>
+      </div>
+      <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#articleImageCarousel" data-bs-slide="next" style="width: 10%; background: linear-gradient(270deg, rgba(0,0,0,0.4), transparent); opacity: 0.8;">
+      <div class="d-flex align-items-center justify-content-center rounded-circle" style="width: 40px; height: 40px; background: rgba(0,0,0,0.5); backdrop-filter: blur(2px);">
+        <i class="fa fa-chevron-right text-white" style="font-size: 18px;"></i>
+      </div>
+      <span class="visually-hidden">Next</span>
+    </button>
+    @endif
+  </div>
+</div>
         @endif
 
         <!-- Mid-article Ad -->
@@ -131,262 +165,554 @@
           <button id="like-btn" class="btn {{ $userLiked ? 'btn-danger text-white' : 'btn-light' }} shadow-sm" style="border-radius:20px; font-weight:600;" onclick="toggleLike({{ $article->id }})" aria-label="Kunda iyi nkuru">
             <i class="fa fa-heart {{ $userLiked ? 'text-white' : 'text-secondary' }} me-2" id="like-icon"></i><span id="likes-count">{{ $likesCount }}</span>
           </button>
-
           <div class="ms-auto d-flex gap-2">
-            <button onclick="if(navigator.share){ navigator.share({title: '{{ addslashes($article->title) }}', url: '{{ url()->current() }}'}) } else { prompt('Koporora iyi link kugira ngo usangize abandi:', '{{ url()->current() }}'); }" class="btn btn-primary text-white btn-sm fw-bold shadow-sm" style="border-radius:20px;">
+            <button onclick="if(navigator.share){ navigator.share({title: '{{ addslashes($article->title) }}', url: '{{ url()->current() }}'}) } else { prompt('Koporora iyi link:', '{{ url()->current() }}'); }" class="btn btn-primary text-white btn-sm fw-bold shadow-sm" style="border-radius:20px;">
               <i class="fa fa-share-nodes me-1"></i> Sangiza abandi inkuru
             </button>
           </div>
         </div>
 
-        <!-- ======================== COMMENTS SECTION ======================== -->
+        <!-- COMMENTS SECTION -->
         <section class="comments-section border-top pt-4">
           <div class="d-flex align-items-center mb-4">
             <h5 class="fw-bold mb-0 me-3"><span id="comments-count">{{ $article->comments->count() }}</span> Ibitekerezo</h5>
-            <button type="button" class="btn btn-light rounded-circle" id="toggle-comments-btn" title="Reba Ibitekerezo" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+            <button type="button" class="btn btn-light rounded-circle" id="toggle-comments-btn" title="Reba Ibitekerezo" style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;">
               <i class="fa fa-chevron-down" id="toggle-comments-icon"></i>
             </button>
           </div>
 
-          <div id="comments-wrapper" style="display: none;">
+          <div id="comments-wrapper" style="display:none;">
 
-            <!-- Modern Comment Input -->
+            <!-- Comment Input -->
             <div class="d-flex mb-5">
               <div class="me-3">
-                <div class="rounded-circle bg-secondary d-flex align-items-center justify-content-center text-white fw-bold shadow-sm" style="width: 40px; height: 40px;">
-                  <i class="fa fa-user"></i>
-                </div>
+                @auth
+                  <div class="rounded-circle d-flex align-items-center justify-content-center text-white fw-bold shadow-sm" style="width:40px;height:40px;background:linear-gradient(135deg,#1a56db,#1e3a5f);font-size:16px;">{{ mb_strtoupper(mb_substr(auth()->user()->name,0,1,'UTF-8')) }}</div>
+                @else
+                  <div class="rounded-circle bg-secondary d-flex align-items-center justify-content-center text-white shadow-sm" style="width:40px;height:40px;"><i class="fa fa-user"></i></div>
+                @endauth
               </div>
               <div class="flex-grow-1">
-                <form id="comment-form" onsubmit="submitComment(event, {{ $article->id }})">
-                  <input type="text" id="comment_content" class="form-control border-0 border-bottom border-secondary bg-transparent shadow-none px-0 mb-2 rounded-0" placeholder="Andika icyo utekereza..." required style="resize: none;">
-
-                  <div id="comment-actions" class="d-none justify-content-between align-items-center mt-2">
-                    <div class="d-flex gap-2">
-                      <input type="text" id="guest_name" class="form-control form-control-sm border-0 border-bottom border-secondary bg-transparent shadow-none rounded-0 px-0" placeholder="Amazina yawe" required style="max-width: 150px;">
-                      <input type="email" id="guest_email" class="form-control form-control-sm border-0 border-bottom border-secondary bg-transparent shadow-none rounded-0 px-0" placeholder="Imeyili yawe" required style="max-width: 150px;">
-                    </div>
-                    <div class="d-flex gap-2">
+                @auth
+                  <form id="comment-form" onsubmit="submitComment(event, {{ $article->id }})">
+                    <textarea id="comment_content" class="form-control border-0 border-bottom border-secondary bg-transparent shadow-none px-0 mb-2 rounded-0" rows="1" placeholder="Andika icyo utekereza..." required style="resize:none;overflow:hidden;" oninput="this.style.height='auto';this.style.height=this.scrollHeight+'px'"></textarea>
+                    <div id="comment-actions" class="d-none justify-content-end align-items-center gap-2 mt-2">
                       <button type="button" class="btn btn-sm btn-light rounded-pill fw-bold px-3" id="cancel-comment-btn">Kureka</button>
-                      <button type="submit" id="submit-btn" class="btn btn-sm btn-primary rounded-pill fw-bold px-3">Ohereza</button>
+                      <button type="submit" id="submit-btn" class="btn btn-sm btn-primary rounded-pill fw-bold px-4">Ohereza</button>
                     </div>
+                  </form>
+                @else
+                  <div class="border-bottom border-secondary pb-2 text-muted" style="cursor:pointer;" onclick="showAuthModal('login')">
+                    Injira kugira ngo utange igitekerezo...
                   </div>
-                </form>
+                  <p class="mt-2 mb-0 small text-muted">
+                    <a href="#" onclick="showAuthModal('login');return false;" class="text-primary fw-bold">Injira</a>
+                    cyangwa
+                    <a href="#" onclick="showAuthModal('register');return false;" class="text-primary fw-bold">Fungura konti</a>
+                    kugira ngo utange igitekerezo.
+                  </p>
+                @endauth
               </div>
             </div>
 
             <!-- Comments list -->
             <div id="comments-container">
-              @if ($article->comments->isEmpty())
-                <p class="text-muted py-3" id="no-comments-msg" style="font-size:14px;">
-                  Nta gitekerezo kirasohoka. Ba uwa mbere gutanga igitekerezo.
-                </p>
+              @if($article->comments->isEmpty())
+                <p class="text-muted py-3" id="no-comments-msg" style="font-size:14px;">Nta gitekerezo kirasohoka. Ba uwa mbere gutanga igitekerezo.</p>
               @else
-                @foreach ($article->comments as $cm)
+                @foreach($article->comments as $cm)
                 <div class="d-flex gap-3 mb-4 comment-item" id="comment-{{ $cm->id }}">
                   <div class="flex-shrink-0">
-                    <div class="rounded-circle shadow-sm" style="width: 40px; height: 40px; background: linear-gradient(135deg, #1a56db, #1e3a5f); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700;">
-                      {{ mb_strtoupper(mb_substr($cm->guest_name, 0, 1, 'UTF-8')) }}
-                    </div>
+                    <div class="rounded-circle shadow-sm" style="width:40px;height:40px;background:linear-gradient(135deg,#1a56db,#1e3a5f);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;">{{ mb_strtoupper(mb_substr($cm->guest_name,0,1,'UTF-8')) }}</div>
                   </div>
                   <div class="flex-grow-1">
                     <div class="d-flex align-items-center mb-1">
-                      <span class="fw-bold text-dark me-2" style="font-size: 14px;">{{ $cm->guest_name }}</span>
-                      <span class="text-muted" style="font-size: 12px;">{{ $cm->created_at->diffForHumans() }}</span>
+                      <span class="fw-bold text-dark me-2" style="font-size:14px;">{{ $cm->guest_name }}</span>
+                      <span class="text-muted" style="font-size:12px;">{{ $cm->created_at->diffForHumans() }}</span>
                     </div>
-                    <p class="mb-0 text-dark" style="font-size: 14.5px; line-height: 1.6;">{!! nl2br(e($cm->content)) !!}</p>
+                    <p class="mb-0 text-dark" style="font-size:14.5px;line-height:1.6;">{!! nl2br(e($cm->content)) !!}</p>
                   </div>
                 </div>
                 @endforeach
               @endif
             </div>
           </div>
-          
         </section>
 
-      </article><!-- /article -->
+      </article>
     </div><!-- /main col -->
 
-    <!-- ======================== SIDEBAR ======================== -->
+    <!-- SIDEBAR -->
     <div class="col-xl-4 col-lg-4">
       <div class="sidebar">
-
         <x-ad-space position="sidebar-top" />
-
-        <!-- Trending widget -->
         <div class="widget mt-4">
-          <div class="widget-header">
-            <i class="fa fa-fire"></i> Amakuru agezweho
-          </div>
+          <div class="widget-header"><i class="fa fa-fire"></i> Amakuru agezweho</div>
           <div class="widget-body">
             @if(isset($trendingArticles) && $trendingArticles->count() > 0)
-                @foreach ($trendingArticles as $ti => $tr)
-                  <div class="d-flex align-items-start gap-3 mb-3 pb-3 {{ $ti < count($trendingArticles)-1 ? 'border-bottom' : '' }}">
-                    <div class="flex-1 min-w-0">
-                      <div class="article-list-img mb-1" style="width:100%;height:200px;">
-                        <a href="{{ route('frontend.article', $tr->slug) }}">
-                          <img src="{{ $tr->featured_image ? (str_starts_with($tr->featured_image, 'http') ? $tr->featured_image : asset('storage/' . $tr->featured_image)) : asset('images/logo.png') }}" alt="{{ $tr->title }}" loading="lazy" style="width:100%;height:100%;object-fit:cover;border-radius:4px;">
-                        </a>
-                      </div>
-                      <h6 style="font-size:.8rem;font-weight:700;margin:0 0 3px;line-height:1.35;">
-                        <a href="{{ route('frontend.article', $tr->slug) }}" class="text-dark">{{ $tr->title }}</a>
-                      </h6>
-                      <small class="text-muted" style="font-size: 0.75rem;">
-                        <i class="fa fa-user me-1"></i>{{ $tr->author->name ?? 'Star News' }} &nbsp;&bull;&nbsp; {{ $tr->published_at ? $tr->published_at->format('d/m/Y') : $tr->created_at->format('d/m/Y') }}
-                      </small>
+              @foreach($trendingArticles as $ti => $tr)
+                <div class="d-flex align-items-start gap-3 mb-3 pb-3 {{ $ti < count($trendingArticles)-1 ? 'border-bottom' : '' }}">
+                  <div class="flex-1 min-w-0">
+                    <div class="article-list-img mb-1" style="width:100%;height:200px;">
+                      <a href="{{ route('frontend.article', $tr->slug) }}">
+                        <img src="{{ $tr->featured_image ? (str_starts_with($tr->featured_image,'http') ? $tr->featured_image : asset('storage/'.$tr->featured_image)) : asset('images/logo.png') }}" alt="{{ $tr->title }}" loading="lazy" style="width:100%;height:100%;object-fit:cover;border-radius:4px;">
+                      </a>
                     </div>
+                    <h6 style="font-size:.8rem;font-weight:700;margin:0 0 3px;line-height:1.35;">
+                      <a href="{{ route('frontend.article', $tr->slug) }}" class="text-dark">{{ $tr->title }}</a>
+                    </h6>
+                    <small class="text-muted" style="font-size:0.75rem;">
+                      <i class="fa fa-user me-1"></i>{{ $tr->author->name ?? 'Star News' }} &nbsp;&bull;&nbsp; {{ ($tr->published_at ?? $tr->created_at)->format('d/m/Y H:i') }}
+                    </small>
                   </div>
-                @endforeach
+                </div>
+              @endforeach
             @else
-                <p class="text-muted small">Nta makuru ahari.</p>
+              <p class="text-muted small">Nta makuru ahari.</p>
             @endif
           </div>
         </div>
-
       </div>
-    </div><!-- /sidebar col -->
+    </div><!-- /sidebar -->
+  </div>
+</div>
 
+{{-- READER AUTH MODAL --}}
+<style>
+  .auth-input-group .form-control {
+    border-radius: 12px;
+    border: 1.5px solid #e2e8f0;
+    background-color: #f8fafc;
+    padding: 12px 16px 12px 48px;
+    font-size: 15px;
+    transition: all 0.2s ease;
+    box-shadow: none;
+  }
+  .auth-input-group .form-control:focus {
+    border-color: #1a56db;
+    background-color: #fff;
+    box-shadow: 0 0 0 4px rgba(26, 86, 219, 0.1);
+  }
+  .auth-input-icon {
+    position: absolute;
+    left: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #94a3b8;
+    font-size: 16px;
+    pointer-events: none;
+    transition: color 0.2s ease;
+  }
+  .auth-input-group .form-control:focus ~ .auth-input-icon,
+  .auth-input-group .form-control:not(:placeholder-shown) ~ .auth-input-icon {
+    color: #1a56db;
+  }
+  .auth-btn-submit {
+    border-radius: 12px;
+    background: linear-gradient(135deg, #1a56db, #1e3a5f);
+    border: none;
+    padding: 14px;
+    font-size: 16px;
+    font-weight: 600;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .auth-btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(26, 86, 219, 0.25);
+  }
+  .auth-tabs-container {
+    background: #f1f5f9;
+    border-radius: 14px;
+    padding: 6px;
+    display: flex;
+    margin-bottom: 24px;
+  }
+  .auth-tabs-container .nav-link {
+    border-radius: 10px;
+    color: #64748b;
+    font-weight: 600;
+    padding: 10px 0;
+    transition: all 0.2s;
+  }
+  .auth-tabs-container .nav-link.active {
+    background: #fff;
+    color: #1a56db;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+</style>
+
+<div class="modal fade" id="readerLoginModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered" style="max-width:440px;">
+    <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+      
+      {{-- Header --}}
+      <div class="modal-header border-0 pb-0 position-relative bg-white pt-4 px-4 flex-column align-items-center">
+        <button type="button" class="btn-close position-absolute top-0 end-0 m-3" data-bs-dismiss="modal" style="font-size: 12px;"></button>
+        <img src="{{ asset('images/logo.png') }}" alt="Star News Africa" style="height: 55px; margin-bottom: 12px;">
+        <h5 class="fw-bold text-dark mb-1">Ikaze kuri Star News</h5>
+        <p class="text-muted small mb-0">Isoko y'amakuru yizewe</p>
+      </div>
+
+      <div class="modal-body px-4 pb-5 pt-4">
+        
+        {{-- Custom Tabs --}}
+        <div class="auth-tabs-container">
+          <ul class="nav nav-pills w-100 flex-nowrap m-0" id="authTabs" role="tablist">
+            <li class="nav-item flex-fill text-center" role="presentation">
+              <button class="nav-link w-100 active" id="login-tab-btn" data-bs-toggle="tab" data-bs-target="#loginTab" type="button" role="tab">Injira</button>
+            </li>
+            <li class="nav-item flex-fill text-center" role="presentation">
+              <button class="nav-link w-100" id="register-tab-btn" data-bs-toggle="tab" data-bs-target="#registerTab" type="button" role="tab">Fungura konti</button>
+            </li>
+          </ul>
+        </div>
+
+        <div class="tab-content">
+          {{-- LOGIN --}}
+          <div class="tab-pane fade show active" id="loginTab" role="tabpanel">
+            <div id="login-error" class="alert alert-danger py-2 small d-none" style="border-radius: 8px;"></div>
+            <form id="login-form" onsubmit="readerLogin(event)">
+              <div class="mb-3 position-relative auth-input-group">
+                <input type="email" name="email" class="form-control" placeholder="Imeyili yawe" required>
+                <i class="fa fa-envelope auth-input-icon"></i>
+              </div>
+              <div class="mb-4 position-relative auth-input-group">
+                <input type="password" name="password" class="form-control" placeholder="Ijambo banga" required>
+                <i class="fa fa-lock auth-input-icon"></i>
+              </div>
+              <button type="submit" id="login-submit-btn" class="btn btn-primary w-100 auth-btn-submit text-white">Injira</button>
+            </form>
+          </div>
+
+          {{-- REGISTER --}}
+          <div class="tab-pane fade" id="registerTab" role="tabpanel">
+            <div id="register-error" class="alert alert-danger py-2 small d-none" style="border-radius: 8px;"></div>
+            <form id="register-form" onsubmit="readerRegister(event)">
+              <div class="mb-3 position-relative auth-input-group">
+                <input type="text" name="name" class="form-control" placeholder="Amazina yawe" required>
+                <i class="fa fa-user auth-input-icon"></i>
+              </div>
+              <div class="mb-3 position-relative auth-input-group">
+                <input type="email" name="email" class="form-control" placeholder="Imeyili yawe" required>
+                <i class="fa fa-envelope auth-input-icon"></i>
+              </div>
+              <div class="mb-3 position-relative auth-input-group">
+                <input type="password" name="password" class="form-control" placeholder="Ijambo banga (nibura 8)" required minlength="8">
+                <i class="fa fa-lock auth-input-icon"></i>
+              </div>
+              <div class="mb-4 position-relative auth-input-group">
+                <input type="password" name="password_confirmation" class="form-control" placeholder="Emeza ijambo banga" required>
+                <i class="fa fa-check-circle auth-input-icon"></i>
+              </div>
+              <button type="submit" id="register-submit-btn" class="btn btn-primary w-100 auth-btn-submit text-white">Fungura konti</button>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </div>
   </div>
 </div>
 
 <script>
+const IS_LOGGED_IN = {{ auth()->check() ? 'true' : 'false' }};
+const CSRF = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+
+function showAuthModal(tab) {
+    const el = document.getElementById('readerLoginModal');
+    const modal = new bootstrap.Modal(el);
+    if (tab === 'register') {
+        document.getElementById('register-tab-btn').click();
+    } else {
+        document.getElementById('login-tab-btn').click();
+    }
+    modal.show();
+}
+
+function onAuthSuccess() {
+    bootstrap.Modal.getInstance(document.getElementById('readerLoginModal'))?.hide();
+    location.reload();
+}
+
+function readerLogin(e) {
+    e.preventDefault();
+    const btn = document.getElementById('login-submit-btn');
+    const errBox = document.getElementById('login-error');
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fa fa-spinner fa-spin me-2"></i>Tegereza...';
+    errBox.classList.add('d-none');
+
+    const data = Object.fromEntries(new FormData(document.getElementById('login-form')));
+    fetch('/reader/login', {
+        method: 'POST',
+        headers: { 'X-CSRF-TOKEN': CSRF, 'Accept': 'application/json', 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+    })
+    .then(r => r.json())
+    .then(res => {
+        if (res.success) {
+            if (res.redirect) { window.location.href = res.redirect; return; }
+            onAuthSuccess();
+        } else {
+            errBox.textContent = res.message;
+            errBox.classList.remove('d-none');
+        }
+    })
+    .finally(() => { btn.disabled = false; btn.innerHTML = 'Injira'; });
+}
+
+function readerRegister(e) {
+    e.preventDefault();
+    const btn = document.getElementById('register-submit-btn');
+    const errBox = document.getElementById('register-error');
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fa fa-spinner fa-spin me-2"></i>Tegereza...';
+    errBox.classList.add('d-none');
+
+    const form = document.getElementById('register-form');
+    const data = Object.fromEntries(new FormData(form));
+    fetch('/reader/register', {
+        method: 'POST',
+        headers: { 'X-CSRF-TOKEN': CSRF, 'Accept': 'application/json', 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+    })
+    .then(r => r.json())
+    .then(res => {
+        if (res.success) {
+            // Show success message in the login tab and switch to it
+            form.reset();
+            const loginErrBox = document.getElementById('login-error');
+            loginErrBox.textContent = 'Kwiyandikisha Byagenze neza! Ubu ushobora kwinjira.';
+            loginErrBox.classList.remove('alert-danger', 'd-none');
+            loginErrBox.classList.add('alert-success');
+            
+            // Switch to login tab
+            document.getElementById('login-tab-btn').click();
+        } else {
+            const msg = res.errors ? Object.values(res.errors).flat().join(' ') : (res.message || 'Habaye ikosa.');
+            errBox.textContent = msg;
+            errBox.classList.remove('alert-success', 'd-none');
+            errBox.classList.add('alert-danger');
+        }
+    })
+    .finally(() => { btn.disabled = false; btn.innerHTML = 'Fungura konti'; });
+}
+
 document.addEventListener('DOMContentLoaded', function() {
-    const commentInput = document.getElementById('comment_content');
-    const commentActions = document.getElementById('comment-actions');
-    const cancelBtn = document.getElementById('cancel-comment-btn');
-    const toggleCommentsBtn = document.getElementById('toggle-comments-btn');
+    // 1. Hook up #articleImageCarousel slide counter
+    const articleCarousel = document.getElementById('articleImageCarousel');
+    if (articleCarousel) {
+        articleCarousel.addEventListener('slid.bs.carousel', function (e) {
+            const counter = document.getElementById('articleImageCarousel_counter');
+            const total = articleCarousel.querySelectorAll('.carousel-item').length;
+            if (counter) counter.innerText = (e.to + 1) + ' / ' + total;
+        });
+    }
+
+    // 2. Auto-bundle multiple images inside article content into a unified carousel with Next/Back buttons
+    const articleBody = document.querySelector('.article-body');
+    if (articleBody) {
+        let carouselCounter = 1;
+
+        function buildCarouselFromImgs(imgs, targetNode) {
+            if (!imgs || imgs.length <= 1) return;
+
+            const carouselId = 'contentCarousel_' + (carouselCounter++);
+            let indicatorsHtml = '';
+            let slidesHtml = '';
+
+            imgs.forEach((img, i) => {
+                const active = i === 0 ? 'active' : '';
+                const src = img.getAttribute('src');
+                const alt = img.getAttribute('alt') || '';
+                const fig = img.closest('figure');
+                const figcaption = fig ? (fig.querySelector('figcaption')?.textContent?.trim() || '') : '';
+                const caption = figcaption || img.getAttribute('data-caption') || img.getAttribute('title') || alt || '';
+
+                indicatorsHtml += `<button type="button" data-bs-target="#${carouselId}" data-bs-slide-to="${i}" class="${active}" aria-label="Ifoto ${i + 1}"></button>`;
+
+                slidesHtml += `
+                    <div class="carousel-item ${active}" style="height: 100%;">
+                        <a href="${src}" target="_blank" rel="noopener" class="d-block w-100 h-100 text-center">
+                            <img src="${src}" class="d-block w-100" style="width: 100%; height: 100%; aspect-ratio: 16 / 9; max-height: 520px; object-fit: cover;" alt="${alt}" loading="lazy">
+                        </a>
+                        ${(caption && caption.length > 0) ? `
+                        <div class="carousel-caption-overlay position-absolute bottom-0 start-0 w-100" style="background: linear-gradient(to top, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.55) 70%, transparent 100%); padding: 30px 16px 14px 16px; pointer-events: none; z-index: 2;">
+                            <p class="mb-0 text-white text-center" style="font-size: 0.88rem; font-weight: 500; text-shadow: 0 1px 3px rgba(0,0,0,0.9); margin: 0 auto; max-width: 95%;">
+                                <i class="fa fa-camera me-2 text-warning opacity-90" style="font-size: 0.85rem;"></i>${caption}
+                            </p>
+                        </div>` : ''}
+                    </div>
+                `;
+            });
+
+            const carouselWrapper = document.createElement('div');
+            carouselWrapper.className = 'article-content-carousel my-4 position-relative';
+            carouselWrapper.innerHTML = `
+                <div id="${carouselId}" class="carousel slide position-relative" data-bs-ride="carousel" data-bs-interval="5000">
+                    <span class="badge bg-dark bg-opacity-75 text-white position-absolute top-0 end-0 m-3 px-3 py-1 rounded-pill shadow-sm" style="z-index: 4; font-size: 0.78rem;">
+                        <i class="fa fa-images me-1"></i> <span id="${carouselId}_counter">1 / ${imgs.length}</span>
+                    </span>
+                    <div class="carousel-indicators" style="margin-bottom: 6px; z-index: 2;">
+                        ${indicatorsHtml}
+                    </div>
+                    <div class="carousel-inner rounded shadow-sm bg-dark" style="aspect-ratio: 16 / 9; max-height: 520px; overflow: hidden;">
+                        ${slidesHtml}
+                    </div>
+                    <button class="carousel-control-prev" type="button" data-bs-target="#${carouselId}" data-bs-slide="prev" style="width: 10%; background: linear-gradient(90deg, rgba(0,0,0,0.4), transparent); opacity: 0.9; z-index: 3;" aria-label="Ibanjirije">
+                        <div class="d-flex align-items-center justify-content-center rounded-circle shadow" style="width: 44px; height: 44px; background: rgba(0,0,0,0.65); backdrop-filter: blur(4px);">
+                            <i class="fa fa-chevron-left text-white" style="font-size: 18px;"></i>
+                        </div>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#${carouselId}" data-bs-slide="next" style="width: 10%; background: linear-gradient(270deg, rgba(0,0,0,0.4), transparent); opacity: 0.9; z-index: 3;" aria-label="Iyakurikiyeho">
+                        <div class="d-flex align-items-center justify-content-center rounded-circle shadow" style="width: 44px; height: 44px; background: rgba(0,0,0,0.65); backdrop-filter: blur(4px);">
+                            <i class="fa fa-chevron-right text-white" style="font-size: 18px;"></i>
+                        </div>
+                    </button>
+                </div>
+            `;
+
+            targetNode.parentNode.replaceChild(carouselWrapper, targetNode);
+
+            const cEl = document.getElementById(carouselId);
+            if (cEl && window.bootstrap && window.bootstrap.Carousel) {
+                new bootstrap.Carousel(cEl, { interval: 5000, ride: 'carousel' });
+                cEl.addEventListener('slid.bs.carousel', function (e) {
+                    const cnt = document.getElementById(carouselId + '_counter');
+                    if (cnt) cnt.innerText = (e.to + 1) + ' / ' + imgs.length;
+                });
+            }
+        }
+
+        // 1. Find paragraphs containing multiple img tags
+        const allParagraphs = Array.from(articleBody.querySelectorAll('p'));
+        allParagraphs.forEach(p => {
+            const imgs = Array.from(p.querySelectorAll('img'));
+            if (imgs.length > 1) {
+                buildCarouselFromImgs(imgs, p);
+            }
+        });
+
+        // Find consecutive paragraphs each containing only an image
+        const pTags = Array.from(articleBody.querySelectorAll('p'));
+        let group = [];
+        pTags.forEach(p => {
+            const pImgs = p.querySelectorAll('img');
+            const pText = p.textContent.trim();
+            if (pImgs.length === 1 && pText === '') {
+                group.push({ p: p, img: pImgs[0] });
+            } else {
+                if (group.length > 1) {
+                    const gImgs = group.map(g => g.img);
+                    const anchor = group[0].p;
+                    for (let k = 1; k < group.length; k++) {
+                        group[k].p.remove();
+                    }
+                    buildCarouselFromImgs(gImgs, anchor);
+                }
+                group = [];
+            }
+        });
+        if (group.length > 1) {
+            const gImgs = group.map(g => g.img);
+            const anchor = group[0].p;
+            for (let k = 1; k < group.length; k++) {
+                group[k].p.remove();
+            }
+            buildCarouselFromImgs(gImgs, anchor);
+        }
+    }
+    const toggleBtn = document.getElementById('toggle-comments-btn');
     const commentsWrapper = document.getElementById('comments-wrapper');
     const toggleIcon = document.getElementById('toggle-comments-icon');
+    if (toggleBtn) {
+        toggleBtn.addEventListener('click', function() {
+            const isHidden = commentsWrapper.style.display === 'none';
+            commentsWrapper.style.display = isHidden ? 'block' : 'none';
+            toggleIcon.classList.toggle('fa-chevron-down', !isHidden);
+            toggleIcon.classList.toggle('fa-chevron-up', isHidden);
+        });
+    }
 
-    // Toggle comments visibility
-    toggleCommentsBtn.addEventListener('click', function() {
-        if(commentsWrapper.style.display === 'none') {
-            commentsWrapper.style.display = 'block';
-            toggleIcon.classList.remove('fa-chevron-down');
-            toggleIcon.classList.add('fa-chevron-up');
-        } else {
-            commentsWrapper.style.display = 'none';
-            toggleIcon.classList.add('fa-chevron-down');
-            toggleIcon.classList.remove('fa-chevron-up');
-        }
-    });
-
-    // Expand comment input on focus
-    commentInput.addEventListener('focus', function() {
-        commentActions.classList.remove('d-none');
-        commentActions.classList.add('d-flex');
-    });
-
-    // Cancel comment button
-    cancelBtn.addEventListener('click', function() {
-        commentInput.value = '';
-        document.getElementById('guest_name').value = '';
-        document.getElementById('guest_email').value = '';
-        commentActions.classList.add('d-none');
-        commentActions.classList.remove('d-flex');
-    });
+    const commentInput = document.getElementById('comment_content');
+    const commentActions = document.getElementById('comment-actions');
+    if (commentInput) {
+        commentInput.addEventListener('focus', function() {
+            commentActions.classList.remove('d-none');
+            commentActions.classList.add('d-flex');
+        });
+        document.getElementById('cancel-comment-btn')?.addEventListener('click', function() {
+            commentInput.value = '';
+            commentInput.style.height = 'auto';
+            commentActions.classList.add('d-none');
+            commentActions.classList.remove('d-flex');
+        });
+    }
 });
 
 function toggleLike(articleId) {
+    if (!IS_LOGGED_IN) { showAuthModal('login'); return; }
     const btn = document.getElementById('like-btn');
     const icon = document.getElementById('like-icon');
     const countSpan = document.getElementById('likes-count');
-    
     fetch(`/article/${articleId}/like`, {
         method: 'POST',
-        headers: {
-            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
-            'Accept': 'application/json',
-            'Content-Type': 'application/json'
-        }
+        headers: { 'X-CSRF-TOKEN': CSRF, 'Accept': 'application/json', 'Content-Type': 'application/json' }
     })
-    .then(response => response.json())
+    .then(r => r.json())
     .then(data => {
-        if(data.success) {
+        if (data.success) {
             countSpan.innerText = data.likes_count;
-            if(data.liked) {
-                btn.classList.remove('btn-light');
-                btn.classList.add('btn-danger', 'text-white');
-                icon.classList.remove('text-secondary');
-                icon.classList.add('text-white');
+            if (data.liked) {
+                btn.classList.replace('btn-light','btn-danger'); btn.classList.add('text-white');
+                icon.classList.replace('text-secondary','text-white');
             } else {
-                btn.classList.add('btn-light');
-                btn.classList.remove('btn-danger', 'text-white');
-                icon.classList.add('text-secondary');
-                icon.classList.remove('text-white');
+                btn.classList.replace('btn-danger','btn-light'); btn.classList.remove('text-white');
+                icon.classList.replace('text-white','text-secondary');
             }
         }
-    })
-    .catch(error => console.error('Error:', error));
+    });
 }
-
-
 
 function submitComment(e, articleId) {
     e.preventDefault();
+    if (!IS_LOGGED_IN) { showAuthModal('login'); return; }
     const btn = document.getElementById('submit-btn');
     btn.disabled = true;
-    btn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Kohereza...';
-
-    const data = {
-        guest_name: document.getElementById('guest_name').value,
-        guest_email: document.getElementById('guest_email').value,
-        content: document.getElementById('comment_content').value,
-    };
-
+    btn.innerHTML = '<i class="fa fa-spinner fa-spin"></i>';
+    const content = document.getElementById('comment_content').value;
     fetch(`/article/${articleId}/comment`, {
         method: 'POST',
-        headers: {
-            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
-            'Accept': 'application/json',
-            'Content-Type': 'application/json'
-        },
-        body: JSON.stringify(data)
+        headers: { 'X-CSRF-TOKEN': CSRF, 'Accept': 'application/json', 'Content-Type': 'application/json' },
+        body: JSON.stringify({ content })
     })
-    .then(response => response.json())
+    .then(r => r.json())
     .then(data => {
-        if(data.success) {
+        if (data.success) {
             document.getElementById('comments-count').innerText = data.count;
-            
-            const noMsg = document.getElementById('no-comments-msg');
-            if(noMsg) noMsg.remove();
-            
+            document.getElementById('no-comments-msg')?.remove();
             const container = document.getElementById('comments-container');
-            const initial = data.comment.guest_name.charAt(0).toUpperCase();
-            
             const html = `
-                <div class="d-flex gap-3 mb-4 comment-item new-comment" style="animation: slideIn 0.3s ease-out;">
-                  <div class="flex-shrink-0">
-                    <div class="rounded-circle shadow-sm" style="width: 40px; height: 40px; background: linear-gradient(135deg, #1a56db, #1e3a5f); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700;">
-                      ${initial}
-                    </div>
-                  </div>
-                  <div class="flex-grow-1">
-                    <div class="d-flex align-items-center mb-1">
-                      <span class="fw-bold text-dark me-2" style="font-size: 14px;">${data.comment.guest_name}</span>
-                      <span class="badge bg-warning text-dark" style="font-size: 10px;">Kiracyegenzurwa</span>
-                    </div>
-                    <p class="mb-0 text-dark" style="font-size: 14.5px; line-height: 1.6;">${data.comment.content.replace(/\n/g, '<br>')}</p>
-                  </div>
+              <div class="d-flex gap-3 mb-4 comment-item" style="animation:slideIn 0.3s ease-out;">
+                <div class="flex-shrink-0">
+                  <div class="rounded-circle shadow-sm" style="width:40px;height:40px;background:linear-gradient(135deg,#1a56db,#1e3a5f);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;">${data.comment.guest_name.charAt(0).toUpperCase()}</div>
                 </div>
-            `;
+                <div class="flex-grow-1">
+                  <div class="d-flex align-items-center mb-1">
+                    <span class="fw-bold text-dark me-2" style="font-size:14px;">${data.comment.guest_name}</span>
+                    <span class="text-muted" style="font-size:12px;">Ubu ubu</span>
+                  </div>
+                  <p class="mb-0 text-dark" style="font-size:14.5px;line-height:1.6;">${data.comment.content.replace(/\n/g,'<br>')}</p>
+                </div>
+              </div>`;
             container.insertAdjacentHTML('afterbegin', html);
-            
-            // reset form
             document.getElementById('comment_content').value = '';
-            document.getElementById('guest_name').value = '';
-            document.getElementById('guest_email').value = '';
+            document.getElementById('comment_content').style.height = 'auto';
             document.getElementById('comment-actions').classList.add('d-none');
             document.getElementById('comment-actions').classList.remove('d-flex');
-            
-            btn.innerHTML = 'Ohereza';
         }
     })
-    .catch(error => console.error('Error:', error))
-    .finally(() => {
-        btn.disabled = false;
-        btn.innerHTML = 'Ohereza';
-    });
+    .finally(() => { btn.disabled = false; btn.innerHTML = 'Ohereza'; });
 }
 </script>
 

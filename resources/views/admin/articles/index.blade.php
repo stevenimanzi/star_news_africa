@@ -151,7 +151,7 @@
                         @endif
                     </td>
                     <td class="text-muted small fw-bold">
-                        {{ $article->published_at ? $article->published_at->format('M d, Y') : $article->created_at->format('M d, Y') }}
+                        {{ $article->published_rwanda_time }}
                     </td>
                     <td class="text-end">
                         <div class="d-flex justify-content-end gap-1 align-items-center">

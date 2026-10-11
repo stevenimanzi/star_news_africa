@@ -59,7 +59,7 @@
                         <p class="card-text text-muted mb-4">{{ \Illuminate\Support\Str::limit($article->excerpt ?? strip_tags($article->content), 80) }}</p>
                         
                         <div class="mt-auto d-flex align-items-center justify-content-between text-muted" style="font-size: 0.85rem;">
-                            <span><i class="fa fa-calendar-alt"></i> {{ $article->published_at ? $article->published_at->format('M d, Y') : $article->created_at->format('M d, Y') }}</span>
+                            <span><i class="fa fa-calendar-alt"></i> {{ $article->published_rwanda_time }}</span>
                             <span><i class="fa fa-eye"></i> {{ number_format($article->views) }}</span>
                         </div>
                     </div>

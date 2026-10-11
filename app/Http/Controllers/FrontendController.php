@@ -263,7 +263,7 @@ return view('article', compact('article', 'trendingArticles', 'likesCount', 'use
                     'image' => $imgUrl,
                     'category' => $article->category ? $article->category->name : null,
                     'category_color' => $article->category ? $article->category->color : '#0066cc',
-                    'date' => ($article->published_at ?? $article->created_at)->format('d/m/Y H:i'),
+                    'date' => $article->published_rwanda_time,
                 ];
             });
 

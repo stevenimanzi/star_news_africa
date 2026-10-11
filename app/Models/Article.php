@@ -51,4 +51,28 @@ class Article extends Model
         $minutes = ceil($wordCount / 200);
         return max(1, $minutes);
     }
+
+    public function getPublishedRwandaTimeAttribute(): string
+    {
+        $dt = $this->published_at ?? $this->created_at;
+        return $dt ? $dt->copy()->timezone('Africa/Kigali')->format('d/m/Y H:i') : '';
+    }
+
+    public function getPublishedRwandaDateAttribute(): string
+    {
+        $dt = $this->published_at ?? $this->created_at;
+        return $dt ? $dt->copy()->timezone('Africa/Kigali')->format('d/m/Y') : '';
+    }
+
+    public function getPublishedRwandaHourAttribute(): string
+    {
+        $dt = $this->published_at ?? $this->created_at;
+        return $dt ? $dt->copy()->timezone('Africa/Kigali')->format('H:i') : '';
+    }
+
+    public function formatRwandaTime(string $format = 'd/m/Y H:i'): string
+    {
+        $dt = $this->published_at ?? $this->created_at;
+        return $dt ? $dt->copy()->timezone('Africa/Kigali')->format($format) : '';
+    }
 }
