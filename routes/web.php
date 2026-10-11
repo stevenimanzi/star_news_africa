@@ -41,8 +41,22 @@ Route::get('/search/ajax', [FrontendController::class, 'ajaxSearch'])->name('fro
 
 // Interactions
 Route::post('/subscribe', [\App\Http\Controllers\NewsletterController::class, 'store'])->name('frontend.subscribe');
-Route::post('/article/{id}/like', [FrontendController::class, 'like'])->name('frontend.like');
-Route::post('/article/{id}/comment', [FrontendController::class, 'comment'])->name('frontend.comment');
+Route::middleware('auth')->group(function () {
+    Route::post('/article/{id}/like', [FrontendController::class, 'like'])->name('frontend.like');
+    Route::post('/article/{id}/comment', [FrontendController::class, 'comment'])->name('frontend.comment');
+});
+
+// Reader auth (AJAX)
+use App\Http\Controllers\ReaderAuthController;
+Route::post('/reader/register', [ReaderAuthController::class, 'register'])->name('reader.register');
+Route::post('/reader/login', [ReaderAuthController::class, 'login'])->name('reader.login');
+Route::post('/reader/logout', [ReaderAuthController::class, 'logout'])->name('reader.logout');
+
+Route::middleware('auth')->group(function () {
+    Route::get('/profile', [\App\Http\Controllers\FrontendController::class, 'profile'])->name('frontend.profile');
+    Route::post('/profile', [\App\Http\Controllers\FrontendController::class, 'updateProfile'])->name('frontend.profile.update');
+});
+
 
 // Saved articles - open to guests too, tracked via a browser cookie
 
@@ -93,20 +107,21 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::resource('comments', App\Http\Controllers\Admin\CommentController::class);
 
     // Platform Admin Only Routes
+    // Chief Editor (Admin) & Platform Admin Routes
     Route::middleware([\App\Http\Middleware\IsAdmin::class])->group(function () {
         Route::post('articles/{article}/approve', [App\Http\Controllers\Admin\ArticleController::class, 'approve'])->name('articles.approve');
         Route::post('articles/{article}/reject', [App\Http\Controllers\Admin\ArticleController::class, 'reject'])->name('articles.reject');
-        Route::post('categories/bulk-delete', [App\Http\Controllers\Admin\CategoryController::class, 'bulkDestroy'])->name('categories.bulk-destroy');
-        Route::resource('categories', App\Http\Controllers\Admin\CategoryController::class);
 
         Route::post('users/bulk-delete', [App\Http\Controllers\Admin\UserController::class, 'bulkDestroy'])->name('users.bulk-destroy');
         Route::resource('users', App\Http\Controllers\Admin\UserController::class);
 
-                        Route::get('/subscribers', [AdminController::class, 'subscribers'])->name('subscribers');
+        Route::get('/subscribers', [AdminController::class, 'subscribers'])->name('subscribers');
     });
 
     // Super Admin (Platform Admin) Only Routes
     Route::middleware([\App\Http\Middleware\IsPlatformAdmin::class])->group(function () {
+        Route::post('categories/bulk-delete', [App\Http\Controllers\Admin\CategoryController::class, 'bulkDestroy'])->name('categories.bulk-destroy');
+        Route::resource('categories', App\Http\Controllers\Admin\CategoryController::class);
         Route::post('ads/bulk-delete', [App\Http\Controllers\Admin\AdController::class, 'bulkDestroy'])->name('ads.bulk-destroy');
         Route::resource('ads', App\Http\Controllers\Admin\AdController::class);
         Route::get('/settings', [App\Http\Controllers\Admin\SettingController::class, 'index'])->name('settings.index');

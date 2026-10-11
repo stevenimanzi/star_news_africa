@@ -31,8 +31,8 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"></noscript>
 <!-- Site CSS -->
-<link rel="preload" href="{{ asset('css/style.css?v=1791527624') }}" as="style">
-<link rel="stylesheet" href="{{ asset('css/style.css?v=1791527624') }}">
+<link rel="preload" href="{{ asset('css/style.css?v=1791738799') }}" as="style">
+<link rel="stylesheet" href="{{ asset('css/style.css?v=1791738799') }}">
 
 @stack('head')
 <style>
@@ -97,7 +97,7 @@ font {
   <div class="container-xl">
     <div class="d-flex justify-content-between align-items-center" style="min-height: 38px;">
       <div class="top-bar-left d-flex align-items-center gap-3 h-100">
-        <a href="{{ url('/') }}" class="top-bar-logo d-flex align-items-center" aria-label="Star News Africa - Home">
+        <a href="{{ url('/') }}" class="top-bar-logo d-none d-lg-flex align-items-center" aria-label="Star News Africa - Home">
           <img src="{{ asset('images/logo.png?v=1791471037') }}" alt="Star News Africa" class="top-bar-logo-img">
         </a>
         <span class="top-bar-divider d-none d-sm-block"></span>
@@ -109,13 +109,43 @@ font {
         <span class="top-bar-divider d-none d-lg-block"></span>
         <span class="d-none d-md-flex align-items-center" title="Ivunjisha" style="min-width: 140px;"><i class="fa fa-chart-line text-white me-2"></i> <span id="live-currency-display" style="transition: opacity 0.4s ease-in-out;">Bara...</span></span>
         <span class="top-bar-divider d-none d-md-block"></span>
-        <a href="{{ route('frontend.advertise') }}" class="text-white text-decoration-none hover-opacity d-none d-sm-flex"><i class="fa fa-bullhorn me-1"></i> Amamaza hano</a>
+        <a href="{{ route('frontend.advertise') }}" class="text-white text-decoration-none hover-opacity d-none d-sm-flex"><i class="fa fa-bullhorn me-1"></i> Advertise</a>
         <span class="top-bar-divider d-none d-sm-block"></span>
-        <a href="{{ route('frontend.contact') }}" class="text-white text-decoration-none hover-opacity"><i class="fa fa-envelope me-1"></i> Twandikire</a>
+        <a href="{{ route('frontend.contact') }}" class="text-white text-decoration-none hover-opacity"><i class="fa fa-envelope me-1"></i> Contact Us</a>
 
         @auth
-          <a href="{{ route('admin.articles.create') }}" class="btn btn-sm btn-primary ms-2 fw-bold" style="background-color: #e63946; border-color: #e63946;"><i class="fa fa-pen me-1"></i>Andika</a>
-          <a href="{{ route('admin.dashboard') }}" class="btn btn-sm btn-outline-light ms-2"><i class="fa fa-tachometer-alt me-1"></i>Dashboard</a>
+          @if(auth()->user()->isAdmin() || auth()->user()->isAuthor())
+            <a href="{{ route('admin.articles.create') }}" class="btn btn-sm btn-primary ms-2 fw-bold" style="background-color: #e63946; border-color: #e63946;"><i class="fa fa-pen me-1"></i>Andika</a>
+            <a href="{{ route('admin.dashboard') }}" class="btn btn-sm btn-outline-light ms-2"><i class="fa fa-tachometer-alt me-1"></i>Dashboard</a>
+          @else
+            <div class="dropdown ms-2">
+              <button class="btn btn-sm btn-outline-light dropdown-toggle d-flex align-items-center gap-1" type="button" id="readerDropdown" data-bs-toggle="dropdown" aria-expanded="false" style="border-radius: 50px; padding-left: 10px; padding-right: 12px;">
+                <i class="fa fa-user-circle" style="font-size: 1.15rem;"></i>
+                <span class="d-none d-md-inline fw-semibold">{{ explode(' ', auth()->user()->name)[0] }}</span>
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end shadow border-0" aria-labelledby="readerDropdown" style="border-radius: 12px; margin-top: 8px; min-width: 180px;">
+                <li>
+                  <div class="px-3 py-2 border-bottom mb-1 bg-light text-center" style="border-top-left-radius: 12px; border-top-right-radius: 12px;">
+                    <div class="rounded-circle mx-auto d-flex align-items-center justify-content-center text-white mb-1" style="width:40px;height:40px;background:linear-gradient(135deg,#1a56db,#1e3a5f);font-size:18px;font-weight:bold;">
+                      {{ mb_strtoupper(mb_substr(auth()->user()->name,0,1,'UTF-8')) }}
+                    </div>
+                    <div class="fw-bold text-dark small" style="line-height:1.2;">{{ auth()->user()->name }}</div>
+                    <div class="text-muted" style="font-size: 11px;">Munyabigwi (Reader)</div>
+                  </div>
+                </li>
+                <li>
+                  <a class="dropdown-item py-2 text-dark" href="{{ route('frontend.profile') }}"><i class="fa fa-user-circle me-2 text-primary w-15px text-center"></i> Profile</a>
+                </li>
+                <li><hr class="dropdown-divider my-1"></li>
+                <li>
+                  <form method="POST" action="{{ route('reader.logout') }}" class="m-0 p-0">
+                    @csrf
+                    <button type="submit" class="dropdown-item py-2 text-danger fw-bold"><i class="fa fa-sign-out-alt me-2 w-15px text-center"></i> Logout</button>
+                  </form>
+                </li>
+              </ul>
+            </div>
+          @endif
         @endauth
       </div>
     </div>
@@ -142,16 +172,16 @@ font {
 <!-- ===== PRIMARY NAVIGATION ===== -->
 <nav id="primary-nav" class="navbar navbar-expand-lg sticky-top" style="z-index: 1030;">
   <div class="container-xl">
-    <a href="{{ url('/') }}" class="nav-brand" aria-label="Star News Africa - Home">
+          <a href="{{ url('/') }}" class="nav-brand" aria-label="Star News Africa - Home">
         <img src="{{ asset('images/logo.png?v=1791471037') }}" alt="Star News Africa" class="nav-brand-img">
       </a>
-      <div class="d-flex d-lg-none flex-grow-1 justify-content-center align-items-center text-white px-2" style="font-size: 0.8rem; overflow: hidden; white-space: nowrap;">
-         <i class="fa fa-chart-line text-white me-1"></i> <span id="live-currency-mobile" style="transition: opacity 0.4s ease-in-out;">Bara...</span>
-      </div>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-expanded="false" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-    <div class="collapse navbar-collapse" id="mainNav">
+      <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <div class="d-flex d-lg-none align-items-center justify-content-center text-white py-2 px-3 my-2 rounded" style="background: rgba(255, 255, 255, 0.12); font-size: 0.82rem;">
+          <i class="fa fa-chart-line text-white me-2"></i> <span id="live-currency-mobile" style="transition: opacity 0.4s ease-in-out;">Bara...</span>
+        </div>
       <ul class="navbar-nav me-auto">
         <li class="nav-item">
           <a class="nav-link {{ request()->routeIs('frontend.index') ? 'active' : '' }}" href="{{ route('frontend.index') }}">
@@ -215,7 +245,7 @@ font {
           <div class="footer-brand mb-3">
             <img src="{{ asset('images/logo.png?v=1791471037') }}" alt="Star News Africa" class="footer-logo-img">
           </div>
-          <p class="footer-about">Star News Africa Isoko y'amakuru yizewe, kandi abagereraho kugihe</p>
+          <p class="footer-about">Star News Africa – Founded by Steven IMANZI & Alphonse NKUNDAMAHORO. Authentic, independent African journalism delivered in real-time.</p>
           <div class="social-links mt-3">
             <a href="#" class="social-btn facebook"><i class="fab fa-facebook-f"></i></a>
             <a href="#" class="social-btn twitter"><i class="fab fa-x-twitter"></i></a>
@@ -242,11 +272,11 @@ font {
         <div class="col-lg-2 col-md-6">
           <h5 class="footer-heading"><i class="fa fa-link me-2"></i>Igenamigambi</h5>
           <ul class="footer-links">
-            <li><a href="{{ route('frontend.about') }}">Abo Turi Bo</a></li>
-            <li><a href="{{ route('frontend.contact') }}">Twandikire</a></li>
-            <li><a href="{{ route('frontend.advertise') }}">Amatangazo</a></li>
-            <li><a href="{{ route('frontend.privacy') }}">Amabwiriza</a></li>
-            <li><a href="{{ route('frontend.terms') }}">Amategeko</a></li>
+            <li><a href="{{ route('frontend.about') }}">About Us</a></li>
+            <li><a href="{{ route('frontend.contact') }}">Contact Us</a></li>
+            <li><a href="{{ route('frontend.advertise') }}">Advertise</a></li>
+            <li><a href="{{ route('frontend.privacy') }}">Privacy Policy</a></li>
+            <li><a href="{{ route('frontend.terms') }}">Terms of Service</a></li>
             
           </ul>
         </div>
@@ -605,6 +635,103 @@ document.addEventListener("DOMContentLoaded", function() {
                 console.error("Exchange rate error:", err);
                 currencySpan.innerText = "1 USD = 1,350 RWF"; // fallback
             });
+    }
+});
+// Global Search Live AJAX Handler
+let navSearchTimer = null;
+
+function escapeHtml(str) {
+    if (!str) return '';
+    const div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+}
+
+function onNavSearchInput() {
+    const input = document.getElementById('navSearchInput');
+    const resultsBox = document.getElementById('navSearchResults');
+    if (!input || !resultsBox) return;
+
+    const query = input.value.trim();
+
+    clearTimeout(navSearchTimer);
+
+    if (query.length < 2) {
+        resultsBox.innerHTML = '';
+        resultsBox.classList.remove('show');
+        return;
+    }
+
+    resultsBox.innerHTML = '<div class="nav-search-loading"><i class="fa fa-spinner fa-spin me-2"></i>Birarimo gushakishwa...</div>';
+    resultsBox.classList.add('show');
+
+    navSearchTimer = setTimeout(() => {
+        fetch(`{{ route('frontend.search.ajax') }}?q=` + encodeURIComponent(query))
+            .then(res => res.json())
+            .then(data => {
+                if (!input.value.trim() || input.value.trim().length < 2) {
+                    resultsBox.classList.remove('show');
+                    return;
+                }
+
+                if ((!data.articles || data.articles.length === 0) && (!data.categories || data.categories.length === 0)) {
+                    resultsBox.innerHTML = '<div class="nav-search-empty"><i class="fa fa-info-circle me-1"></i> Nta bisubizo byabonetse kuri "' + escapeHtml(query) + '"</div>';
+                    resultsBox.classList.add('show');
+                    return;
+                }
+
+                let html = '';
+
+                if (data.categories && data.categories.length > 0) {
+                    html += '<div class="nav-search-section-title">Ibyiciro</div>';
+                    html += '<div class="nav-search-cats">';
+                    data.categories.forEach(cat => {
+                        html += `<a href="${cat.url}" class="category-badge" style="background:${cat.color}">${escapeHtml(cat.name)}</a>`;
+                    });
+                    html += '</div>';
+                }
+
+                if (data.articles && data.articles.length > 0) {
+                    html += '<div class="nav-search-section-title">Inkuru</div>';
+                    data.articles.forEach(art => {
+                        html += `<a href="${art.url}" class="nav-search-result-item">
+                            <img src="${art.image}" alt="${escapeHtml(art.title)}" onerror="this.src='{{ asset('images/logo.png') }}'">
+                            <div class="flex-grow-1 min-w-0">
+                                <div class="nsr-title">${escapeHtml(art.title)}</div>
+                                <div class="nsr-cat">${escapeHtml(art.category || '')} &bull; ${escapeHtml(art.date || '')}</div>
+                            </div>
+                        </a>`;
+                    });
+                }
+
+                html += `<a href="{{ route('frontend.search') }}?q=${encodeURIComponent(query)}" class="nav-search-more">Reba ibisubizo byose &rarr;</a>`;
+
+                resultsBox.innerHTML = html;
+                resultsBox.classList.add('show');
+            })
+            .catch(err => {
+                console.error('Search fetch error:', err);
+                resultsBox.innerHTML = '<div class="nav-search-empty text-danger">Habaye ikosa mu gushakisha. Gerageza nanone.</div>';
+                resultsBox.classList.add('show');
+            });
+    }, 250);
+}
+
+function onNavSearchSubmit(e) {
+    const input = document.getElementById('navSearchInput');
+    if (!input || !input.value.trim()) {
+        e.preventDefault();
+        input?.focus();
+        return false;
+    }
+    return true;
+}
+
+document.addEventListener('click', function(e) {
+    const wrap = document.getElementById('navSearchWrap');
+    const resultsBox = document.getElementById('navSearchResults');
+    if (wrap && !wrap.contains(e.target)) {
+        resultsBox?.classList.remove('show');
     }
 });
 </script>

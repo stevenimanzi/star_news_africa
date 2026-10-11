@@ -7,10 +7,15 @@
     <!-- Categories List -->
     <div class="col-md-8">
         <div class="admin-panel">
-            <div class="admin-panel-header">
-                <h5 class="fw-bold mb-0">Categories List</h5>
+            <div class="admin-panel-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                    <h5 class="fw-bold mb-0">Categories List</h5>
+                    <a href="#categoryFormCard" class="btn btn-primary btn-sm fw-bold d-md-none text-nowrap shadow-sm" onclick="setTimeout(function(){document.getElementById('categoryNameInput')?.focus();}, 150);">
+                        <i class="fa fa-plus me-1"></i> Record New Category
+                    </a>
+                </div>
                 <div class="d-flex gap-2">
-                    <form id="bulkDeleteForm" action="{{ route('admin.categories.bulk-destroy') }}" method="POST" class="d-none me-2" id="bulkActionBtn" onsubmit="return confirm('Are you sure you want to delete all selected categories?')">
+                    <form id="bulkDeleteForm" action="{{ route('admin.categories.bulk-destroy') }}" method="POST" class="d-none me-2" onsubmit="return confirm('Are you sure you want to delete all selected categories?')">
                         @csrf
                         <button type="submit" class="btn btn-danger btn-sm fw-bold px-3">
                             <i class="fa fa-trash me-1"></i> Delete Selected (<span id="bulkDeleteCount">0</span>)
@@ -70,8 +75,8 @@
     </div>
     
     <!-- Add/Edit Category Form -->
-    <div class="col-md-4">
-        <div class="admin-panel bg-light border-0">
+    <div class="col-md-4" id="categoryFormCard">
+        <div class="admin-panel bg-light border-0 shadow-sm">
             <h5 class="fw-bold mb-4">{{ isset($category) ? 'Edit Category' : 'Add New Category' }}</h5>
             <form action="{{ isset($category) ? route('admin.categories.update', $category->id) : route('admin.categories.store') }}" method="POST">
                 @csrf
@@ -80,7 +85,7 @@
                 @endif
                 <div class="mb-3">
                     <label class="form-label fw-bold">Name <span class="text-danger">*</span></label>
-                    <input type="text" name="name" class="form-control" required placeholder="e.g. Technology" value="{{ $category->name ?? '' }}">
+                    <input type="text" id="categoryNameInput" name="name" class="form-control" required placeholder="e.g. Technology" value="{{ $category->name ?? '' }}">
                 </div>
                 <div class="mb-3">
                     <label class="form-label fw-bold">Icon Class (FontAwesome)</label>

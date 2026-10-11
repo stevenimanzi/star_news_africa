@@ -429,7 +429,7 @@
             <a href="{{ route('admin.articles.index') }}" class="nav-item {{ request()->routeIs('admin.articles.*') ? 'active' : '' }}">
                 <i class="fa fa-newspaper"></i> {{ auth()->check() && auth()->user()->isAdmin() ? 'Manage Articles' : 'My Articles' }}
             </a>
-            @if(auth()->check() && auth()->user()->isAdmin())
+            @if(auth()->check() && auth()->user()->isPlatformAdmin())
             <a href="{{ route('admin.categories.index') }}" class="nav-item {{ request()->routeIs('admin.categories.*') ? 'active' : '' }}">
                 <i class="fa fa-folder-open"></i> Manage Categories
             </a>

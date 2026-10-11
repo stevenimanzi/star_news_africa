@@ -61,7 +61,7 @@
                 <div class="article-card-img">
                   <a href="{{ route('frontend.article', $article->slug) }}">
                     @if($article->category)
-                    <a href="{{ route('frontend.category', $article->category->slug) }}" class="category-badge mb-2 d-inline-block" style="background:{{ $article->category->color }}; color:#fff; font-size:0.7rem; font-weight:700; padding:4px 10px; border-radius:4px; text-transform:uppercase; letter-spacing:0.5px; text-decoration:none; box-shadow:0 2px 4px rgba(0,0,0,0.1);">{{ $article->category->name }}</a>
+                    <a href="{{ route('frontend.category', $article->category->slug) }}" class="mb-2 d-inline-block text-uppercase" style="color:{{ $article->category->color }}; font-size:0.75rem; font-weight:800; letter-spacing:0.5px; text-decoration:none;">/ {{ $article->category->name }}</a>
                     @endif
                     <img src="{{ $article->featured_image ? (str_starts_with($article->featured_image, 'http') ? $article->featured_image : asset('storage/' . $article->featured_image)) : asset('images/logo.png') }}" alt="{{ $article->title }}" loading="lazy">
                   </a>
@@ -70,7 +70,7 @@
                   <h3><a href="{{ route('frontend.article', $article->slug) }}">{{ $article->title }}</a></h3>
                   <p class="article-excerpt">{{ \Illuminate\Support\Str::limit($article->excerpt ?? strip_tags($article->content), 80) }}</p>
                   <div class="article-meta">
-                    <span><i class="fa fa-calendar-alt"></i> {{ $article->published_at ? $article->published_at->format('d/m/Y') : $article->created_at->format('d/m/Y') }}</span>
+                    <span><i class="fa fa-calendar-alt"></i> {{ ($article->published_at ?? $article->created_at)->format('d/m/Y H:i') }}</span>
                     <span class="separator">·</span>
                     <span><i class="fa fa-eye"></i> {{ number_format($article->views) }}</span>
                   </div>
