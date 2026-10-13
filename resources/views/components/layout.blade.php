@@ -18,6 +18,26 @@
 <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('favicon.png') }}">
 <link rel="shortcut icon" href="{{ asset('favicon.png') }}">
 
+<!-- Progressive Web App (PWA) -->
+<link rel="manifest" href="{{ asset('manifest.json') }}">
+<meta name="theme-color" content="#1a56db" id="meta-theme-color">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Star News">
+
+<!-- Instant Zero-Flash Dark Mode Initializer -->
+<script>
+  (function() {
+    try {
+      const saved = localStorage.getItem('star_theme');
+      if (saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    } catch(e) {}
+  })();
+</script>
+
 <!-- Google Fonts: Subset weights for speed -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,8 +51,8 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"></noscript>
 <!-- Site CSS -->
-<link rel="preload" href="{{ asset('css/style.css?v=1791738799') }}" as="style">
-<link rel="stylesheet" href="{{ asset('css/style.css?v=1791738799') }}">
+<link rel="preload" href="{{ asset('css/style.css?v=1791885500') }}" as="style">
+<link rel="stylesheet" href="{{ asset('css/style.css?v=1791885500') }}">
 
 @stack('head')
 <style>
@@ -112,6 +132,10 @@ font {
         <a href="{{ route('frontend.advertise') }}" class="text-white text-decoration-none hover-opacity d-none d-sm-flex"><i class="fa fa-bullhorn me-1"></i> Advertise</a>
         <span class="top-bar-divider d-none d-sm-block"></span>
         <a href="{{ route('frontend.contact') }}" class="text-white text-decoration-none hover-opacity"><i class="fa fa-envelope me-1"></i> Contact Us</a>
+        <span class="top-bar-divider d-none d-sm-block"></span>
+        <button type="button" class="btn btn-sm text-white p-0 border-0 d-flex align-items-center" onclick="toggleDarkMode()" id="themeToggleBtn" title="Hindura Urumuri (Dark/Light Mode)" style="background: transparent; font-size: 14px;">
+          <i class="fa fa-moon" id="themeToggleIcon"></i>
+        </button>
 
         @auth
           @if(auth()->user()->isAdmin() || auth()->user()->isAuthor())
@@ -176,8 +200,11 @@ font {
         <span class="navbar-toggler-icon"></span>
       </button>
       <div class="collapse navbar-collapse" id="mainNav">
-        <div class="d-flex d-lg-none align-items-center justify-content-center text-white py-2 px-3 my-2 rounded" style="background: rgba(255, 255, 255, 0.12); font-size: 0.82rem;">
-          <i class="fa fa-chart-line text-white me-2"></i> <span id="live-currency-mobile" style="transition: opacity 0.4s ease-in-out;">1 USD = 1,478 RWF</span>
+        <div class="d-flex d-lg-none align-items-center justify-content-between text-white py-2 px-3 my-2 rounded" style="background: rgba(255, 255, 255, 0.12); font-size: 0.82rem;">
+          <div class="d-flex align-items-center"><i class="fa fa-chart-line text-white me-2"></i> <span id="live-currency-mobile" style="transition: opacity 0.4s ease-in-out;">1 USD = 1,478 RWF</span></div>
+          <button type="button" class="btn btn-sm text-white p-0 border-0 d-flex align-items-center" onclick="toggleDarkMode()" title="Hindura Urumuri">
+            <i class="fa fa-moon" id="themeToggleIconMobile"></i>
+          </button>
         </div>
       <ul class="navbar-nav me-auto">
         <li class="nav-item">
@@ -603,6 +630,46 @@ document.addEventListener("DOMContentLoaded", function() {
         .catch(err => {
             // graceful fallback to initial real market rates
         });
+});
+
+// Progressive Web App (PWA) Service Worker Registration
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function() {
+        navigator.serviceWorker.register('/sw.js').catch(function(err) {
+            console.log('SW registration skipped or failed:', err);
+        });
+    });
+}
+
+// Dark Mode Toggle Engine
+function toggleDarkMode() {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    const newTheme = isDark ? 'light' : 'dark';
+    if (newTheme === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        document.getElementById('meta-theme-color')?.setAttribute('content', '#0f172a');
+        updateThemeToggleIcons('dark');
+    } else {
+        document.documentElement.removeAttribute('data-theme');
+        document.getElementById('meta-theme-color')?.setAttribute('content', '#1a56db');
+        updateThemeToggleIcons('light');
+    }
+    try {
+        localStorage.setItem('star_theme', newTheme);
+    } catch(e) {}
+}
+
+function updateThemeToggleIcons(theme) {
+    const icon = document.getElementById('themeToggleIcon');
+    const iconMobile = document.getElementById('themeToggleIconMobile');
+    const isDark = theme === 'dark';
+    if (icon) icon.className = isDark ? 'fa fa-sun text-warning' : 'fa fa-moon text-white';
+    if (iconMobile) iconMobile.className = isDark ? 'fa fa-sun text-warning' : 'fa fa-moon text-white';
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    const currentTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    updateThemeToggleIcons(currentTheme);
 });
 </script>
 </body>

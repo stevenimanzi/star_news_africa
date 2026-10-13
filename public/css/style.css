@@ -1980,3 +1980,62 @@ font {
         padding-right: 2px !important;
     }
 }
+
+/* ==============================================================================
+   DARK THEME SYSTEM
+   ============================================================================== */
+[data-theme="dark"] {
+    --white: #1e293b;
+    --light: #0f172a;
+    --light-border: #334155;
+    --muted: #94a3b8;
+    --dark: #f8fafc;
+    --text: #f1f5f9;
+    --text-light: #cbd5e1;
+}
+
+[data-theme="dark"] body {
+    background-color: #0b1120 !important;
+    color: #f1f5f9 !important;
+}
+
+[data-theme="dark"] .bg-white,
+[data-theme="dark"] .card,
+[data-theme="dark"] .article-card,
+[data-theme="dark"] .sidebar,
+[data-theme="dark"] .widget,
+[data-theme="dark"] .content-area,
+[data-theme="dark"] .dropdown-menu {
+    background-color: #1e293b !important;
+    border-color: #334155 !important;
+    color: #f1f5f9 !important;
+}
+
+[data-theme="dark"] .article-card-body h3 a,
+[data-theme="dark"] .article-title,
+[data-theme="dark"] .section-title,
+[data-theme="dark"] .widget-header,
+[data-theme="dark"] h1, [data-theme="dark"] h2, [data-theme="dark"] h3, [data-theme="dark"] h4, [data-theme="dark"] h5, [data-theme="dark"] h6 {
+    color: #f8fafc !important;
+}
+
+[data-theme="dark"] .text-dark {
+    color: #f8fafc !important;
+}
+
+[data-theme="dark"] .text-muted,
+[data-theme="dark"] .article-excerpt {
+    color: #94a3b8 !important;
+}
+
+[data-theme="dark"] .border-top,
+[data-theme="dark"] .border-bottom,
+[data-theme="dark"] .border {
+    border-color: #334155 !important;
+}
+
+[data-theme="dark"] .audio-reader-box {
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%) !important;
+    border-color: #334155 !important;
+}
+

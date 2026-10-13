@@ -97,6 +97,31 @@
               <span><i class="fa fa-eye me-1 text-primary"></i> {{ number_format($article->views) }} zasomye</span>
             </div>
           </div>
+
+          {{-- Native Audio News Reader Bar (Umva iyi nkuru) --}}
+          <div class="audio-reader-box rounded-3 p-3 my-3 shadow-sm border d-flex flex-column flex-sm-row align-items-start align-items-sm-center justify-content-between gap-3" style="background: linear-gradient(135deg, #f8fafc 0%, #edf2f7 100%);">
+            <div class="d-flex align-items-center gap-3">
+              <button type="button" class="btn btn-primary rounded-circle d-flex align-items-center justify-content-center shadow-sm" id="audioPlayBtn" onclick="toggleAudioReader()" style="width: 44px; height: 44px; flex-shrink: 0;" title="Umva iyi nkuru (Play/Pause)">
+                <i class="fa fa-play text-white" id="audioPlayIcon" style="font-size: 15px; margin-left: 2px;"></i>
+              </button>
+              <div>
+                <div class="d-flex align-items-center gap-2">
+                  <span class="fw-bold text-dark" style="font-size: 0.92rem;"><i class="fa fa-headphones text-primary me-1"></i> Umva iyi nkuru</span>
+                  <span class="badge bg-danger text-white rounded-pill d-none" id="audioLiveBadge" style="font-size: 0.65rem;">IRIMO GUSOMA...</span>
+                </div>
+                <div class="small text-muted" id="audioStatusText" style="font-size: 0.78rem;">Kanda hano wumve iyi nkuru isomwa mu majwi</div>
+              </div>
+            </div>
+
+            <div class="d-flex align-items-center gap-2 w-100 w-sm-auto justify-content-end">
+              <button type="button" class="btn btn-sm btn-light border py-1 px-2 fw-semibold" id="audioSpeedBtn" onclick="cycleAudioSpeed()" title="Umuvuduko wo gusoma (Speed)" style="font-size: 12px;">
+                <span id="audioSpeedText">1.0x</span>
+              </button>
+              <button type="button" class="btn btn-sm btn-outline-danger py-1 px-2 d-none" id="audioStopBtn" onclick="stopAudioReader()" title="Hagarika (Stop)" style="font-size: 12px;">
+                <i class="fa fa-stop"></i>
+              </button>
+            </div>
+          </div>
         </header>
 
         <!-- Featured image -->
@@ -931,6 +956,120 @@ function nativeShare(title, url) {
         copyArticleLink(url);
     }
 }
+
+// ==========================================
+// Native Web Speech Audio News Reader
+// ==========================================
+let synth = ('speechSynthesis' in window) ? window.speechSynthesis : null;
+let audioUtterance = null;
+let isAudioPlaying = false;
+let isAudioPaused = false;
+let audioSpeed = 1.0;
+
+function toggleAudioReader() {
+    if (!synth) {
+        alert('Mudasobwa cyangwa telefoni yawe ntabwo ishyigikiye gusoma mu majwi (Speech synthesis not supported).');
+        return;
+    }
+
+    if (isAudioPlaying && !isAudioPaused) {
+        synth.pause();
+        isAudioPaused = true;
+        updateAudioUI('paused');
+        return;
+    }
+
+    if (isAudioPaused) {
+        synth.resume();
+        isAudioPaused = false;
+        updateAudioUI('playing');
+        return;
+    }
+
+    // Extract article text
+    const title = document.querySelector('.article-title')?.innerText || '';
+    const lead = document.querySelector('.lead')?.innerText || '';
+    const bodyText = document.querySelector('.article-body')?.innerText || '';
+    const fullText = (title + '. ' + lead + '. ' + bodyText).trim();
+
+    if (!fullText) return;
+
+    synth.cancel();
+    audioUtterance = new SpeechSynthesisUtterance(fullText);
+    audioUtterance.rate = audioSpeed;
+    
+    // Attempt best available regional/language voice
+    const voices = synth.getVoices();
+    const voice = voices.find(v => v.lang.startsWith('sw') || v.lang.startsWith('rw') || v.lang.startsWith('en'));
+    if (voice) audioUtterance.voice = voice;
+
+    audioUtterance.onstart = function() {
+        isAudioPlaying = true;
+        isAudioPaused = false;
+        updateAudioUI('playing');
+    };
+
+    audioUtterance.onend = function() {
+        isAudioPlaying = false;
+        isAudioPaused = false;
+        updateAudioUI('stopped');
+    };
+
+    audioUtterance.onerror = function() {
+        isAudioPlaying = false;
+        isAudioPaused = false;
+        updateAudioUI('stopped');
+    };
+
+    synth.speak(audioUtterance);
+}
+
+function stopAudioReader() {
+    if (synth) synth.cancel();
+    isAudioPlaying = false;
+    isAudioPaused = false;
+    updateAudioUI('stopped');
+}
+
+function cycleAudioSpeed() {
+    const speeds = [1.0, 1.25, 1.5, 0.85];
+    const idx = speeds.indexOf(audioSpeed);
+    audioSpeed = speeds[(idx + 1) % speeds.length];
+    const speedText = document.getElementById('audioSpeedText');
+    if (speedText) speedText.innerText = audioSpeed + 'x';
+    if (audioUtterance && isAudioPlaying) {
+        const wasPlaying = !isAudioPaused;
+        stopAudioReader();
+        if (wasPlaying) toggleAudioReader();
+    }
+}
+
+function updateAudioUI(state) {
+    const playIcon = document.getElementById('audioPlayIcon');
+    const statusText = document.getElementById('audioStatusText');
+    const liveBadge = document.getElementById('audioLiveBadge');
+    const stopBtn = document.getElementById('audioStopBtn');
+
+    if (state === 'playing') {
+        if (playIcon) playIcon.className = 'fa fa-pause text-white';
+        if (statusText) statusText.innerText = 'Irimo gusoma iyi nkuru...';
+        if (liveBadge) liveBadge.classList.remove('d-none');
+        if (stopBtn) stopBtn.classList.remove('d-none');
+    } else if (state === 'paused') {
+        if (playIcon) playIcon.className = 'fa fa-play text-white';
+        if (statusText) statusText.innerText = 'Yahagaze akanya gato (Paused)';
+        if (liveBadge) liveBadge.classList.add('d-none');
+    } else {
+        if (playIcon) playIcon.className = 'fa fa-play text-white';
+        if (statusText) statusText.innerText = 'Kanda hano wumve iyi nkuru isomwa mu majwi';
+        if (liveBadge) liveBadge.classList.add('d-none');
+        if (stopBtn) stopBtn.classList.add('d-none');
+    }
+}
+
+window.addEventListener('beforeunload', function() {
+    if (synth) synth.cancel();
+});
 </script>
 
 </x-layout>
