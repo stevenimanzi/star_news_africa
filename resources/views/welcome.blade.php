@@ -1,4 +1,11 @@
-<x-layout title="Ikaze">
+<x-layout title="Star News Africa">
+<x-slot name="seo">
+<x-seo 
+    title="Star News Africa - Amakuru Agezweho mu Rwanda no muri Afurika"
+    description="Star News Africa ni urubuga rwigenga rutangaza amakuru yizewe, asesenguye kandi yihuse yo mu Rwanda, muri Afurika no ku Isi yose. Politiki, Ubukungu, Imikino n'Ikoranabuhanga."
+    url="https://starnewsafrica.com/"
+/>
+</x-slot>
 @if(isset($heroArticle))
     @php
         $heroImgSrc = $heroArticle->featured_image ? (str_starts_with($heroArticle->featured_image, 'http') ? $heroArticle->featured_image : asset('storage/' . $heroArticle->featured_image)) : null;

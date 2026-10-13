@@ -1,9 +1,22 @@
+<IfModule mime_module>
+  AddHandler application/x-httpd-alt-php84___lsphp .php .php8 .phtml
+</IfModule>
+
 <IfModule mod_rewrite.c>
     <IfModule mod_negotiation.c>
         Options -MultiViews -Indexes
     </IfModule>
 
     RewriteEngine On
+
+    # 1. Canonical Host: 301 Redirect WWW to Non-WWW
+    RewriteCond %{HTTP_HOST} ^www\.starnewsafrica\.com$ [NC]
+    RewriteRule ^(.*)$ https://starnewsafrica.com/$1 [R=301,L]
+
+    # 2. Canonical Scheme: 301 Force HTTPS
+    RewriteCond %{HTTPS} !on
+    RewriteCond %{HTTP:X-Forwarded-Proto} !https
+    RewriteRule ^(.*)$ https://starnewsafrica.com/$1 [R=301,L]
 
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .

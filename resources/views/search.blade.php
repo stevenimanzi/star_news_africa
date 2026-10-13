@@ -1,4 +1,12 @@
-<x-layout :title="$query ? $query . ' - Shakisha - Star News Africa' : 'Shakisha - Star News Africa'">
+<x-layout :title="$query ? $query . ' - Shakisha' : 'Shakisha'">
+<x-slot name="seo">
+<x-seo 
+    :title="$query ? 'Ibisubizo bya: ' . $query : 'Shakisha amakuru'"
+    description="Shakisha amakuru, inkuru n'isesengura muri Star News Africa."
+    :url="route('frontend.search')"
+    :noindex="true"
+/>
+</x-slot>
 
 <div class="py-5 border-bottom">
     <div class="container-xl py-4 text-center">

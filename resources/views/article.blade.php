@@ -5,7 +5,7 @@
     :title="$article->title" 
     :description="$article->excerpt ?? \Illuminate\Support\Str::limit(strip_tags($article->content), 150)" 
     :image="$article->featured_image ? (str_starts_with($article->featured_image, 'http') ? $article->featured_image : 'https://starnewsafrica.com/storage/' . $article->featured_image) : asset('images/default-social.jpg')" 
-    :url="url()->current()"
+    :url="route('frontend.article', $article->slug)"
     type="article"
     :keywords="$article->seo_keywords"
     :isArticle="true"
@@ -166,11 +166,57 @@
             <i class="fa fa-heart {{ $userLiked ? 'text-white' : 'text-secondary' }} me-2" id="like-icon"></i><span id="likes-count">{{ $likesCount }}</span>
           </button>
           <div class="ms-auto d-flex gap-2">
-            <button onclick="if(navigator.share){ navigator.share({title: '{{ addslashes($article->title) }}', url: '{{ url()->current() }}'}) } else { prompt('Koporora iyi link:', '{{ url()->current() }}'); }" class="btn btn-primary text-white btn-sm fw-bold shadow-sm" style="border-radius:20px;">
+            <button onclick="if(navigator.share){ navigator.share({title: '{{ addslashes($article->title) }}', url: '{{ route('frontend.article', $article->slug) }}'}) } else { prompt('Koporora iyi link:', '{{ route('frontend.article', $article->slug) }}'); }" class="btn btn-primary text-white btn-sm fw-bold shadow-sm" style="border-radius:20px;">
               <i class="fa fa-share-nodes me-1"></i> Sangiza abandi inkuru
             </button>
           </div>
         </div>
+
+        {{-- ================= RELATED ARTICLES / INKURU ZIFITANYE ISANO ================= --}}
+        @if(isset($relatedArticles) && $relatedArticles->isNotEmpty())
+        <section class="related-articles-section mb-4 pt-2">
+          <div class="d-flex align-items-center justify-content-between mb-3 border-bottom pb-2">
+            <h5 class="fw-bold mb-0 text-dark" style="font-size: 1.15rem; letter-spacing: -0.3px;">
+              <i class="fa fa-newspaper text-primary me-2"></i>Inkuru Zifitanye Isano
+            </h5>
+            @if($article->category)
+            <a href="{{ route('frontend.category', $article->category->slug) }}" class="small fw-bold text-decoration-none text-primary">
+              Reba izindi mu {{ $article->category->name }} &rarr;
+            </a>
+            @endif
+          </div>
+
+          <div class="row g-3">
+            @foreach($relatedArticles as $rel)
+            <div class="col-sm-6">
+              <div class="card h-100 border-0 shadow-sm rounded-3 overflow-hidden bg-white">
+                <a href="{{ route('frontend.article', $rel->slug) }}" class="text-decoration-none text-dark d-flex flex-column h-100">
+                  <div class="position-relative" style="height: 160px; overflow: hidden; background: #f1f5f9;">
+                    <img src="{{ $rel->featured_image ? (str_starts_with($rel->featured_image, 'http') ? $rel->featured_image : asset('storage/' . $rel->featured_image)) : asset('images/logo.png') }}" 
+                         alt="{{ $rel->title }}" 
+                         loading="lazy"
+                         style="width: 100%; height: 100%; object-fit: cover;">
+                    @if($rel->category)
+                    <span class="position-absolute top-0 start-0 m-2 badge text-white" style="background: {{ $rel->category->color }}; font-size: 0.7rem; font-weight: 700;">
+                      {{ $rel->category->name }}
+                    </span>
+                    @endif
+                  </div>
+                  <div class="card-body p-3 d-flex flex-column">
+                    <h6 class="card-title fw-bold mb-2" style="font-size: 0.92rem; line-height: 1.4; color: #1e293b; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">
+                      {{ $rel->title }}
+                    </h6>
+                    <div class="mt-auto text-muted small d-flex align-items-center gap-2" style="font-size: 0.75rem;">
+                      <span><i class="fa fa-calendar-alt me-1"></i>{{ $rel->published_rwanda_time }}</span>
+                    </div>
+                  </div>
+                </a>
+              </div>
+            </div>
+            @endforeach
+          </div>
+        </section>
+        @endif
 
         <!-- COMMENTS SECTION -->
         <section class="comments-section border-top pt-4">

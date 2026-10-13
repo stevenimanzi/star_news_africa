@@ -1,5 +1,13 @@
-<x-layout title="{{ $author->name }} - Star News Africa">
-
+<x-layout title="{{ $author->name }}">
+<x-slot name="seo">
+<x-seo 
+    :author="$author"
+    :title="$author->name"
+    :description="'Soma inkuru n\'isesengura byanditswe na ' . $author->name . ' kuri Star News Africa.'"
+    :url="route('frontend.author', $author->id)"
+    :image="$author->avatar ? asset('storage/' . $author->avatar) : null"
+/>
+</x-slot>
 <div class="py-5 bg-light border-bottom">
     <div class="container-xl py-4 text-center">
         @if($author->avatar)

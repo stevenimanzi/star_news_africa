@@ -3,6 +3,10 @@
 namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Facades\URL;
+use Illuminate\Support\Facades\View;
+use Illuminate\Pagination\Paginator;
+use App\Models\Category;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -19,10 +23,15 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        \Illuminate\Pagination\Paginator::useBootstrapFive();
+        Paginator::useBootstrapFive();
 
-        \Illuminate\Support\Facades\View::composer('*', function ($view) {
-            $navCategories = \App\Models\Category::orderBy('sort_order')->get();
+        if (!app()->environment('local')) {
+            URL::forceScheme('https');
+            URL::forceRootUrl(config('app.url', 'https://starnewsafrica.com'));
+        }
+
+        View::composer('*', function ($view) {
+            $navCategories = Category::orderBy('sort_order')->get();
             $view->with('navCategories', $navCategories);
         });
     }

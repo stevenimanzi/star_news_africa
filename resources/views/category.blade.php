@@ -1,4 +1,12 @@
 <x-layout title="{{ $category->name }}">
+<x-slot name="seo">
+<x-seo 
+    :category="$category"
+    :title="'Amakuru ya ' . $category->name"
+    :description="'Soma amakuru yose agezweho mu cyiciro cya ' . $category->name . ' kuri Star News Africa. Inkuru zizewe, zisesenguye kandi zihuse.'"
+    :url="route('frontend.category', $category->slug)"
+/>
+</x-slot>
 <div class="container-xl mt-4">
   <div class="row g-4">
 

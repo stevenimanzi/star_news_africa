@@ -3,6 +3,15 @@
 <IfModule mod_rewrite.c>
     RewriteEngine On
 
+    # 1. Canonical Host: 301 Redirect WWW to Non-WWW
+    RewriteCond %{HTTP_HOST} ^www\.starnewsafrica\.com$ [NC]
+    RewriteRule ^(.*)$ https://starnewsafrica.com/$1 [R=301,L]
+
+    # 2. Canonical Scheme: 301 Force HTTPS
+    RewriteCond %{HTTPS} !on
+    RewriteCond %{HTTP:X-Forwarded-Proto} !https
+    RewriteRule ^(.*)$ https://starnewsafrica.com/$1 [R=301,L]
+
     # Never serve dotfiles (except .well-known) or sensitive extensions.
     RewriteRule (^|/)\.(?!well-known) - [F,L]
     RewriteRule \.(env|sql|log|lock|md|ts|tsx|yml|yaml|sqlite|bak|sh)$ - [F,L,NC]

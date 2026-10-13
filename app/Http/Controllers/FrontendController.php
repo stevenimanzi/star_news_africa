@@ -77,10 +77,30 @@ class FrontendController extends Controller
             ->take(5)
             ->get();
 
+        $relatedArticles = Article::with(['category', 'author'])
+            ->where('status', 'published')
+            ->where('id', '!=', $article->id)
+            ->where('category_id', $article->category_id)
+            ->latest('published_at')
+            ->take(4)
+            ->get();
+
+        if ($relatedArticles->count() < 4) {
+            $fallback = Article::with(['category', 'author'])
+                ->where('status', 'published')
+                ->where('id', '!=', $article->id)
+                ->whereNotIn('id', $relatedArticles->pluck('id'))
+                ->latest('published_at')
+                ->take(4 - $relatedArticles->count())
+                ->get();
+            $relatedArticles = $relatedArticles->concat($fallback);
+        }
+
         $likesCount = \App\Models\Like::where('article_id', $article->id)->count();
         $userLiked = \App\Models\Like::where('article_id', $article->id)->where('ip_address', request()->ip())->exists();
         $userBookmarked = false;
-return view('article', compact('article', 'trendingArticles', 'likesCount', 'userLiked', 'userBookmarked'));
+
+        return view('article', compact('article', 'trendingArticles', 'relatedArticles', 'likesCount', 'userLiked', 'userBookmarked'));
     }
 
     public function like(\Illuminate\Http\Request $request, $id)
