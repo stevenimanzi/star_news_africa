@@ -120,6 +120,25 @@
     </div>
     @endif
 
+    {{-- Local Draft Recovery Banner --}}
+    <div id="draftRecoveryBanner" class="alert alert-warning mb-4 p-3 border-0 shadow-sm d-none flex-column flex-sm-row align-items-start align-items-sm-center justify-content-between gap-3" style="border-radius: 10px; background-color: #fffbeb; border-left: 4px solid #f59e0b !important;">
+        <div class="d-flex align-items-center">
+            <i class="fa fa-history text-warning fs-4 me-3"></i>
+            <div>
+                <strong class="text-dark">Inyandiko yabitse muri mushakisha (Unsaved Draft Found):</strong>
+                <span class="text-muted d-block small" id="draftTimestamp">Twabonye inyandiko utari wararangije kwandika. Urashaka kuyigarura?</span>
+            </div>
+        </div>
+        <div class="d-flex gap-2 w-100 w-sm-auto justify-content-end">
+            <button type="button" class="btn btn-warning btn-sm fw-bold px-3 text-dark shadow-sm" onclick="restoreDraft()">
+                <i class="fa fa-undo me-1"></i> Garura Inyandiko (Restore)
+            </button>
+            <button type="button" class="btn btn-outline-secondary btn-sm px-2" onclick="dismissDraft()">
+                <i class="fa fa-times"></i> Reka
+            </button>
+        </div>
+    </div>
+
     <form action="{{ route('admin.articles.store') }}" method="POST" enctype="multipart/form-data" id="articleForm" onsubmit="if(typeof tinymce !== 'undefined') tinymce.triggerSave();">
         @csrf
         <div class="row g-4">
@@ -128,7 +147,12 @@
                 <div class="editor-wrapper shadow-sm">
                     {{-- Title Input --}}
                     <div class="mb-4">
-                        <label class="form-label fw-bold text-dark fs-6">Article Headline / Title <span class="text-danger">*</span></label>
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <label class="form-label fw-bold text-dark fs-6 mb-0">Article Headline / Title <span class="text-danger">*</span></label>
+                            <span id="autosaveIndicator" class="badge bg-light text-muted border small d-none" style="font-weight: 500;">
+                                <i class="fa fa-check-circle text-success me-1"></i> <span id="autosaveText">Draft saved locally</span>
+                            </span>
+                        </div>
                         <input type="text" name="title" class="form-control title-input" required placeholder="Type an engaging, professional headline..." value="{{ old('title') }}">
                     </div>
 
@@ -352,6 +376,14 @@
                     });
                 });
             },
+            setup: function (editor) {
+                editor.on('input change keyup', function () {
+                    debounceAutosave();
+                });
+                editor.on('init', function () {
+                    setTimeout(checkDraftRecovery, 300);
+                });
+            },
             branding: false,
             promotion: false,
             statusbar: true,
@@ -459,5 +491,130 @@
             reader.readAsDataURL(file);
         });
     }
+
+    // ==========================================
+    // Professional Autosave & Crash Recovery
+    // ==========================================
+    const DRAFT_KEY = 'star_news_draft_create';
+    let autosaveTimer = null;
+
+    function debounceAutosave() {
+        clearTimeout(autosaveTimer);
+        autosaveTimer = setTimeout(saveDraft, 2500);
+    }
+
+    function saveDraft() {
+        try {
+            const title = document.querySelector('input[name="title"]')?.value || '';
+            const category_id = document.querySelector('select[name="category_id"]')?.value || '';
+            const seo_keywords = document.querySelector('input[name="seo_keywords"]')?.value || '';
+            let content = '';
+            if (typeof tinymce !== 'undefined' && tinymce.get('articleEditor')) {
+                content = tinymce.get('articleEditor').getContent();
+            } else {
+                content = document.getElementById('articleEditor')?.value || '';
+            }
+
+            if (title.trim().length > 3 || content.trim().length > 15) {
+                const draft = {
+                    title: title,
+                    category_id: category_id,
+                    seo_keywords: seo_keywords,
+                    content: content,
+                    timestamp: new Date().toISOString()
+                };
+                localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+                showAutosaveBadge();
+            }
+        } catch (e) {
+            console.warn('Autosave failed:', e);
+        }
+    }
+
+    function showAutosaveBadge() {
+        const badge = document.getElementById('autosaveIndicator');
+        const text = document.getElementById('autosaveText');
+        if (badge && text) {
+            badge.classList.remove('d-none');
+            const now = new Date();
+            text.innerText = 'Yabitse: ' + now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        }
+    }
+
+    function checkDraftRecovery() {
+        try {
+            const saved = localStorage.getItem(DRAFT_KEY);
+            if (!saved) return;
+            const draft = JSON.parse(saved);
+            const currentTitle = document.querySelector('input[name="title"]')?.value || '';
+            const currentContent = typeof tinymce !== 'undefined' && tinymce.get('articleEditor') 
+                ? tinymce.get('articleEditor').getContent() 
+                : (document.getElementById('articleEditor')?.value || '');
+
+            // Only prompt if editor is currently empty
+            if (!currentTitle.trim() && (!currentContent || currentContent.trim() === '')) {
+                if ((draft.title && draft.title.trim().length > 3) || (draft.content && draft.content.trim().length > 15)) {
+                    const banner = document.getElementById('draftRecoveryBanner');
+                    const ts = document.getElementById('draftTimestamp');
+                    if (banner && ts) {
+                        const dateObj = new Date(draft.timestamp);
+                        const dateFormatted = !isNaN(dateObj) ? dateObj.toLocaleString() : 'aheruka';
+                        ts.innerText = `Twabonye inyandiko utari wararangije kwandika yo ku ya ${dateFormatted}. Urashaka kuyigarura?`;
+                        banner.classList.remove('d-none');
+                        banner.classList.add('d-flex');
+                    }
+                }
+            }
+        } catch (e) {
+            console.warn('Draft recovery check failed:', e);
+        }
+    }
+
+    function restoreDraft() {
+        try {
+            const saved = localStorage.getItem(DRAFT_KEY);
+            if (!saved) return;
+            const draft = JSON.parse(saved);
+            if (draft.title) document.querySelector('input[name="title"]').value = draft.title;
+            if (draft.category_id) document.querySelector('select[name="category_id"]').value = draft.category_id;
+            if (draft.seo_keywords) document.querySelector('input[name="seo_keywords"]').value = draft.seo_keywords;
+            if (draft.content) {
+                if (typeof tinymce !== 'undefined' && tinymce.get('articleEditor')) {
+                    tinymce.get('articleEditor').setContent(draft.content);
+                } else {
+                    document.getElementById('articleEditor').value = draft.content;
+                }
+            }
+            const banner = document.getElementById('draftRecoveryBanner');
+            if (banner) {
+                banner.classList.add('d-none');
+                banner.classList.remove('d-flex');
+            }
+            showAutosaveBadge();
+        } catch (e) {
+            console.warn('Failed to restore draft:', e);
+        }
+    }
+
+    function dismissDraft() {
+        const banner = document.getElementById('draftRecoveryBanner');
+        if (banner) {
+            banner.classList.add('d-none');
+            banner.classList.remove('d-flex');
+        }
+        localStorage.removeItem(DRAFT_KEY);
+    }
+
+    // Attach listeners on title and inputs
+    document.addEventListener('DOMContentLoaded', function () {
+        document.querySelector('input[name="title"]')?.addEventListener('input', debounceAutosave);
+        document.querySelector('input[name="seo_keywords"]')?.addEventListener('input', debounceAutosave);
+        document.querySelector('select[name="category_id"]')?.addEventListener('change', debounceAutosave);
+
+        // Clear draft when submitting successfully
+        document.getElementById('articleForm')?.addEventListener('submit', function () {
+            localStorage.removeItem(DRAFT_KEY);
+        });
+    });
 </script>
 @endsection

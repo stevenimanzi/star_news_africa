@@ -68,17 +68,23 @@
               <div class="article-card">
                 <div class="article-card-img">
                   <a href="{{ route('frontend.article', $article->slug) }}">
-                    @if($article->category)
-                    <a href="{{ route('frontend.category', $article->category->slug) }}" class="mb-2 d-inline-block text-uppercase" style="color:{{ $article->category->color }}; font-size:0.75rem; font-weight:800; letter-spacing:0.5px; text-decoration:none;">/ {{ $article->category->name }}</a>
-                    @endif
-                    <img src="{{ $article->featured_image ? (str_starts_with($article->featured_image, 'http') ? $article->featured_image : asset('storage/' . $article->featured_image)) : asset('images/logo.png') }}" alt="{{ $article->title }}" loading="lazy">
+                    <img src="{{ $article->featured_image ? (str_starts_with($article->featured_image, 'http') ? $article->featured_image : asset('storage/' . $article->featured_image)) : asset('images/logo.png') }}" 
+                         alt="{{ $article->title }}" 
+                         loading="lazy" 
+                         decoding="async"
+                         onerror="this.onerror=null; this.src='{{ asset('images/logo.png') }}';">
                   </a>
                 </div>
                 <div class="article-card-body">
+                  @if($article->category)
+                  <a href="{{ route('frontend.category', $article->category->slug) }}" class="mb-2 d-inline-block text-uppercase" style="color:{{ $article->category->color }}; font-size:0.75rem; font-weight:800; letter-spacing:0.5px; text-decoration:none;">/ {{ $article->category->name }}</a>
+                  @endif
                   <h3><a href="{{ route('frontend.article', $article->slug) }}">{{ $article->title }}</a></h3>
                   <p class="article-excerpt">{{ \Illuminate\Support\Str::limit($article->excerpt ?? strip_tags($article->content), 80) }}</p>
-                  <div class="article-meta">
+                  <div class="article-meta d-flex align-items-center flex-wrap gap-2">
                     <span><i class="fa fa-calendar-alt"></i> {{ $article->published_rwanda_time }}</span>
+                    <span class="separator">·</span>
+                    <span><i class="fa fa-clock"></i> {{ $article->reading_time }} min</span>
                     <span class="separator">·</span>
                     <span><i class="fa fa-eye"></i> {{ number_format($article->views) }}</span>
                   </div>

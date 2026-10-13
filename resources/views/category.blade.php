@@ -84,10 +84,12 @@
                   @endif
                   <h3><a href="{{ route('frontend.article', $article->slug) }}">{{ $article->title }}</a></h3>
                   <p class="article-excerpt">{{ \Illuminate\Support\Str::limit($article->excerpt ?? strip_tags($article->content), 80) }}</p>
-                  <div class="article-meta">
+                  <div class="article-meta d-flex align-items-center flex-wrap gap-2">
                     <span><i class="fa fa-user"></i> {{ $article->author->name ?? 'Star News' }}</span>
                     <span class="separator">·</span>
                     <span><i class="fa fa-calendar-alt"></i> {{ $article->published_rwanda_time }}</span>
+                    <span class="separator">·</span>
+                    <span><i class="fa fa-clock"></i> {{ $article->reading_time }} min</span>
                   </div>
                 </div>
               </div>
@@ -121,14 +123,18 @@
                     <div class="flex-1 min-w-0">
                       <div class="article-list-img mb-1" style="width:100%;height:200px;">
                         <a href="{{ route('frontend.article', $tr->slug) }}">
-                          <img src="{{ $tr->featured_image ? (str_starts_with($tr->featured_image, 'http') ? $tr->featured_image : asset('storage/' . $tr->featured_image)) : asset('images/logo.png') }}" alt="{{ $tr->title }}" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;border-radius:4px;">
+                          <img src="{{ $tr->featured_image ? (str_starts_with($tr->featured_image, 'http') ? $tr->featured_image : asset('storage/' . $tr->featured_image)) : asset('images/logo.png') }}" alt="{{ $tr->title }}" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;border-radius:4px;" onerror="this.onerror=null; this.src='{{ asset('images/logo.png') }}';">
                         </a>
                       </div>
                       <h6 style="font-size:.8rem;font-weight:700;margin:0 0 3px;line-height:1.35;">
                         <a href="{{ route('frontend.article', $tr->slug) }}" class="text-dark">{{ $tr->title }}</a>
                       </h6>
-                      <small class="text-muted" style="font-size: 0.75rem;">
-                        <i class="fa fa-user me-1"></i>{{ $tr->author->name ?? 'Star News' }} &nbsp;&bull;&nbsp; {{ ($tr->published_at ?? $tr->created_at)->format('d/m/Y H:i') }}
+                      <small class="text-muted d-flex align-items-center flex-wrap gap-2" style="font-size: 0.75rem;">
+                        <span><i class="fa fa-user me-1"></i>{{ $tr->author->name ?? 'Star News' }}</span>
+                        <span>&bull;</span>
+                        <span>{{ $tr->published_rwanda_time }}</span>
+                        <span>&bull;</span>
+                        <span>{{ $tr->reading_time }} min</span>
                       </small>
                     </div>
                   </div>

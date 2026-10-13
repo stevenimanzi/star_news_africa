@@ -22,6 +22,8 @@
     @endpush
 @endif
 
+<div id="readingProgressBar" style="position:fixed;top:0;left:0;width:0%;height:3px;background:linear-gradient(90deg,#dc2626,#2563eb);z-index:999999;transition:width 0.1s linear;pointer-events:none;"></div>
+
 <div class="container-xl mt-4">
   <div class="row g-4">
 
@@ -67,7 +69,7 @@
             <p class="lead text-muted" style="font-size:1.05rem; line-height:1.65; margin-bottom:16px;">{{ $article->excerpt }}</p>
           @endif
 
-          <div class="article-meta">
+          <div class="article-meta d-flex align-items-center flex-wrap gap-2">
             <span class="author">
               <i class="fa fa-user-circle fa-lg text-primary"></i>
               @if($article->user_id)
@@ -76,7 +78,24 @@
                 {{ $article->author->name ?? 'Star News' }}
               @endif
             </span>
+            <span class="d-none d-sm-inline text-muted">&bull;</span>
             <span><i class="fa fa-calendar-alt me-1"></i> {{ $article->published_rwanda_date }} <i class="fa fa-clock ms-2 me-1"></i> {{ $article->published_rwanda_hour }}</span>
+            <span class="ms-sm-auto badge bg-light text-secondary border px-2 py-1" style="font-weight: 500; font-size: 0.8rem;">
+              <i class="fa fa-book-open text-primary me-1"></i> Iminota {{ $article->reading_time }} yo gusoma
+            </span>
+          </div>
+
+          {{-- Font Size Adjuster & Reading Controls --}}
+          <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 py-2 my-3 border-top border-bottom text-muted" style="font-size: 0.82rem;">
+            <div class="d-flex align-items-center gap-1">
+              <span class="me-1 fw-semibold text-secondary"><i class="fa fa-font me-1"></i> Ingano y'inyandiko:</span>
+              <button type="button" class="btn btn-sm btn-outline-secondary py-0 px-2 font-btn" onclick="setFontSize('sm')" title="Ntoya (15px)" id="btn-font-sm" style="font-size: 11px; border-radius: 4px;">A-</button>
+              <button type="button" class="btn btn-sm btn-secondary text-white py-0 px-2 font-btn" onclick="setFontSize('md')" title="Isanzwe (17px)" id="btn-font-md" style="font-size: 13px; border-radius: 4px; font-weight: bold;">A</button>
+              <button type="button" class="btn btn-sm btn-outline-secondary py-0 px-2 font-btn" onclick="setFontSize('lg')" title="Nini (20px)" id="btn-font-lg" style="font-size: 15px; border-radius: 4px;">A+</button>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <span><i class="fa fa-eye me-1 text-primary"></i> {{ number_format($article->views) }} zasomye</span>
+            </div>
           </div>
         </header>
 
@@ -163,13 +182,40 @@
         <!-- Mid-article Ad -->
         <x-ad-space position="mid-article" />
 
-        <div class="d-flex align-items-center gap-3 flex-wrap py-4 border-top border-bottom mb-4">
-          <button id="like-btn" class="btn {{ $userLiked ? 'btn-danger text-white' : 'btn-light' }} shadow-sm" style="border-radius:20px; font-weight:600;" onclick="toggleLike({{ $article->id }})" aria-label="Kunda iyi nkuru">
-            <i class="fa fa-heart {{ $userLiked ? 'text-white' : 'text-secondary' }} me-2" id="like-icon"></i><span id="likes-count">{{ $likesCount }}</span>
-          </button>
-          <div class="ms-auto d-flex gap-2">
-            <button onclick="if(navigator.share){ navigator.share({title: '{{ addslashes($article->title) }}', url: '{{ route('frontend.article', $article->slug) }}'}) } else { prompt('Koporora iyi link:', '{{ route('frontend.article', $article->slug) }}'); }" class="btn btn-primary text-white btn-sm fw-bold shadow-sm" style="border-radius:20px;">
-              <i class="fa fa-share-nodes me-1"></i> Sangiza abandi inkuru
+        {{-- Social Sharing Bar --}}
+        <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 py-3 border-top border-bottom mb-4">
+          <div class="d-flex align-items-center gap-2">
+            <button id="like-btn" class="btn {{ $userLiked ? 'btn-danger text-white' : 'btn-light border' }} shadow-sm px-3 py-2" style="border-radius:24px; font-weight:600;" onclick="toggleLike({{ $article->id }})" aria-label="Kunda iyi nkuru">
+              <i class="fa fa-heart {{ $userLiked ? 'text-white' : 'text-danger' }} me-2" id="like-icon"></i><span id="likes-count">{{ $likesCount }}</span>
+            </button>
+          </div>
+
+          <div class="d-flex align-items-center flex-wrap gap-2">
+            <span class="small text-muted fw-bold d-none d-md-inline me-1"><i class="fa fa-share-alt me-1"></i> Sangiza:</span>
+            
+            {{-- WhatsApp Share --}}
+            <a href="https://api.whatsapp.com/send?text={{ rawurlencode($article->title . "\n" . route('frontend.article', $article->slug)) }}" target="_blank" rel="noopener nofollow" class="btn btn-sm text-white fw-bold d-flex align-items-center gap-1 px-3 py-2 shadow-sm" style="background-color: #25D366; border-radius: 20px; font-size: 13px;" title="Sangiza kuri WhatsApp">
+              <i class="fab fa-whatsapp fs-6"></i> <span class="d-none d-sm-inline">WhatsApp</span>
+            </a>
+
+            {{-- Twitter / X Share --}}
+            <a href="https://twitter.com/intent/tweet?text={{ rawurlencode($article->title) }}&url={{ rawurlencode(route('frontend.article', $article->slug)) }}" target="_blank" rel="noopener nofollow" class="btn btn-sm btn-dark text-white fw-bold d-flex align-items-center gap-1 px-3 py-2 shadow-sm" style="border-radius: 20px; font-size: 13px;" title="Sangiza kuri X">
+              <i class="fab fa-x-twitter"></i> <span class="d-none d-sm-inline">X</span>
+            </a>
+
+            {{-- Facebook Share --}}
+            <a href="https://www.facebook.com/sharer/sharer.php?u={{ rawurlencode(route('frontend.article', $article->slug)) }}" target="_blank" rel="noopener nofollow" class="btn btn-sm text-white fw-bold d-flex align-items-center gap-1 px-3 py-2 shadow-sm" style="background-color: #1877F2; border-radius: 20px; font-size: 13px;" title="Sangiza kuri Facebook">
+              <i class="fab fa-facebook-f"></i> <span class="d-none d-sm-inline">Facebook</span>
+            </a>
+
+            {{-- Copy Link Button with Toast Feedback --}}
+            <button type="button" onclick="copyArticleLink('{{ route('frontend.article', $article->slug) }}')" class="btn btn-sm btn-light border fw-bold d-flex align-items-center gap-1 px-3 py-2 shadow-sm" id="copyLinkBtn" style="border-radius: 20px; font-size: 13px;" title="Koporora Umurongo">
+              <i class="fa fa-link text-secondary" id="copyLinkIcon"></i> <span id="copyLinkText">Koporora</span>
+            </button>
+
+            {{-- Native Mobile Share (if supported) --}}
+            <button type="button" onclick="nativeShare('{{ addslashes($article->title) }}', '{{ route('frontend.article', $article->slug) }}')" class="btn btn-sm btn-outline-primary fw-bold d-inline-flex d-md-none align-items-center gap-1 px-3 py-2 shadow-sm" style="border-radius: 20px; font-size: 13px;" title="Izindi nzira">
+              <i class="fa fa-share-nodes"></i>
             </button>
           </div>
         </div>
@@ -198,7 +244,8 @@
                          alt="{{ $rel->title }}" 
                          loading="lazy"
                          decoding="async"
-                         style="width: 100%; height: 100%; object-fit: cover;">
+                         style="width: 100%; height: 100%; object-fit: cover;"
+                         onerror="this.onerror=null; this.src='{{ asset('images/logo.png') }}';">
                     @if($rel->category)
                     <span class="position-absolute top-0 start-0 m-2 badge text-white" style="background: {{ $rel->category->color }}; font-size: 0.7rem; font-weight: 700;">
                       {{ $rel->category->name }}
@@ -211,6 +258,8 @@
                     </h6>
                     <div class="mt-auto text-muted small d-flex align-items-center gap-2" style="font-size: 0.75rem;">
                       <span><i class="fa fa-calendar-alt me-1"></i>{{ $rel->published_rwanda_time }}</span>
+                      <span>&bull;</span>
+                      <span><i class="fa fa-clock me-1"></i>{{ $rel->reading_time }} min</span>
                     </div>
                   </div>
                 </a>
@@ -777,6 +826,110 @@ function submitComment(e, articleId) {
         alert('Habaye ikibazo mu kohereza igitekerezo.');
     })
     .finally(() => { btn.disabled = false; btn.innerHTML = 'Ohereza'; });
+}
+
+// ==========================================
+// Reading Progress Bar
+// ==========================================
+window.addEventListener('scroll', function() {
+    const article = document.querySelector('article.content-area');
+    if (!article) return;
+    const rect = article.getBoundingClientRect();
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const articleTop = rect.top + scrollTop;
+    const articleHeight = article.offsetHeight;
+    const windowHeight = window.innerHeight;
+    
+    const scrolled = scrollTop - articleTop;
+    const scrollable = articleHeight - windowHeight;
+    let percent = 0;
+    if (scrollable > 0) {
+        percent = Math.min(100, Math.max(0, (scrolled / scrollable) * 100));
+    }
+    const bar = document.getElementById('readingProgressBar');
+    if (bar) bar.style.width = percent + '%';
+}, { passive: true });
+
+// ==========================================
+// Font Size Adjuster Controls
+// ==========================================
+function setFontSize(size) {
+    const body = document.querySelector('.article-body');
+    if (!body) return;
+    
+    document.querySelectorAll('.font-btn').forEach(b => {
+        b.classList.remove('btn-secondary', 'text-white');
+        b.classList.add('btn-outline-secondary');
+    });
+
+    if (size === 'sm') {
+        body.style.fontSize = '15px';
+        body.style.lineHeight = '1.75';
+        const b = document.getElementById('btn-font-sm');
+        if (b) { b.classList.remove('btn-outline-secondary'); b.classList.add('btn-secondary', 'text-white'); }
+    } else if (size === 'lg') {
+        body.style.fontSize = '20px';
+        body.style.lineHeight = '1.95';
+        const b = document.getElementById('btn-font-lg');
+        if (b) { b.classList.remove('btn-outline-secondary'); b.classList.add('btn-secondary', 'text-white'); }
+    } else {
+        body.style.fontSize = '17px';
+        body.style.lineHeight = '1.85';
+        const b = document.getElementById('btn-font-md');
+        if (b) { b.classList.remove('btn-outline-secondary'); b.classList.add('btn-secondary', 'text-white'); }
+        size = 'md';
+    }
+    try {
+        localStorage.setItem('star_article_font_size', size);
+    } catch(e) {}
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    try {
+        const saved = localStorage.getItem('star_article_font_size');
+        if (saved) setFontSize(saved);
+    } catch(e) {}
+});
+
+// ==========================================
+// Copy Link & Native Share
+// ==========================================
+function copyArticleLink(url) {
+    const btn = document.getElementById('copyLinkBtn');
+    const text = document.getElementById('copyLinkText');
+    const icon = document.getElementById('copyLinkIcon');
+    
+    if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(url).then(showSuccess).catch(() => fallbackPrompt(url));
+    } else {
+        fallbackPrompt(url);
+    }
+
+    function showSuccess() {
+        if (text) text.innerText = 'Wakoporowe!';
+        if (icon) icon.className = 'fa fa-check text-success';
+        if (btn) btn.classList.add('btn-success', 'text-white');
+        setTimeout(() => {
+            if (text) text.innerText = 'Koporora';
+            if (icon) icon.className = 'fa fa-link text-secondary';
+            if (btn) btn.classList.remove('btn-success', 'text-white');
+        }, 2500);
+    }
+
+    function fallbackPrompt(link) {
+        prompt('Koporora umurongo w\'iyi nkuru:', link);
+    }
+}
+
+function nativeShare(title, url) {
+    if (navigator.share) {
+        navigator.share({
+            title: title,
+            url: url
+        }).catch(() => {});
+    } else {
+        copyArticleLink(url);
+    }
 }
 </script>
 

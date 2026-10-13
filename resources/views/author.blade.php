@@ -52,11 +52,15 @@
             @foreach($articles as $article)
             <div class="col">
                 <div class="card h-100 border-0 shadow-sm article-card">
-                    @if($article->featured_image)
                     <a href="{{ route('frontend.article', $article->slug) }}">
-                        <img src="{{ str_starts_with($article->featured_image, 'http') ? $article->featured_image : asset('storage/' . $article->featured_image) }}" class="card-img-top object-fit-cover" alt="{{ $article->title }}" style="height: 260px;">
+                        <img src="{{ $article->featured_image ? (str_starts_with($article->featured_image, 'http') ? $article->featured_image : asset('storage/' . $article->featured_image)) : asset('images/logo.png') }}" 
+                             class="card-img-top object-fit-cover" 
+                             alt="{{ $article->title }}" 
+                             loading="lazy"
+                             decoding="async"
+                             style="height: 260px;"
+                             onerror="this.onerror=null; this.src='{{ asset('images/logo.png') }}';">
                     </a>
-                    @endif
                     <div class="card-body p-4 d-flex flex-column">
                         <div class="mb-2">
                             <a href="{{ route('frontend.category', $article->category->slug) }}" class="badge bg-primary-subtle text-primary text-decoration-none px-2 py-1">{{ $article->category->name }}</a>
@@ -68,6 +72,7 @@
                         
                         <div class="mt-auto d-flex align-items-center justify-content-between text-muted" style="font-size: 0.85rem;">
                             <span><i class="fa fa-calendar-alt"></i> {{ $article->published_rwanda_time }}</span>
+                            <span><i class="fa fa-clock"></i> {{ $article->reading_time }} min</span>
                             <span><i class="fa fa-eye"></i> {{ number_format($article->views) }}</span>
                         </div>
                     </div>
