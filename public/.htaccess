@@ -3,7 +3,7 @@
 </IfModule>
 
 # ==============================================================================
-# 1. SECURITY HEADERS
+# 1. SECURITY HEADERS & DEFENSE-IN-DEPTH
 # ==============================================================================
 <IfModule mod_headers.c>
     Header set X-Content-Type-Options "nosniff"
@@ -11,7 +11,22 @@
     Header set X-XSS-Protection "1; mode=block"
     Header set Referrer-Policy "strict-origin-when-cross-origin"
     Header set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+    Header set Content-Security-Policy "default-src 'self' https: data: blob: 'unsafe-inline' 'unsafe-eval'; img-src 'self' https: data: blob:; font-src 'self' https: data:; frame-src 'self' https:; connect-src 'self' https:; upgrade-insecure-requests"
 </IfModule>
+
+# Block hidden files and dotfiles (.env, .git, etc.)
+<FilesMatch "^\.">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Block execution of arbitrary scripts inside storage
+<FilesMatch "\.(php|phtml|phar|pl|py|cgi|asp|sh)$">
+    <If "%{REQUEST_URI} =~ m#^/storage/#">
+        Order allow,deny
+        Deny from all
+    </If>
+</FilesMatch>
 
 # ==============================================================================
 # 2. GZIP / DEFLATE COMPRESSION

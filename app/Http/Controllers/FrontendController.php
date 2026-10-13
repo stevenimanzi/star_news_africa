@@ -242,7 +242,7 @@ class FrontendController extends Controller
 
     public function search(Request $request)
     {
-        $query = trim($request->get('q', ''));
+        $query = mb_substr(strip_tags(trim($request->get('q', ''))), 0, 100);
 
         if (empty($query)) {
             $articles = Article::whereRaw('1 = 0')->paginate(12);
@@ -272,7 +272,7 @@ class FrontendController extends Controller
 
     public function ajaxSearch(Request $request)
     {
-        $query = trim($request->get('q', ''));
+        $query = mb_substr(strip_tags(trim($request->get('q', ''))), 0, 100);
 
         if (mb_strlen($query) < 2) {
             return response()->json([

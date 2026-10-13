@@ -16,12 +16,12 @@ Route::get('/category/{slug}', [FrontendController::class, 'category'])->name('f
 Route::get('/article/{slug}', [FrontendController::class, 'article'])->name('frontend.article');
 Route::get('/author/{id}', [FrontendController::class, 'author'])->name('frontend.author');
 
-// Global site search
-Route::get('/search', [FrontendController::class, 'search'])->name('frontend.search');
-Route::get('/search/ajax', [FrontendController::class, 'ajaxSearch'])->name('frontend.search.ajax');
+// Global site search (Rate limited against scraping/DDoS)
+Route::get('/search', [FrontendController::class, 'search'])->middleware('throttle:60,1')->name('frontend.search');
+Route::get('/search/ajax', [FrontendController::class, 'ajaxSearch'])->middleware('throttle:60,1')->name('frontend.search.ajax');
 
 // Real-time live currency rates
-Route::get('/api/currency-rates', [FrontendController::class, 'currencyRates'])->name('frontend.currency-rates');
+Route::get('/api/currency-rates', [FrontendController::class, 'currencyRates'])->middleware('throttle:60,1')->name('frontend.currency-rates');
 
 // Interactions
 Route::post('/subscribe', [\App\Http\Controllers\NewsletterController::class, 'store'])->middleware('throttle:5,1')->name('frontend.subscribe');
@@ -113,12 +113,15 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     });
 });
 
-// Direct public storage fallback route for images, videos & media
+// Direct public storage fallback route for images, videos & media (Secured against directory traversal)
 Route::get('/storage/{path}', function ($path) {
-    $filePath = storage_path('app/public/' . $path);
-    if (!file_exists($filePath)) {
+    $basePath = realpath(storage_path('app/public'));
+    $filePath = realpath(storage_path('app/public/' . $path));
+
+    if (!$basePath || !$filePath || !str_starts_with($filePath, $basePath . DIRECTORY_SEPARATOR) || !file_exists($filePath) || is_dir($filePath)) {
         abort(404);
     }
+
     return response()->file($filePath, [
         'Cache-Control' => 'public, max-age=31536000',
     ]);

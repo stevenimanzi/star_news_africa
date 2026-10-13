@@ -69,8 +69,8 @@ class ArticleController extends Controller
             'content' => 'required',
             'seo_keywords' => 'nullable|string|max:500',
             'category_id' => 'required|exists:categories,id',
-            'image' => 'nullable|image|max:20480',
-            'gallery_images.*' => 'nullable|image|max:20480',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,webp,gif,svg|max:20480',
+            'gallery_images.*' => 'nullable|image|mimes:jpeg,png,jpg,webp,gif,svg|max:20480',
             'gallery_captions' => 'nullable|array',
             'existing_gallery_captions' => 'nullable|array',
         ]);
@@ -152,8 +152,8 @@ class ArticleController extends Controller
             'content' => 'required',
             'seo_keywords' => 'nullable|string|max:500',
             'category_id' => 'required|exists:categories,id',
-            'image' => 'nullable|image|max:20480',
-            'gallery_images.*' => 'nullable|image|max:20480',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,webp,gif,svg|max:20480',
+            'gallery_images.*' => 'nullable|image|mimes:jpeg,png,jpg,webp,gif,svg|max:20480',
             'gallery_captions' => 'nullable|array',
             'existing_gallery_captions' => 'nullable|array',
         ]);
@@ -281,7 +281,7 @@ class ArticleController extends Controller
     public function uploadEditorImage(Request $request)
     {
         $request->validate([
-            'file' => 'required|image|max:10240',
+            'file' => 'required|image|mimes:jpeg,png,jpg,webp,gif,svg|max:10240',
         ]);
 
         $path = $request->file('file')->store('articles/editor', 'public');
