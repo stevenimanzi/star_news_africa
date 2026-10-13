@@ -71,6 +71,8 @@ class ArticleController extends Controller
             'category_id' => 'required|exists:categories,id',
             'image' => 'nullable|image|max:20480',
             'gallery_images.*' => 'nullable|image|max:20480',
+            'gallery_captions' => 'nullable|array',
+            'existing_gallery_captions' => 'nullable|array',
         ]);
 
         $user = auth()->user();
@@ -152,6 +154,8 @@ class ArticleController extends Controller
             'category_id' => 'required|exists:categories,id',
             'image' => 'nullable|image|max:20480',
             'gallery_images.*' => 'nullable|image|max:20480',
+            'gallery_captions' => 'nullable|array',
+            'existing_gallery_captions' => 'nullable|array',
         ]);
 
         $data = $request->except(['image', 'is_published', 'gallery_images', 'remove_images']);

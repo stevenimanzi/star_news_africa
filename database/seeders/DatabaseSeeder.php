@@ -39,6 +39,10 @@ class DatabaseSeeder extends Seeder
             ['slug'=>'imibereho','name'=>'Imibereho','icon'=>'fa-people-group','color'=>'#14b8a6'],
             ['slug'=>'umuco-n-amateka','name'=>"Umuco n'Amateka",'icon'=>'fa-scroll','color'=>'#a855f7'],
             ['slug'=>'ubutabera','name'=>'Ubutabera','icon'=>'fa-gavel','color'=>'#64748b'],
+            ['slug'=>'ubucuruzi','name'=>'Ubucuruzi','icon'=>'fa-briefcase','color'=>'#10b981'],
+            ['slug'=>'utuntu-ntundi','name'=>"Utuntu n'tundi",'icon'=>'fa-fire','color'=>'#f59e0b'],
+            ['slug'=>'ubworozi','name'=>'Ubworozi','icon'=>'fa-paw','color'=>'#84cc16'],
+            ['slug'=>'iyobokamana','name'=>'Iyobokamana','icon'=>'fa-place-of-worship','color'=>'#6366f1'],
         ];
 
         foreach ($categories as $i => $catData) {

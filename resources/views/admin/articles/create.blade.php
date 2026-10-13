@@ -434,16 +434,27 @@
         Array.from(galleryFiles.files).forEach((file, index) => {
             const reader = new FileReader();
             reader.onload = function (e) {
+                const thumbWrapper = document.createElement('div');
+                thumbWrapper.style.width = '120px';
                 const thumb = document.createElement('div');
-                thumb.className = 'rounded-3 border bg-light shadow-sm position-relative';
-                thumb.style.cssText = 'width: 76px; height: 76px; overflow: hidden;';
+                thumb.className = 'rounded-3 border bg-light shadow-sm position-relative w-100';
+                thumb.style.cssText = 'height: 80px; overflow: hidden;';
                 thumb.innerHTML = `
                     <img src="${e.target.result}" style="width:100%; height:100%; object-fit: cover;">
                     <button type="button" onclick="removeGalleryImage(${index})" class="btn btn-sm btn-danger position-absolute top-0 end-0 p-0 d-flex align-items-center justify-content-center" style="width: 20px; height: 20px; border-radius: 0 0 0 4px; font-size: 10px;">
                         <i class="fa fa-times"></i>
                     </button>
                 `;
-                container.appendChild(thumb);
+                const captionInput = document.createElement('input');
+                captionInput.type = 'text';
+                captionInput.name = 'gallery_captions[]';
+                captionInput.className = 'form-control form-control-sm mt-1';
+                captionInput.style.cssText = 'font-size:11px; padding:2px 5px;';
+                captionInput.placeholder = 'Caption...';
+                
+                thumbWrapper.appendChild(thumb);
+                thumbWrapper.appendChild(captionInput);
+                container.appendChild(thumbWrapper);
             };
             reader.readAsDataURL(file);
         });

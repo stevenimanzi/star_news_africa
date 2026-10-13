@@ -137,17 +137,41 @@ class FrontendController extends Controller
             'content' => 'required|string|max:1000'
         ]);
 
+        $cleanContent = trim(strip_tags($request->content));
+        if (mb_strlen($cleanContent) < 2) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Igitekerezo ntigishobora kuba kirimo ubusa.'
+            ], 422);
+        }
+
+        // Spam link protection: comments containing URLs must be reviewed by moderators first
+        $hasLinks = (bool) preg_match('/(https?:\/\/|www\.|\b[a-z0-9.-]+\.(com|org|net|ru|cn|biz|xyz|info)\b)/i', $cleanContent);
+        $isApproved = !$hasLinks;
+
         $comment = \App\Models\Comment::create([
             'article_id' => $id,
             'user_id'    => $user->id,
             'guest_name' => $user->name,
             'guest_email'=> $user->email,
-            'content'    => $request->content,
-            'is_approved'=> true
+            'content'    => $cleanContent,
+            'is_approved'=> $isApproved
         ]);
+
+        $approvedCount = \App\Models\Comment::where('article_id', $id)->where('is_approved', true)->count();
+
+        if (!$isApproved) {
+            return response()->json([
+                'success' => true,
+                'pending' => true,
+                'message' => 'Murakoze! Igitekerezo cyawe cyakiriwe. Kubera ko kirimo umurongo w\'urubuga (link), kizabanza gusuzumwa n\'abanditsi mbere yo kujya ahagaragara.',
+                'count'   => $approvedCount
+            ]);
+        }
 
         return response()->json([
             'success' => true,
+            'pending' => false,
             'comment' => [
                 'id'         => $comment->id,
                 'guest_name' => $comment->guest_name,
@@ -155,7 +179,7 @@ class FrontendController extends Controller
                 'content'    => nl2br(e($comment->content)),
                 'initial'    => mb_strtoupper(mb_substr($comment->guest_name, 0, 1, 'UTF-8'))
             ],
-            'count' => \App\Models\Comment::where('article_id', $id)->where('is_approved', true)->count()
+            'count'   => $approvedCount
         ]);
     }
 

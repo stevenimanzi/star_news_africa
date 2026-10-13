@@ -24,16 +24,16 @@ Route::get('/search/ajax', [FrontendController::class, 'ajaxSearch'])->name('fro
 Route::get('/api/currency-rates', [FrontendController::class, 'currencyRates'])->name('frontend.currency-rates');
 
 // Interactions
-Route::post('/subscribe', [\App\Http\Controllers\NewsletterController::class, 'store'])->name('frontend.subscribe');
+Route::post('/subscribe', [\App\Http\Controllers\NewsletterController::class, 'store'])->middleware('throttle:5,1')->name('frontend.subscribe');
 Route::middleware('auth')->group(function () {
-    Route::post('/article/{id}/like', [FrontendController::class, 'like'])->name('frontend.like');
-    Route::post('/article/{id}/comment', [FrontendController::class, 'comment'])->name('frontend.comment');
+    Route::post('/article/{id}/like', [FrontendController::class, 'like'])->middleware('throttle:30,1')->name('frontend.like');
+    Route::post('/article/{id}/comment', [FrontendController::class, 'comment'])->middleware('throttle:6,1')->name('frontend.comment');
 });
 
 // Reader auth (AJAX)
 use App\Http\Controllers\ReaderAuthController;
-Route::post('/reader/register', [ReaderAuthController::class, 'register'])->name('reader.register');
-Route::post('/reader/login', [ReaderAuthController::class, 'login'])->name('reader.login');
+Route::post('/reader/register', [ReaderAuthController::class, 'register'])->middleware('throttle:5,1')->name('reader.register');
+Route::post('/reader/login', [ReaderAuthController::class, 'login'])->middleware('throttle:5,1')->name('reader.login');
 Route::post('/reader/logout', [ReaderAuthController::class, 'logout'])->name('reader.logout');
 
 Route::middleware('auth')->group(function () {
@@ -52,7 +52,7 @@ Route::view('/terms', 'pages.terms')->name('frontend.terms');
 
 // Advertise Page
 Route::get('/advertise', [FrontendController::class, 'advertise'])->name('frontend.advertise');
-Route::post('/advertise', [FrontendController::class, 'submitAdRequest'])->name('frontend.advertise.submit');
+Route::post('/advertise', [FrontendController::class, 'submitAdRequest'])->middleware('throttle:5,1')->name('frontend.advertise.submit');
 
 Route::get('/locale/{lang}', function ($lang) {
     if (in_array($lang, ['en', 'fr', 'sw'])) {
@@ -65,7 +65,7 @@ use App\Http\Controllers\AuthController;
 
 // Auth routes
 Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
-Route::post('/login', [AuthController::class, 'login'])->name('login.submit');
+Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1')->name('login.submit');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 use App\Http\Controllers\AdminController;

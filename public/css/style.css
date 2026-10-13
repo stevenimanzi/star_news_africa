@@ -1019,6 +1019,14 @@ img {
 }
 .article-featured-image img {
     width: 100%;
+    aspect-ratio: 16 / 9;
+    max-height: 480px;
+    object-fit: cover;
+}
+.article-gallery #articleImageCarousel .carousel-inner,
+.article-gallery #articleImageCarousel .carousel-item,
+.article-gallery #articleImageCarousel .carousel-item img {
+    aspect-ratio: 16 / 9;
     max-height: 480px;
     object-fit: cover;
 }
@@ -1829,5 +1837,146 @@ font {
     }
     .top-bar-logo-img {
         height: 40px !important;
+    }
+}
+
+
+/* Mobile Navigation: Logo on left, Hamburger on right, ALWAYS on same line */
+@media (max-width: 991.98px) {
+    #primary-nav {
+        padding: 6px 0 !important;
+    }
+    #primary-nav .container-xl {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+    }
+    #primary-nav .nav-brand {
+        display: flex !important;
+        align-items: center !important;
+        max-width: 220px !important;
+        opacity: 1 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        flex-shrink: 0 !important;
+    }
+    #primary-nav .nav-brand-img {
+        height: 42px !important;
+        max-height: 42px !important;
+        width: auto !important;
+        max-width: 180px !important;
+        object-fit: contain !important;
+        margin-left: 0 !important;
+    }
+    #primary-nav .navbar-toggler {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        margin-left: auto !important;
+        margin-right: 0 !important;
+        margin-top: 0 !important;
+        margin-bottom: 0 !important;
+        padding: 6px 12px !important;
+        border: 1px solid rgba(255, 255, 255, 0.4) !important;
+        border-radius: 6px !important;
+        background: rgba(255, 255, 255, 0.1) !important;
+        flex-shrink: 0 !important;
+    }
+    #primary-nav .navbar-toggler:focus {
+        box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.35) !important;
+    }
+    #primary-nav .navbar-collapse {
+        flex-basis: 100% !important;
+        width: 100% !important;
+        margin-top: 8px !important;
+    }
+}
+
+
+/* Multi-image carousel in article content and gallery */
+.article-content-carousel .carousel-inner,
+.article-content-carousel .carousel-item,
+.article-content-carousel .carousel-item img {
+    aspect-ratio: 16 / 9;
+    max-height: 480px;
+    object-fit: cover;
+}
+.article-content-carousel .carousel-control-prev,
+.article-content-carousel .carousel-control-next,
+.article-gallery #articleImageCarousel .carousel-control-prev,
+.article-gallery #articleImageCarousel .carousel-control-next {
+    width: 14%;
+    opacity: 0.9;
+    transition: opacity 0.2s ease;
+}
+.article-content-carousel .carousel-control-prev:hover,
+.article-content-carousel .carousel-control-next:hover,
+.article-gallery #articleImageCarousel .carousel-control-prev:hover,
+.article-gallery #articleImageCarousel .carousel-control-next:hover {
+    opacity: 1;
+}
+
+
+/* Mobile layout: reduced margin space, full-card images and captions */
+@media (max-width: 768px) {
+    .content-area {
+        padding: 16px 12px !important;
+        border-radius: 10px !important;
+    }
+    .main-content .container-xl,
+    main .container-xl {
+        padding-left: 14px !important;
+        padding-right: 14px !important;
+    }
+    .article-header {
+        margin-bottom: 16px !important;
+    }
+    .article-featured-image {
+        margin-bottom: 18px !important;
+        border-radius: 8px !important;
+    }
+    .article-content-carousel,
+    .article-gallery-carousel,
+    .article-gallery {
+        margin-top: 14px !important;
+        margin-bottom: 16px !important;
+    }
+    .article-content-carousel .carousel-inner,
+    .article-gallery-carousel .carousel-inner,
+    .article-gallery .carousel-inner {
+        border-radius: 8px !important;
+    }
+    .article-body img {
+        margin: 10px 0 !important;
+        border-radius: 8px !important;
+    }
+}
+
+.carousel-caption-overlay {
+    transition: opacity 0.3s ease;
+}
+.article-body figure {
+    margin: 16px 0;
+    text-align: center;
+}
+.article-body figure figcaption,
+.article-body .image-caption {
+    font-size: 0.85rem;
+    color: #64748b;
+    margin-top: 6px;
+    text-align: center;
+    font-style: italic;
+}
+
+@media (max-width: 768px) {
+    .container-xl {
+        padding-left: 16px !important;
+        padding-right: 16px !important;
+    }
+    .editorial-content {
+        padding-left: 2px !important;
+        padding-right: 2px !important;
     }
 }

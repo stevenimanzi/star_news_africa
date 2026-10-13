@@ -732,31 +732,46 @@ function submitComment(e, articleId) {
         headers: { 'X-CSRF-TOKEN': CSRF, 'Accept': 'application/json', 'Content-Type': 'application/json' },
         body: JSON.stringify({ content })
     })
-    .then(r => r.json())
-    .then(data => {
+    .then(async r => {
+        const data = await r.json().catch(() => ({}));
+        if (!r.ok) {
+            if (r.status === 429) {
+                alert('Watanze ibitekerezo byinshi vuba. Tegereza gato mbere yo kongera.');
+            } else {
+                alert(data.message || 'Habaye ikibazo, ongera ugerageze.');
+            }
+            return;
+        }
         if (data.success) {
-            document.getElementById('comments-count').innerText = data.count;
-            document.getElementById('no-comments-msg')?.remove();
-            const container = document.getElementById('comments-container');
-            const html = `
-              <div class="d-flex gap-3 mb-4 comment-item" style="animation:slideIn 0.3s ease-out;">
-                <div class="flex-shrink-0">
-                  <div class="rounded-circle shadow-sm" style="width:40px;height:40px;background:linear-gradient(135deg,#1a56db,#1e3a5f);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;">${data.comment.guest_name.charAt(0).toUpperCase()}</div>
-                </div>
-                <div class="flex-grow-1">
-                  <div class="d-flex align-items-center mb-1">
-                    <span class="fw-bold text-dark me-2" style="font-size:14px;">${data.comment.guest_name}</span>
-                    <span class="text-muted" style="font-size:12px;">Ubu ubu</span>
-                  </div>
-                  <p class="mb-0 text-dark" style="font-size:14.5px;line-height:1.6;">${data.comment.content.replace(/\n/g,'<br>')}</p>
-                </div>
-              </div>`;
-            container.insertAdjacentHTML('afterbegin', html);
+            if (data.pending) {
+                alert(data.message);
+            } else if (data.comment) {
+                document.getElementById('comments-count').innerText = data.count;
+                document.getElementById('no-comments-msg')?.remove();
+                const container = document.getElementById('comments-container');
+                const html = `
+                  <div class="d-flex gap-3 mb-4 comment-item" style="animation:slideIn 0.3s ease-out;">
+                    <div class="flex-shrink-0">
+                      <div class="rounded-circle shadow-sm" style="width:40px;height:40px;background:linear-gradient(135deg,#1a56db,#1e3a5f);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;">${data.comment.guest_name.charAt(0).toUpperCase()}</div>
+                    </div>
+                    <div class="flex-grow-1">
+                      <div class="d-flex align-items-center mb-1">
+                        <span class="fw-bold text-dark me-2" style="font-size:14px;">${data.comment.guest_name}</span>
+                        <span class="text-muted" style="font-size:12px;">Ubu ubu</span>
+                      </div>
+                      <p class="mb-0 text-dark" style="font-size:14.5px;line-height:1.6;">${data.comment.content.replace(/\n/g,'<br>')}</p>
+                    </div>
+                  </div>`;
+                container.insertAdjacentHTML('afterbegin', html);
+            }
             document.getElementById('comment_content').value = '';
             document.getElementById('comment_content').style.height = 'auto';
             document.getElementById('comment-actions').classList.add('d-none');
             document.getElementById('comment-actions').classList.remove('d-flex');
         }
+    })
+    .catch(err => {
+        alert('Habaye ikibazo mu kohereza igitekerezo.');
     })
     .finally(() => { btn.disabled = false; btn.innerHTML = 'Ohereza'; });
 }

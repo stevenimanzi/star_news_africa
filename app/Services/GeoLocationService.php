@@ -10,53 +10,114 @@ use Illuminate\Support\Facades\Log;
 class GeoLocationService
 {
     /**
+     * Map of common ISO 3166-1 alpha-2 country codes to English country names.
+     */
+    protected static array $countryNames = [
+        'RW' => 'Rwanda',
+        'UG' => 'Uganda',
+        'KE' => 'Kenya',
+        'TZ' => 'Tanzania',
+        'BI' => 'Burundi',
+        'CD' => 'DR Congo',
+        'SS' => 'South Sudan',
+        'ET' => 'Ethiopia',
+        'SO' => 'Somalia',
+        'NG' => 'Nigeria',
+        'GH' => 'Ghana',
+        'ZA' => 'South Africa',
+        'EG' => 'Egypt',
+        'MA' => 'Morocco',
+        'US' => 'United States',
+        'GB' => 'United Kingdom',
+        'CA' => 'Canada',
+        'FR' => 'France',
+        'BE' => 'Belgium',
+        'DE' => 'Germany',
+        'NL' => 'Netherlands',
+        'SE' => 'Sweden',
+        'NO' => 'Norway',
+        'CH' => 'Switzerland',
+        'IT' => 'Italy',
+        'ES' => 'Spain',
+        'CN' => 'China',
+        'IN' => 'India',
+        'AE' => 'United Arab Emirates',
+        'SA' => 'Saudi Arabia',
+        'AU' => 'Australia',
+        'JP' => 'Japan',
+    ];
+
+    /**
      * Resolve geolocation data for an incoming HTTP request.
+     * Zero-latency when CF-IPCountry or server GeoIP headers are present.
      */
     public static function resolve(Request $request): array
     {
-        $ip = $request->ip();
+        $ip = $request->ip() ?? '127.0.0.1';
 
-        // Check for Cloudflare country header if available
-        $cfCountry = $request->header('CF-IPCountry');
+        // Check for Cloudflare or reverse proxy country headers first (zero HTTP latency)
+        $cfCountry = $request->header('CF-IPCountry')
+            ?: $request->server('HTTP_CF_IPCOUNTRY')
+            ?: $request->server('GEOIP_COUNTRY_CODE')
+            ?: $request->header('X-Country-Code');
+
+        if (!empty($cfCountry) && strlen($cfCountry) === 2 && strtoupper($cfCountry) !== 'XX') {
+            $code = strtoupper($cfCountry);
+            $country = self::$countryNames[$code] ?? $code;
+            return [
+                'country'      => $country,
+                'country_code' => $code,
+                'city'         => $code === 'RW' ? 'Kigali' : 'Unknown',
+                'region'       => $code === 'RW' ? 'Kigali' : '',
+                'ip'           => $ip,
+            ];
+        }
 
         $isLocal = in_array($ip, ['127.0.0.1', '::1', 'localhost'])
             || str_starts_with($ip, '192.168.')
             || str_starts_with($ip, '10.')
             || preg_match('/^172\.(1[6-9]|2[0-9]|3[0-1])\./', $ip);
 
-        $cacheKey = 'geoip_' . md5($ip . ($isLocal ? '_local_host' : ''));
+        if ($isLocal) {
+            return [
+                'country'      => 'Rwanda',
+                'country_code' => 'RW',
+                'city'         => 'Kigali',
+                'region'       => 'Kigali',
+                'ip'           => $ip,
+            ];
+        }
 
-        return Cache::remember($cacheKey, now()->addDays(7), function () use ($ip, $isLocal, $cfCountry) {
+        $cacheKey = 'geoip_' . md5($ip);
+
+        return Cache::remember($cacheKey, now()->addDays(7), function () use ($ip) {
             try {
-                // When running locally, querying ip-api.com without IP returns the developer's real external IP & location!
-                $endpoint = $isLocal ? 'http://ip-api.com/json/' : "http://ip-api.com/json/{$ip}";
-
-                $response = Http::timeout(3)->get($endpoint);
+                // Short 1s timeout to never hang background workers
+                $response = Http::timeout(1)->get("http://ip-api.com/json/{$ip}");
 
                 if ($response->successful()) {
                     $data = $response->json();
                     if (($data['status'] ?? '') === 'success') {
                         return [
-                            'country' => $data['country'] ?? 'Rwanda',
+                            'country'      => $data['country'] ?? 'Rwanda',
                             'country_code' => strtoupper($data['countryCode'] ?? 'RW'),
-                            'city' => $data['city'] ?? 'Kigali',
-                            'region' => $data['regionName'] ?? '',
-                            'ip' => $data['query'] ?? $ip,
+                            'city'         => $data['city'] ?? 'Kigali',
+                            'region'       => $data['regionName'] ?? '',
+                            'ip'           => $data['query'] ?? $ip,
                         ];
                     }
                 }
             } catch (\Throwable $e) {
-                Log::warning('GeoLocationService lookup failed: ' . $e->getMessage());
+                // Ignore timeout / DNS errors silently to keep server fast
             }
 
-            // Fallback
-            $code = $cfCountry ? strtoupper($cfCountry) : ($isLocal ? 'RW' : 'UN');
+            // Safe fallback
             return [
-                'country' => $isLocal ? 'Rwanda' : ($code !== 'UN' ? $code : 'Unknown'),
-                'country_code' => $code,
-                'city' => $isLocal ? 'Kigali' : 'Unknown',
-                'region' => $isLocal ? 'Kigali' : '',
-                'ip' => $ip,
+                'country'      => 'Rwanda',
+                'country_code' => 'RW',
+                'city'         => 'Kigali',
+                'region'       => 'Kigali',
+                'ip'           => $ip,
             ];
         });
     }

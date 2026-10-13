@@ -13,18 +13,24 @@ use Illuminate\Support\Facades\Cache;
 class TrackVisitor
 {
     /**
-     * Handle an incoming request and track real visitor analytics.
+     * Handle an incoming request.
+     * The response is generated and returned immediately without blocking on tracking.
      */
     public function handle(Request $request, Closure $next): Response
     {
-        $response = $next($request);
+        return $next($request);
+    }
 
+    /**
+     * Terminable middleware callback.
+     * Executed AFTER the HTTP response has been flushed to the visitor's browser.
+     */
+    public function terminate(Request $request, Response $response): void
+    {
         // Track only successful GET requests to user-facing pages
         if ($request->isMethod('GET') && $response->getStatusCode() < 400) {
             $this->track($request);
         }
-
-        return $response;
     }
 
     protected function track(Request $request): void
@@ -38,12 +44,12 @@ class TrackVisitor
             || $request->is('up')
             || $request->is('search/ajax*')
             || $request->is('dashboard/realtime*')
-            || preg_match('/\.(ico|png|jpg|jpeg|svg|css|js|map|woff|woff2|ttf)$/i', $path)
+            || preg_match('/\.(ico|png|jpg|jpeg|svg|css|js|map|woff|woff2|ttf|webp)$/i', $path)
         ) {
             return;
         }
 
-        $ip = $request->ip();
+        $ip = $request->ip() ?? '127.0.0.1';
         $url = $request->fullUrl();
 
         // Throttle rapid reloads (within 30 seconds for identical IP and URL)
@@ -69,28 +75,40 @@ class TrackVisitor
             $articleId = null;
             if ($request->routeIs('frontend.article') || str_starts_with($path, 'article/')) {
                 $slug = $request->route('slug') ?? basename($path);
-                $article = Article::where('slug', $slug)->first();
-                if ($article) {
-                    $articleId = $article->id;
-                    // Increment real view on the article
-                    $article->increment('views');
+                if ($slug instanceof Article) {
+                    $articleId = $slug->id;
+                } else {
+                    $article = Article::where('slug', $slug)->first(['id']);
+                    $articleId = $article?->id;
+                }
+
+                if ($articleId) {
+                    // Atomically increment views on the article
+                    Article::where('id', $articleId)->increment('views');
                 }
             }
 
+            $sessionId = null;
+            try {
+                if ($request->hasSession()) {
+                    $sessionId = $request->session()->getId();
+                }
+            } catch (\Throwable $e) {}
+
             VisitorLog::create([
-                'ip_address' => $ip,
-                'session_id' => $request->session()->getId() ?? null,
-                'country' => $geo['country'] ?? 'Rwanda',
+                'ip_address'   => $ip,
+                'session_id'   => $sessionId,
+                'country'      => $geo['country'] ?? 'Rwanda',
                 'country_code' => $geo['country_code'] ?? 'RW',
-                'city' => $geo['city'] ?? 'Kigali',
-                'region' => $geo['region'] ?? '',
-                'url' => substr($url, 0, 500),
-                'route_name' => $request->route()?->getName(),
-                'article_id' => $articleId,
-                'user_id' => auth()->id() ?? null,
-                'device' => $device,
-                'user_agent' => substr($userAgent, 0, 1000),
-                'referer' => substr($request->headers->get('referer', ''), 0, 500) ?: null,
+                'city'         => $geo['city'] ?? 'Kigali',
+                'region'       => $geo['region'] ?? '',
+                'url'          => substr($url, 0, 500),
+                'route_name'   => $request->route()?->getName(),
+                'article_id'   => $articleId,
+                'user_id'      => auth()->id() ?? null,
+                'device'       => $device,
+                'user_agent'   => substr($userAgent, 0, 1000),
+                'referer'      => substr($request->headers->get('referer', ''), 0, 500) ?: null,
             ]);
         } catch (\Throwable $e) {
             // Never break user browsing if tracking throws an error

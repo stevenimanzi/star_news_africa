@@ -3,7 +3,7 @@
         <div class="row justify-content-center">
             <div class="col-lg-7 text-center">
                 <div class="mb-4">
-                    <span class="badge bg-primary-subtle text-primary mb-3 px-3 py-2 rounded-pill" style="letter-spacing: 1px; font-weight: 600;">MENYA AMAKURU</span>
+                    <div class="text-uppercase fw-bold text-primary mb-2" style="letter-spacing: 1.5px; font-size: 0.85rem;">MENYA AMAKURU</div>
                     <h3 class="fw-bold mb-3" style="font-family: serif; font-size: 2.2rem;">Iyandikishe ku Makuru Buri Munsi</h3>
                     <p class="text-muted" style="font-size: 1.1rem;">Habwa inkuru z'ingenzi za Afurika buri gitondo kuri imeyili yawe. Nta spam, na rimwe.</p>
                 </div>
