@@ -82,18 +82,6 @@
             <span><i class="fa fa-calendar-alt me-1"></i> {{ $article->published_rwanda_date }} <i class="fa fa-clock ms-2 me-1"></i> {{ $article->published_rwanda_hour }}</span>
           </div>
 
-          {{-- Font Size Adjuster & Reading Controls --}}
-          <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 py-2 my-3 border-top border-bottom text-muted" style="font-size: 0.82rem;">
-            <div class="d-flex align-items-center gap-1">
-              <span class="me-1 fw-semibold text-secondary"><i class="fa fa-font me-1"></i> Ingano y'inyandiko:</span>
-              <button type="button" class="btn btn-sm btn-outline-secondary py-0 px-2 font-btn" onclick="setFontSize('sm')" title="Ntoya (15px)" id="btn-font-sm" style="font-size: 11px; border-radius: 4px;">A-</button>
-              <button type="button" class="btn btn-sm btn-secondary text-white py-0 px-2 font-btn" onclick="setFontSize('md')" title="Isanzwe (17px)" id="btn-font-md" style="font-size: 13px; border-radius: 4px; font-weight: bold;">A</button>
-              <button type="button" class="btn btn-sm btn-outline-secondary py-0 px-2 font-btn" onclick="setFontSize('lg')" title="Nini (20px)" id="btn-font-lg" style="font-size: 15px; border-radius: 4px;">A+</button>
-            </div>
-            <div class="d-flex align-items-center gap-2">
-              <span><i class="fa fa-eye me-1 text-primary"></i> {{ number_format($article->views) }} zasomye</span>
-            </div>
-          </div>
 
           {{-- Native Audio News Reader Bar (Umva iyi nkuru) --}}
           <div class="audio-reader-box rounded-3 p-3 my-3 shadow-sm border d-flex flex-column flex-sm-row align-items-start align-items-sm-center justify-content-between gap-3" style="background: linear-gradient(135deg, #f8fafc 0%, #edf2f7 100%);">
@@ -231,8 +219,8 @@
             </a>
 
             {{-- Copy Link Button with Toast Feedback --}}
-            <button type="button" onclick="copyArticleLink('{{ route('frontend.article', $article->slug) }}')" class="btn btn-sm btn-light border fw-bold d-flex align-items-center gap-1 px-3 py-2 shadow-sm" id="copyLinkBtn" style="border-radius: 20px; font-size: 13px;" title="Koporora Umurongo">
-              <i class="fa fa-link text-secondary" id="copyLinkIcon"></i> <span id="copyLinkText">Koporora</span>
+            <button type="button" onclick="copyArticleLink('{{ route('frontend.article', $article->slug) }}')" class="btn btn-sm btn-light border fw-bold d-flex align-items-center gap-1 px-3 py-2 shadow-sm" id="copyLinkBtn" style="border-radius: 20px; font-size: 13px;" title="Copy Link">
+              <i class="fa fa-link text-secondary" id="copyLinkIcon"></i> <span id="copyLinkText">Copy</span>
             </button>
 
             {{-- Native Mobile Share (if supported) --}}
@@ -926,18 +914,18 @@ function copyArticleLink(url) {
     }
 
     function showSuccess() {
-        if (text) text.innerText = 'Wakoporowe!';
+        if (text) text.innerText = 'Copied!';
         if (icon) icon.className = 'fa fa-check text-success';
         if (btn) btn.classList.add('btn-success', 'text-white');
         setTimeout(() => {
-            if (text) text.innerText = 'Koporora';
+            if (text) text.innerText = 'Copy';
             if (icon) icon.className = 'fa fa-link text-secondary';
             if (btn) btn.classList.remove('btn-success', 'text-white');
         }, 2500);
     }
 
     function fallbackPrompt(link) {
-        prompt('Koporora umurongo w\'iyi nkuru:', link);
+        prompt('Copy link:', link);
     }
 }
 
