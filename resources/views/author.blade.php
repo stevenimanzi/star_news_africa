@@ -72,7 +72,6 @@
                         
                         <div class="mt-auto d-flex align-items-center justify-content-between text-muted" style="font-size: 0.85rem;">
                             <span><i class="fa fa-calendar-alt"></i> {{ $article->published_rwanda_time }}</span>
-                            <span><i class="fa fa-clock"></i> {{ $article->reading_time }} min</span>
                             <span><i class="fa fa-eye"></i> {{ number_format($article->views) }}</span>
                         </div>
                     </div>

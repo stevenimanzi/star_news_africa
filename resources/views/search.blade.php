@@ -84,8 +84,6 @@
                   <div class="article-meta d-flex align-items-center flex-wrap gap-2">
                     <span><i class="fa fa-calendar-alt"></i> {{ $article->published_rwanda_time }}</span>
                     <span class="separator">·</span>
-                    <span><i class="fa fa-clock"></i> {{ $article->reading_time }} min</span>
-                    <span class="separator">·</span>
                     <span><i class="fa fa-eye"></i> {{ number_format($article->views) }}</span>
                   </div>
                 </div>

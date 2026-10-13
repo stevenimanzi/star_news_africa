@@ -80,9 +80,6 @@
             </span>
             <span class="d-none d-sm-inline text-muted">&bull;</span>
             <span><i class="fa fa-calendar-alt me-1"></i> {{ $article->published_rwanda_date }} <i class="fa fa-clock ms-2 me-1"></i> {{ $article->published_rwanda_hour }}</span>
-            <span class="ms-sm-auto badge bg-light text-secondary border px-2 py-1" style="font-weight: 500; font-size: 0.8rem;">
-              <i class="fa fa-book-open text-primary me-1"></i> Iminota {{ $article->reading_time }} yo gusoma
-            </span>
           </div>
 
           {{-- Font Size Adjuster & Reading Controls --}}
@@ -283,8 +280,6 @@
                     </h6>
                     <div class="mt-auto text-muted small d-flex align-items-center gap-2" style="font-size: 0.75rem;">
                       <span><i class="fa fa-calendar-alt me-1"></i>{{ $rel->published_rwanda_time }}</span>
-                      <span>&bull;</span>
-                      <span><i class="fa fa-clock me-1"></i>{{ $rel->reading_time }} min</span>
                     </div>
                   </div>
                 </a>

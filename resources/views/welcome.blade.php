@@ -46,7 +46,6 @@
                 <div class="text-white-50 small d-flex gap-3 align-items-center" style="font-size: 0.85rem;">
                   <span><i class="fa fa-user me-1"></i>{{ $heroArticle->author->name ?? 'Star News' }}</span>
                   <span><i class="fa fa-calendar-alt me-1"></i>{{ $heroArticle->published_rwanda_time }}</span>
-                  <span><i class="fa fa-book-open me-1"></i>{{ $heroArticle->reading_time }} min</span>
                 </div>
               </div>
             </a>
@@ -71,8 +70,6 @@
                     <span><i class="fa fa-user me-1"></i>{{ $bentoArticle->author->name ?? 'Star News' }}</span>
                     <span>&bull;</span>
                     <span><i class="fa fa-calendar-alt me-1"></i>{{ $bentoArticle->published_rwanda_time }}</span>
-                    <span>&bull;</span>
-                    <span><i class="fa fa-clock me-1"></i>{{ $bentoArticle->reading_time }} min</span>
                   </div>
                 </div>
               </a>
@@ -103,7 +100,7 @@
                   <a href="{{ route('frontend.article', $article->slug) }}">
                     <img src="{{ $article->featured_image ? (str_starts_with($article->featured_image, 'http') ? $article->featured_image : asset('storage/' . $article->featured_image)) : 'data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'400\' height=\'225\' fill=\'%23f1f5f9\'><rect width=\'400\' height=\'225\'/><circle cx=\'200\' cy=\'100\' r=\'28\' fill=\'%23cbd5e1\'/><path d=\'M185 100 h30 M200 85 v30\' stroke=\'white\' stroke-width=\'3\'/><text x=\'200\' y=\'155\' font-family=\'sans-serif\' font-size=\'13\' font-weight=\'bold\' fill=\'%2394a3b8\' text-anchor=\'middle\'>Star News Africa</text></svg>' }}" 
                          alt="{{ $article->title }}" 
-                         loading="lazy"
+                         loading="lazy" 
                          decoding="async"
                          onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'400\' height=\'225\' fill=\'%23f1f5f9\'><rect width=\'400\' height=\'225\'/><circle cx=\'200\' cy=\'100\' r=\'28\' fill=\'%23cbd5e1\'/><path d=\'M185 100 h30 M200 85 v30\' stroke=\'white\' stroke-width=\'3\'/><text x=\'200\' y=\'155\' font-family=\'sans-serif\' font-size=\'13\' font-weight=\'bold\' fill=\'%2394a3b8\' text-anchor=\'middle\'>Star News Africa</text></svg>';">
                   </a>
@@ -118,8 +115,6 @@
                     <span><i class="fa fa-user"></i> {{ $article->author->name ?? 'Star News' }}</span>
                     <span class="separator">·</span>
                     <span><i class="fa fa-calendar-alt"></i> {{ $article->published_rwanda_time }}</span>
-                    <span class="separator">·</span>
-                    <span><i class="fa fa-clock"></i> {{ $article->reading_time }} min</span>
                   </div>
                 </div>
               </div>
@@ -161,8 +156,6 @@
                         <span><i class="fa fa-user me-1"></i>{{ $tr->author->name ?? 'Star News' }}</span>
                         <span>&bull;</span>
                         <span>{{ $tr->published_rwanda_time }}</span>
-                        <span>&bull;</span>
-                        <span>{{ $tr->reading_time }} min</span>
                       </small>
                     </div>
                   </div>

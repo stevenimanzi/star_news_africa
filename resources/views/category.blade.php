@@ -88,8 +88,6 @@
                     <span><i class="fa fa-user"></i> {{ $article->author->name ?? 'Star News' }}</span>
                     <span class="separator">·</span>
                     <span><i class="fa fa-calendar-alt"></i> {{ $article->published_rwanda_time }}</span>
-                    <span class="separator">·</span>
-                    <span><i class="fa fa-clock"></i> {{ $article->reading_time }} min</span>
                   </div>
                 </div>
               </div>
@@ -133,8 +131,6 @@
                         <span><i class="fa fa-user me-1"></i>{{ $tr->author->name ?? 'Star News' }}</span>
                         <span>&bull;</span>
                         <span>{{ $tr->published_rwanda_time }}</span>
-                        <span>&bull;</span>
-                        <span>{{ $tr->reading_time }} min</span>
                       </small>
                     </div>
                   </div>
