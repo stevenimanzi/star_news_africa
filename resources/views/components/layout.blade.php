@@ -152,10 +152,7 @@ font {
   </div>
 </div>
 
-@php
-    $breakingNews = \App\Models\Article::where('is_breaking', true)->where('status', 'published')->latest()->first();
-@endphp
-@if($breakingNews)
+@if(!empty($breakingNews))
 <!-- ===== BREAKING NEWS TICKER ===== -->
 <div id="breaking-bar">
   <div class="container-xl">

@@ -1,13 +1,15 @@
 @props(['position'])
 
 @php
-    // Fetch active advertisement for the requested position
-    $ad = \App\Models\Advertisement::where('position', $position)
-        ->where('is_active', true)
-        
-        
-        ->inRandomOrder()
-        ->first();
+    // Fetch cached active advertisement IDs (5-min cache, auto-cleared on ad updates)
+    $activeAdIds = \Illuminate\Support\Facades\Cache::remember('active_ad_ids_' . $position, 300, function () use ($position) {
+        return \App\Models\Advertisement::where('position', $position)
+            ->where('is_active', true)
+            ->pluck('id')
+            ->all();
+    });
+    $selectedAdId = !empty($activeAdIds) ? $activeAdIds[array_rand($activeAdIds)] : null;
+    $ad = $selectedAdId ? \App\Models\Advertisement::find($selectedAdId) : null;
 @endphp
 
 @if($ad && (($ad->ad_type === 'image' && $ad->image_path) || ($ad->ad_type === 'video' && $ad->video_path) || ($ad->ad_type === 'code' && $ad->embed_code)))

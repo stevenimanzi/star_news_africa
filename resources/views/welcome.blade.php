@@ -30,7 +30,7 @@
           <div class="bento-hero-card position-relative rounded-4 overflow-hidden shadow-sm h-100" style="min-height: 420px; display: block;">
             <a href="{{ route('frontend.article', $heroArticle->slug) }}" class="d-block w-100 h-100 text-decoration-none">
               <img src="{{ $heroArticle->featured_image ? (str_starts_with($heroArticle->featured_image, 'http') ? $heroArticle->featured_image : asset('storage/' . $heroArticle->featured_image)) : asset('images/logo.png') }}" 
-                   alt="{{ $heroArticle->title }}" class="position-absolute top-0 start-0 w-100 h-100 object-fit-cover" loading="eager" fetchpriority="high">
+                   alt="{{ $heroArticle->title }}" class="position-absolute top-0 start-0 w-100 h-100 object-fit-cover" loading="eager" fetchpriority="high" decoding="async">
               <div class="bento-overlay position-absolute top-0 start-0 w-100 h-100" style="background: linear-gradient(180deg, rgba(0,0,0,0) 20%, rgba(0,0,0,0.85) 90%);"></div>
               <div class="bento-content position-absolute bottom-0 start-0 p-4 w-100">
                 <div class="mb-2">
@@ -60,7 +60,7 @@
             <div class="bento-secondary-card position-relative rounded-4 overflow-hidden shadow-sm flex-fill" style="min-height: 200px; display: block;">
               <a href="{{ route('frontend.article', $bentoArticle->slug) }}" class="d-block w-100 h-100 text-decoration-none">
                 <img src="{{ $bentoArticle->featured_image ? (str_starts_with($bentoArticle->featured_image, 'http') ? $bentoArticle->featured_image : asset('storage/' . $bentoArticle->featured_image)) : asset('images/logo.png') }}" 
-                     alt="{{ $bentoArticle->title }}" class="position-absolute top-0 start-0 w-100 h-100 object-fit-cover" loading="lazy">
+                     alt="{{ $bentoArticle->title }}" class="position-absolute top-0 start-0 w-100 h-100 object-fit-cover" loading="lazy" decoding="async">
                 <div class="bento-overlay position-absolute top-0 start-0 w-100 h-100" style="background: linear-gradient(180deg, rgba(0,0,0,0) 10%, rgba(0,0,0,0.85) 90%);"></div>
                 <div class="bento-content position-absolute bottom-0 start-0 p-3 w-100">
                   <span class="badge px-2 py-1 mb-2 text-uppercase fw-bold" style="background:{{ $bentoArticle->category->color ?? '#10b981' }}; font-size: 0.65rem;">{{ $bentoArticle->category->name ?? 'Amakuru' }}</span>
@@ -98,6 +98,7 @@
                     <img src="{{ $article->featured_image ? (str_starts_with($article->featured_image, 'http') ? $article->featured_image : asset('storage/' . $article->featured_image)) : 'data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'400\' height=\'225\' fill=\'%23f1f5f9\'><rect width=\'400\' height=\'225\'/><circle cx=\'200\' cy=\'100\' r=\'28\' fill=\'%23cbd5e1\'/><path d=\'M185 100 h30 M200 85 v30\' stroke=\'white\' stroke-width=\'3\'/><text x=\'200\' y=\'155\' font-family=\'sans-serif\' font-size=\'13\' font-weight=\'bold\' fill=\'%2394a3b8\' text-anchor=\'middle\'>Star News Africa</text></svg>' }}" 
                          alt="{{ $article->title }}" 
                          loading="lazy"
+                         decoding="async"
                          onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'400\' height=\'225\' fill=\'%23f1f5f9\'><rect width=\'400\' height=\'225\'/><circle cx=\'200\' cy=\'100\' r=\'28\' fill=\'%23cbd5e1\'/><path d=\'M185 100 h30 M200 85 v30\' stroke=\'white\' stroke-width=\'3\'/><text x=\'200\' y=\'155\' font-family=\'sans-serif\' font-size=\'13\' font-weight=\'bold\' fill=\'%2394a3b8\' text-anchor=\'middle\'>Star News Africa</text></svg>';">
                   </a>
                 </div>
@@ -142,7 +143,7 @@
                     <div class="flex-1 min-w-0">
                       <div class="article-list-img mb-1" style="width:100%;height:200px;">
                         <a href="{{ route('frontend.article', $tr->slug) }}">
-                          <img src="{{ $tr->featured_image ? (str_starts_with($tr->featured_image, 'http') ? $tr->featured_image : asset('storage/' . $tr->featured_image)) : asset('images/logo.png') }}" alt="{{ $tr->title }}" loading="lazy" style="width:100%;height:100%;object-fit:cover;border-radius:4px;">
+                          <img src="{{ $tr->featured_image ? (str_starts_with($tr->featured_image, 'http') ? $tr->featured_image : asset('storage/' . $tr->featured_image)) : asset('images/logo.png') }}" alt="{{ $tr->title }}" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;border-radius:4px;">
                         </a>
                       </div>
                       <h6 style="font-size:.8rem;font-weight:700;margin:0 0 3px;line-height:1.35;">

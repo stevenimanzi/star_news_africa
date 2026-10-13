@@ -20,6 +20,21 @@ class Article extends Model
         ];
     }
 
+    protected static function booted(): void
+    {
+        static::saved(function () {
+            \Illuminate\Support\Facades\Cache::forget('home_hero_article_id');
+            \Illuminate\Support\Facades\Cache::forget('trending_article_ids_5');
+            \Illuminate\Support\Facades\Cache::forget('breaking_news_ticker_id');
+        });
+
+        static::deleted(function () {
+            \Illuminate\Support\Facades\Cache::forget('home_hero_article_id');
+            \Illuminate\Support\Facades\Cache::forget('trending_article_ids_5');
+            \Illuminate\Support\Facades\Cache::forget('breaking_news_ticker_id');
+        });
+    }
+
     public function bookmarkedByUsers(): \Illuminate\Database\Eloquent\Relations\BelongsToMany
     {
         return $this->belongsToMany(User::class, 'bookmarks')->withTimestamps();

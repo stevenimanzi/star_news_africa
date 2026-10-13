@@ -18,7 +18,7 @@
 @endphp
 @if($articleImgSrc)
     @push('head')
-        <link rel="preload" as="image" href="{{ $articleImgSrc }}">
+        <link rel="preload" as="image" href="{{ $articleImgSrc }}" fetchpriority="high">
     @endpush
 @endif
 
@@ -86,6 +86,8 @@
           <img src="{{ str_starts_with($article->featured_image, 'http') ? $article->featured_image : 'https://starnewsafrica.com/storage/' . $article->featured_image }}" 
                alt="{{ $article->title }}" 
                loading="eager" 
+               fetchpriority="high"
+               decoding="async"
                onerror="document.getElementById('featuredImgWrap').style.display='none'; document.getElementById('featuredFallbackWrap').style.display='flex';">
         </div>
         <div id="featuredFallbackWrap" class="article-featured-image" style="background:#f1f5f9;height:220px;display:none;align-items:center;justify-content:center;border-radius:var(--radius-lg);margin-bottom:28px;">
@@ -129,7 +131,7 @@
       @foreach($article->images as $index => $image)
       <div class="carousel-item {{ $index == 0 ? 'active' : '' }}">
         <a href="{{ asset('storage/' . $image->image_path) }}" target="_blank" rel="noopener" class="d-block w-100">
-          <img src="{{ asset('storage/' . $image->image_path) }}" class="d-block w-100" style="width: 100%; height: 100%; aspect-ratio: 16 / 9; max-height: 480px; object-fit: cover;" alt="{{ $image->caption ?? $article->title }}" loading="lazy">
+          <img src="{{ asset('storage/' . $image->image_path) }}" class="d-block w-100" style="width: 100%; height: 100%; aspect-ratio: 16 / 9; max-height: 480px; object-fit: cover;" alt="{{ $image->caption ?? $article->title }}" loading="lazy" decoding="async">
         </a>
         @if(!empty($image->caption))
         <div class="position-absolute bottom-0 start-0 w-100" style="background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.4) 70%, transparent 100%); padding: 30px 15px 15px 15px; pointer-events: none;">
@@ -195,6 +197,7 @@
                     <img src="{{ $rel->featured_image ? (str_starts_with($rel->featured_image, 'http') ? $rel->featured_image : asset('storage/' . $rel->featured_image)) : asset('images/logo.png') }}" 
                          alt="{{ $rel->title }}" 
                          loading="lazy"
+                         decoding="async"
                          style="width: 100%; height: 100%; object-fit: cover;">
                     @if($rel->category)
                     <span class="position-absolute top-0 start-0 m-2 badge text-white" style="background: {{ $rel->category->color }}; font-size: 0.7rem; font-weight: 700;">
