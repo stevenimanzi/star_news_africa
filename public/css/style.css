@@ -125,6 +125,47 @@ img {
     background: #cbd5e1;
 }
 
+/* Pure White Card holding top-bar data */
+.top-bar-data-card {
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0;
+    border-radius: 50px;
+    padding: 5px 16px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: #1e293b;
+    line-height: 1;
+}
+
+.top-bar-data-card i,
+.top-bar-data-card .icon-black {
+    color: #000000 !important;
+    font-size: 0.85rem;
+}
+
+.top-bar-card-sep {
+    width: 1px;
+    height: 14px;
+    background: #cbd5e1;
+    margin: 0 10px;
+    flex-shrink: 0;
+}
+
+.top-bar-card-link {
+    color: #1e293b;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.top-bar-card-link:hover {
+    color: #1a56db;
+}
+
 #top-bar .social-icon {
     color: rgba(255, 255, 255, 0.75);
     font-size: 13px;

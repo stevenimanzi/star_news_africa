@@ -55,8 +55,8 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"></noscript>
 <!-- Site CSS -->
-<link rel="preload" href="{{ asset('css/style.css?v=1792163000') }}" as="style">
-<link rel="stylesheet" href="{{ asset('css/style.css?v=1792163000') }}">
+<link rel="preload" href="{{ asset('css/style.css?v=1792164000') }}" as="style">
+<link rel="stylesheet" href="{{ asset('css/style.css?v=1792164000') }}">
 
 @stack('head')
 <style>
@@ -122,22 +122,26 @@ font {
 <div id="top-bar">
   <div class="container-xl">
     <div class="d-flex justify-content-between align-items-center" style="min-height: 38px;">
-      <div class="top-bar-left d-flex align-items-center gap-3 h-100">
+      <div class="top-bar-left d-flex align-items-center h-100">
         <a href="{{ url('/') }}" class="top-bar-logo d-none d-lg-flex align-items-center" aria-label="Star News Africa - Home">
           <img src="{{ asset('images/logo.png?v=1791471037') }}" alt="Star News Africa" class="top-bar-logo-img">
         </a>
-        <span class="top-bar-divider d-none d-sm-block"></span>
-        <span class="d-flex align-items-center"><i class="fa fa-calendar-alt me-2 text-primary"></i>{{ now('Africa/Kigali')->format('d/m/Y') }}</span>
-        <span class="d-none d-md-flex align-items-center"><i class="fa fa-clock me-2 text-primary"></i><span id="live-clock"></span></span>
       </div>
-      <div class="top-bar-right d-flex align-items-center gap-3 h-100" style="font-size: 0.85rem; font-weight: 500;">
-        <span class="d-none d-lg-flex align-items-center" title="Iteganyagihe"><i class="fa fa-cloud-sun text-warning me-1.5" style="font-size: 1rem;"></i> Kigali, 24°C</span>
-        <span class="top-bar-divider d-none d-lg-block"></span>
-        <span class="d-none d-md-flex align-items-center" title="Ivunjisha" style="min-width: 140px;"><i class="fa fa-chart-line text-primary me-1.5"></i> <span id="live-currency-display" class="fw-bold text-dark" style="transition: opacity 0.4s ease-in-out;">1 USD = 1,478 RWF</span></span>
-        <span class="top-bar-divider d-none d-md-block"></span>
-        <a href="{{ route('frontend.advertise') }}" class="text-decoration-none hover-primary d-none d-sm-flex"><i class="fa fa-bullhorn me-1"></i> Advertise</a>
-        <span class="top-bar-divider d-none d-sm-block"></span>
-        <a href="{{ route('frontend.contact') }}" class="text-decoration-none hover-primary"><i class="fa fa-envelope me-1"></i> Contact Us</a>
+      <div class="top-bar-right d-flex align-items-center gap-2 h-100">
+        <!-- Pure White Card holding all data on one line with black icons -->
+        <div class="top-bar-data-card d-flex align-items-center">
+          <span class="d-flex align-items-center"><i class="fa fa-calendar-alt me-1.5 icon-black"></i>{{ now('Africa/Kigali')->format('d/m/Y') }}</span>
+          <span class="top-bar-card-sep"></span>
+          <span class="d-none d-sm-flex align-items-center"><i class="fa fa-clock me-1.5 icon-black"></i><span id="live-clock"></span></span>
+          <span class="top-bar-card-sep d-none d-md-block"></span>
+          <span class="d-none d-md-flex align-items-center" title="Iteganyagihe"><i class="fa fa-cloud-sun me-1.5 icon-black"></i> Kigali, 24°C</span>
+          <span class="top-bar-card-sep d-none d-md-block"></span>
+          <span class="d-none d-md-flex align-items-center" title="Ivunjisha" style="min-width: 140px;"><i class="fa fa-chart-line me-1.5 icon-black"></i> <span id="live-currency-display" class="fw-bold">1 USD = 1,478 RWF</span></span>
+          <span class="top-bar-card-sep d-none d-lg-block"></span>
+          <a href="{{ route('frontend.advertise') }}" class="top-bar-card-link d-none d-lg-flex align-items-center"><i class="fa fa-bullhorn me-1.5 icon-black"></i> Advertise</a>
+          <span class="top-bar-card-sep d-none d-lg-block"></span>
+          <a href="{{ route('frontend.contact') }}" class="top-bar-card-link d-none d-sm-flex align-items-center"><i class="fa fa-envelope me-1.5 icon-black"></i> Contact Us</a>
+        </div>
         {{-- Theme Switcher Button (Hidden per request, functionality preserved)
         <span class="top-bar-divider d-none d-sm-block"></span>
         <button type="button" class="btn btn-sm text-dark p-0 border-0 d-flex align-items-center" onclick="toggleDarkMode()" id="themeToggleBtn" title="Hindura Urumuri (Dark/Light Mode)" style="background: transparent; font-size: 14px;">
@@ -196,9 +200,9 @@ font {
       <div class="collapse navbar-collapse" id="mainNav">
         <div class="d-flex d-lg-none align-items-center justify-content-between text-dark py-2 px-3 my-2 rounded bg-white border" style="font-size: 0.82rem;">
           <div class="d-flex align-items-center gap-2">
-            <span><i class="fa fa-cloud-sun text-warning me-1"></i> Kigali, 24°C</span>
+            <span><i class="fa fa-cloud-sun me-1" style="color: #000000;"></i> Kigali, 24°C</span>
             <span class="text-muted">|</span>
-            <div class="d-flex align-items-center"><i class="fa fa-chart-line text-primary me-1.5"></i> <span id="live-currency-mobile" class="fw-bold" style="transition: opacity 0.4s ease-in-out;">1 USD = 1,478 RWF</span></div>
+            <div class="d-flex align-items-center"><i class="fa fa-chart-line me-1.5" style="color: #000000;"></i> <span id="live-currency-mobile" class="fw-bold" style="transition: opacity 0.4s ease-in-out;">1 USD = 1,478 RWF</span></div>
           </div>
           {{-- Theme Switcher Button Mobile (Hidden per request, functionality preserved)
           <button type="button" class="btn btn-sm text-white p-0 border-0 d-flex align-items-center" onclick="toggleDarkMode()" title="Hindura Urumuri">
