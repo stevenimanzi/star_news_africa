@@ -566,6 +566,16 @@
   .auth-clean-switch:hover {
     text-decoration: underline !important;
   }
+
+  .auth-otp-input {
+    font-family: 'Courier New', Courier, monospace !important;
+    font-size: 26px !important;
+    font-weight: 800 !important;
+    letter-spacing: 12px !important;
+    text-align: center !important;
+    padding-left: 18px !important;
+    color: #0f2b5c !important;
+  }
 </style>
 
 <div class="modal fade" id="readerLoginModal" tabindex="-1" aria-hidden="true">
@@ -583,7 +593,7 @@
       </div>
 
       {{-- Segmented Pill Nav --}}
-      <div class="d-flex justify-content-center mb-4">
+      <div class="d-flex justify-content-center mb-4" id="authSegmentNav">
         <div class="auth-segment-wrap">
           <button type="button" class="auth-segment-btn active" id="login-tab-btn" onclick="switchAuthTab('login')">Injira</button>
           <button type="button" class="auth-segment-btn" id="register-tab-btn" onclick="switchAuthTab('register')">Fungura konti</button>
@@ -616,7 +626,7 @@
             </div>
 
             <div class="d-flex justify-content-end mb-4">
-              <a href="mailto:contact@starnewsafrica.com?subject=Gusaba%20guhindura%20ijambo%20banga" class="auth-clean-forgot">Wibagiwe ijambo banga?</a>
+              <a href="#" onclick="switchAuthTab('forgot'); return false;" class="auth-clean-forgot">Wibagiwe ijambo banga?</a>
             </div>
 
             <button type="submit" id="login-submit-btn" class="auth-clean-btn">INJIRA</button>
@@ -680,6 +690,82 @@
           </form>
         </div>
 
+        {{-- FORGOT PASSWORD TAB --}}
+        <div class="tab-pane fade" id="forgotTab" role="tabpanel">
+          <div id="forgot-error" class="alert alert-danger py-2 small d-none" style="border-radius: 10px;"></div>
+
+          <!-- Step 1: Request OTP -->
+          <div id="forgot-step1">
+            <form id="forgot-step1-form" onsubmit="readerRequestOtp(event)">
+              <div class="auth-field-group mb-3">
+                <label class="auth-clean-label">Imeli yawe</label>
+                <div class="auth-clean-input-wrap">
+                  <i class="fa fa-envelope auth-clean-icon"></i>
+                  <input type="email" id="forgot-email-input" name="email" class="auth-clean-input" placeholder="Andika imeli yawe ya Star News" required autocomplete="email">
+                </div>
+              </div>
+
+              <button type="submit" id="forgot-step1-btn" class="auth-clean-btn">OHEREZA KODE (OTP)</button>
+
+              <div class="auth-clean-footer text-center mt-4 pt-3">
+                <button type="button" class="btn btn-link p-0 fw-bold text-decoration-none small auth-clean-switch" onclick="switchAuthTab('login')">
+                  <i class="fa fa-arrow-left me-1"></i> Subira Kwinjira
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Step 2: Submit OTP & New Password -->
+          <div id="forgot-step2" class="d-none">
+            <form id="forgot-step2-form" onsubmit="readerResetPassword(event)">
+              <input type="hidden" id="forgot-verified-email" name="email">
+
+              <div class="auth-field-group mb-3">
+                <label class="auth-clean-label d-flex justify-content-between">
+                  <span>Kode y'imibare 4 (OTP)</span>
+                  <span class="text-danger small fw-normal">Iramara iminota 15</span>
+                </label>
+                <div class="auth-clean-input-wrap text-center">
+                  <input type="text" id="forgotOtpInput" name="otp" maxlength="4" pattern="[0-9]{4}" inputmode="numeric" class="auth-clean-input auth-otp-input" placeholder="----" required autocomplete="one-time-code">
+                </div>
+              </div>
+
+              <div class="auth-field-group mb-3">
+                <label class="auth-clean-label">Ijambo banga rishya (nibura 8)</label>
+                <div class="auth-clean-input-wrap">
+                  <i class="fa fa-lock auth-clean-icon"></i>
+                  <input type="password" id="forgotPasswordInput" name="password" minlength="8" class="auth-clean-input" placeholder="Andika ijambo banga rishya" required autocomplete="new-password">
+                  <button type="button" class="auth-clean-eye" onclick="togglePasswordVisibility('forgotPasswordInput', this)" aria-label="Erekana ijambo banga">
+                    <i class="fa fa-eye-slash"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div class="auth-field-group mb-4">
+                <label class="auth-clean-label">Emeza ijambo banga</label>
+                <div class="auth-clean-input-wrap">
+                  <i class="fa fa-check-circle auth-clean-icon"></i>
+                  <input type="password" id="forgotPasswordConfirmInput" name="password_confirmation" minlength="8" class="auth-clean-input" placeholder="Ongera wandike ijambo banga" required autocomplete="new-password">
+                  <button type="button" class="auth-clean-eye" onclick="togglePasswordVisibility('forgotPasswordConfirmInput', this)" aria-label="Erekana ijambo banga">
+                    <i class="fa fa-eye-slash"></i>
+                  </button>
+                </div>
+              </div>
+
+              <button type="submit" id="forgot-step2-btn" class="auth-clean-btn">HINDURA IJAMBO BANGA</button>
+
+              <div class="auth-clean-footer text-center mt-4 pt-3 d-flex justify-content-between align-items-center">
+                <button type="button" class="btn btn-link p-0 text-muted small text-decoration-none" onclick="forgotBackToStep1()">
+                  <i class="fa fa-arrow-left me-1"></i> Hindura imeli
+                </button>
+                <button type="button" class="btn btn-link p-0 fw-bold text-decoration-none small auth-clean-switch" onclick="switchAuthTab('login')">
+                  Injira
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
       </div>
 
     </div>
@@ -704,24 +790,38 @@ function togglePasswordVisibility(inputId, btn) {
 }
 
 function switchAuthTab(tab) {
+    const navWrap = document.getElementById('authSegmentNav');
     const loginBtn = document.getElementById('login-tab-btn');
     const registerBtn = document.getElementById('register-tab-btn');
     const loginTab = document.getElementById('loginTab');
     const registerTab = document.getElementById('registerTab');
+    const forgotTab = document.getElementById('forgotTab');
     const title = document.getElementById('authModalTitle');
     const subtitle = document.getElementById('authModalSubtitle');
 
-    if (tab === 'register') {
+    if (tab === 'forgot') {
+        if (navWrap) navWrap.classList.add('d-none');
+        if (loginTab) loginTab.classList.remove('show', 'active');
+        if (registerTab) registerTab.classList.remove('show', 'active');
+        if (forgotTab) forgotTab.classList.add('show', 'active');
+        if (title) title.textContent = 'Guhindura ijambo banga';
+        if (subtitle) subtitle.textContent = 'Kode y\'imibare 4 yohererezwa kuri imeli yawe';
+        forgotBackToStep1();
+    } else if (tab === 'register') {
+        if (navWrap) navWrap.classList.remove('d-none');
         if (loginBtn) loginBtn.classList.remove('active');
         if (registerBtn) registerBtn.classList.add('active');
         if (loginTab) loginTab.classList.remove('show', 'active');
+        if (forgotTab) forgotTab.classList.remove('show', 'active');
         if (registerTab) registerTab.classList.add('show', 'active');
         if (title) title.textContent = 'Fungura konti';
         if (subtitle) subtitle.textContent = 'Iyandikishe kugira ngo usangize abandi ibitekerezo';
     } else {
+        if (navWrap) navWrap.classList.remove('d-none');
         if (registerBtn) registerBtn.classList.remove('active');
         if (loginBtn) loginBtn.classList.add('active');
         if (registerTab) registerTab.classList.remove('show', 'active');
+        if (forgotTab) forgotTab.classList.remove('show', 'active');
         if (loginTab) loginTab.classList.add('show', 'active');
         if (title) title.textContent = 'Injira';
         if (subtitle) subtitle.textContent = 'Injira muri konti yawe ya Star News';
@@ -800,6 +900,103 @@ function readerRegister(e) {
         }
     })
     .finally(() => { btn.disabled = false; btn.innerHTML = 'FUNGURA KONTI'; });
+}
+
+function forgotShowAlert(msg, isSuccess = false) {
+    const errBox = document.getElementById('forgot-error');
+    if (!errBox) return;
+    errBox.textContent = msg;
+    errBox.classList.remove('d-none', 'alert-danger', 'alert-success');
+    errBox.classList.add(isSuccess ? 'alert-success' : 'alert-danger');
+}
+
+function forgotBackToStep1() {
+    const s1 = document.getElementById('forgot-step1');
+    const s2 = document.getElementById('forgot-step2');
+    const errBox = document.getElementById('forgot-error');
+    if (s1) s1.classList.remove('d-none');
+    if (s2) s2.classList.add('d-none');
+    if (errBox) errBox.classList.add('d-none');
+}
+
+function readerRequestOtp(e) {
+    e.preventDefault();
+    const btn = document.getElementById('forgot-step1-btn');
+    const emailInput = document.getElementById('forgot-email-input');
+    const email = emailInput ? emailInput.value.trim() : '';
+
+    if (!email) return;
+
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fa fa-spinner fa-spin me-2"></i>TEGEREZA...';
+    document.getElementById('forgot-error').classList.add('d-none');
+
+    fetch('/reader/forgot-password', {
+        method: 'POST',
+        headers: { 'X-CSRF-TOKEN': CSRF, 'Accept': 'application/json', 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: email })
+    })
+    .then(r => r.json())
+    .then(res => {
+        if (res.success) {
+            document.getElementById('forgot-verified-email').value = email;
+            document.getElementById('forgot-step1').classList.add('d-none');
+            document.getElementById('forgot-step2').classList.remove('d-none');
+            forgotShowAlert(res.message, true);
+            const otpIn = document.getElementById('forgotOtpInput');
+            if (otpIn) { otpIn.value = ''; otpIn.focus(); }
+        } else {
+            const msg = res.message || (res.errors ? Object.values(res.errors).flat().join(' ') : 'Habaye ikosa.');
+            forgotShowAlert(msg, false);
+        }
+    })
+    .catch(() => forgotShowAlert('Habaye ikosa mu gukoresha interineti. Ongera ugerageze.', false))
+    .finally(() => { btn.disabled = false; btn.innerHTML = 'OHEREZA KODE (OTP)'; });
+}
+
+function readerResetPassword(e) {
+    e.preventDefault();
+    const btn = document.getElementById('forgot-step2-btn');
+    const form = document.getElementById('forgot-step2-form');
+    const data = Object.fromEntries(new FormData(form));
+
+    if (data.password !== data.password_confirmation) {
+        forgotShowAlert('Amagambo banga yombi ntabwo ahuye.', false);
+        return;
+    }
+
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fa fa-spinner fa-spin me-2"></i>TEGEREZA...';
+    document.getElementById('forgot-error').classList.add('d-none');
+
+    fetch('/reader/reset-password', {
+        method: 'POST',
+        headers: { 'X-CSRF-TOKEN': CSRF, 'Accept': 'application/json', 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+    })
+    .then(r => r.json())
+    .then(res => {
+        if (res.success) {
+            forgotShowAlert(res.message, true);
+            setTimeout(() => {
+                if (res.redirect && res.redirect.indexOf('/admin') !== -1) {
+                    window.location.href = res.redirect;
+                } else {
+                    onAuthSuccess();
+                }
+            }, 1000);
+        } else {
+            const msg = res.message || (res.errors ? Object.values(res.errors).flat().join(' ') : 'Habaye ikosa.');
+            forgotShowAlert(msg, false);
+            btn.disabled = false;
+            btn.innerHTML = 'HINDURA IJAMBO BANGA';
+        }
+    })
+    .catch(() => {
+        forgotShowAlert('Habaye ikosa. Ongera ugerageze.', false);
+        btn.disabled = false;
+        btn.innerHTML = 'HINDURA IJAMBO BANGA';
+    });
 }
 
 document.addEventListener('DOMContentLoaded', function() {

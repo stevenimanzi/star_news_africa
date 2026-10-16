@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Article;
 use App\Models\ArticleImage;
 use App\Models\Category;
+use App\Services\NewsletterNotificationService;
 use App\Services\SeoPingService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -117,6 +118,7 @@ class ArticleController extends Controller
 
         if ($article->status === 'published') {
             SeoPingService::pingArticle($article);
+            NewsletterNotificationService::notifySubscribers($article);
         }
 
         $message = $data['status'] === 'pending'
@@ -209,6 +211,7 @@ class ArticleController extends Controller
 
         if ($article->status === 'published') {
             SeoPingService::pingArticle($article);
+            NewsletterNotificationService::notifySubscribers($article);
         } else {
             SeoPingService::clearSeoCaches($article);
         }
@@ -271,6 +274,7 @@ class ArticleController extends Controller
         ]);
 
         SeoPingService::pingArticle($article);
+        NewsletterNotificationService::notifySubscribers($article);
 
         return back()->with('success', "Article '{$article->title}' has been approved and published!");
     }

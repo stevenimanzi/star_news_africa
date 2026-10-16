@@ -15,6 +15,7 @@ class Article extends Model
     {
         return [
             'published_at' => 'datetime',
+            'subscribers_notified_at' => 'datetime',
             'is_featured' => 'boolean',
             'is_breaking' => 'boolean',
         ];

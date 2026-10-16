@@ -24,4 +24,23 @@ class NewsletterController extends Controller
 
         return response()->json(['success' => true, 'message' => 'Murakoze kwiyandikisha ku makuru yacu!']);
     }
+
+    public function unsubscribe(Request $request)
+    {
+        $email = $request->query('email');
+        $token = $request->query('token');
+
+        if (!$email) {
+            return redirect('/')->with('info', 'Imeli ntiyabonetse.');
+        }
+
+        $expectedToken = sha1($email . config('app.key'));
+        if ($token && !hash_equals($expectedToken, $token)) {
+            abort(403, 'Ihuza ryo guhagarika amakuru si ryo.');
+        }
+
+        Subscriber::where('email', $email)->update(['is_active' => false]);
+
+        return view('pages.unsubscribed', ['email' => $email]);
+    }
 }

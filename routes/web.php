@@ -31,16 +31,24 @@ Route::get('/api/currency-rates', [FrontendController::class, 'currencyRates'])-
 
 // Interactions
 Route::post('/subscribe', [\App\Http\Controllers\NewsletterController::class, 'store'])->middleware('throttle:5,1')->name('frontend.subscribe');
+Route::get('/newsletter/unsubscribe', [\App\Http\Controllers\NewsletterController::class, 'unsubscribe'])->name('newsletter.unsubscribe');
 Route::middleware('auth')->group(function () {
     Route::post('/article/{id}/like', [FrontendController::class, 'like'])->middleware('throttle:30,1')->name('frontend.like');
     Route::post('/article/{id}/comment', [FrontendController::class, 'comment'])->middleware('throttle:6,1')->name('frontend.comment');
 });
 
-// Reader auth (AJAX)
+// Reader auth & OTP Password Reset
 use App\Http\Controllers\ReaderAuthController;
 Route::post('/reader/register', [ReaderAuthController::class, 'register'])->middleware('throttle:5,1')->name('reader.register');
 Route::post('/reader/login', [ReaderAuthController::class, 'login'])->middleware('throttle:5,1')->name('reader.login');
 Route::post('/reader/logout', [ReaderAuthController::class, 'logout'])->name('reader.logout');
+Route::post('/reader/forgot-password', [ReaderAuthController::class, 'sendResetOtp'])->middleware('throttle:5,1')->name('reader.forgot-password');
+Route::post('/reader/reset-password', [ReaderAuthController::class, 'resetPasswordWithOtp'])->middleware('throttle:5,1')->name('reader.reset-password');
+
+// Standalone Password Reset Routes (web form)
+Route::get('/forgot-password', [ReaderAuthController::class, 'showForgotPasswordForm'])->name('password.request');
+Route::post('/forgot-password', [ReaderAuthController::class, 'sendResetOtp'])->middleware('throttle:5,1')->name('password.email');
+Route::post('/reset-password', [ReaderAuthController::class, 'resetPasswordWithOtp'])->middleware('throttle:5,1')->name('password.update');
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [\App\Http\Controllers\FrontendController::class, 'profile'])->name('frontend.profile');

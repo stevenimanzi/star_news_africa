@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="rw">
 <head>
     <meta charset="UTF-8">
@@ -216,7 +216,7 @@
                         Remember me
                     </label>
                 </div>
-                <a href="#" class="forgot-link">Forgot Password?</a>
+                <a href="{{ route('password.request') }}" class="forgot-link">Forgot Password?</a>
             </div>
 
             <button type="submit" class="btn-submit">Sign In</button>
