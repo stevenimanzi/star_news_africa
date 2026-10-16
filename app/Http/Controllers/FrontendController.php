@@ -13,14 +13,13 @@ class FrontendController extends Controller
 {
     public function index()
     {
-        // 1. Hero Article (indexed lookup on idx_articles_status_featured)
+        // 1. Hero Article: strictly the newest published article at the top
         $heroArticle = Article::with(['category', 'author'])
             ->where('status', 'published')
-            ->where('is_featured', true)
             ->latest('published_at')
             ->first();
 
-        // 2. Latest Articles (excluding hero)
+        // 2. Latest Articles (strictly sorted by newest published_at, excluding hero)
         $articlesQuery = Article::with(['category', 'author'])
             ->where('status', 'published')
             ->latest('published_at');
@@ -29,13 +28,14 @@ class FrontendController extends Controller
             $articlesQuery->where('id', '!=', $heroArticle->id);
         }
 
-        $latestArticles = $articlesQuery->paginate(12);
+        // Increased number of articles displayed on home page (24 articles)
+        $latestArticles = $articlesQuery->paginate(24);
 
-        // 3. Trending Articles (indexed lookup on idx_articles_status_views)
-        $trendingArticles = Article::with('category')
+        // 3. Trending Articles (most viewed)
+        $trendingArticles = Article::with(['category', 'author'])
             ->where('status', 'published')
             ->orderBy('views', 'desc')
-            ->take(5)
+            ->take(8)
             ->get();
 
         return view('welcome', compact('heroArticle', 'latestArticles', 'trendingArticles'));

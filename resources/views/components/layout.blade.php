@@ -136,10 +136,12 @@ font {
         <a href="{{ route('frontend.advertise') }}" class="text-white text-decoration-none hover-opacity d-none d-sm-flex"><i class="fa fa-bullhorn me-1"></i> Advertise</a>
         <span class="top-bar-divider d-none d-sm-block"></span>
         <a href="{{ route('frontend.contact') }}" class="text-white text-decoration-none hover-opacity"><i class="fa fa-envelope me-1"></i> Contact Us</a>
+        {{-- Theme Switcher Button (Hidden per request, functionality preserved)
         <span class="top-bar-divider d-none d-sm-block"></span>
         <button type="button" class="btn btn-sm text-white p-0 border-0 d-flex align-items-center" onclick="toggleDarkMode()" id="themeToggleBtn" title="Hindura Urumuri (Dark/Light Mode)" style="background: transparent; font-size: 14px;">
           <i class="fa fa-moon" id="themeToggleIcon"></i>
         </button>
+        --}}
 
         @auth
           @if(auth()->user()->isAdmin() || auth()->user()->isAuthor())
@@ -206,9 +208,11 @@ font {
       <div class="collapse navbar-collapse" id="mainNav">
         <div class="d-flex d-lg-none align-items-center justify-content-between text-white py-2 px-3 my-2 rounded" style="background: rgba(255, 255, 255, 0.12); font-size: 0.82rem;">
           <div class="d-flex align-items-center"><i class="fa fa-chart-line text-white me-2"></i> <span id="live-currency-mobile" style="transition: opacity 0.4s ease-in-out;">1 USD = 1,478 RWF</span></div>
+          {{-- Theme Switcher Button Mobile (Hidden per request, functionality preserved)
           <button type="button" class="btn btn-sm text-white p-0 border-0 d-flex align-items-center" onclick="toggleDarkMode()" title="Hindura Urumuri">
             <i class="fa fa-moon" id="themeToggleIconMobile"></i>
           </button>
+          --}}
         </div>
       <ul class="navbar-nav me-auto">
         <li class="nav-item">

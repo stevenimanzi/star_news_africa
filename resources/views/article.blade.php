@@ -198,11 +198,6 @@
             <button type="button" onclick="copyArticleLink('{{ route('frontend.article', $article->slug) }}')" class="btn btn-sm btn-light border fw-bold d-flex align-items-center gap-1 px-3 py-2 shadow-sm" id="copyLinkBtn" style="border-radius: 20px; font-size: 13px;" title="Copy Link">
               <i class="fa fa-link text-secondary" id="copyLinkIcon"></i> <span id="copyLinkText">Copy</span>
             </button>
-
-            {{-- Native Mobile Share (if supported) --}}
-            <button type="button" onclick="nativeShare('{{ addslashes($article->title) }}', '{{ route('frontend.article', $article->slug) }}')" class="btn btn-sm btn-outline-primary fw-bold d-inline-flex d-md-none align-items-center gap-1 px-3 py-2 shadow-sm" style="border-radius: 20px; font-size: 13px;" title="Izindi nzira">
-              <i class="fa fa-share-nodes"></i>
-            </button>
           </div>
         </div>
 

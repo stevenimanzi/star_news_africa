@@ -125,6 +125,13 @@
         @endif
       </div>
 
+      <!-- Pagination -->
+      @if(isset($latestArticles) && $latestArticles->hasPages())
+      <div class="d-flex justify-content-center mb-5">
+          {{ $latestArticles->links('pagination::bootstrap-5') }}
+      </div>
+      @endif
+
     </div><!-- /main col -->
 
     <!-- ======================== SIDEBAR ======================== -->
