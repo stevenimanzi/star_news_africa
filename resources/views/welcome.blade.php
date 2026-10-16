@@ -88,10 +88,10 @@
     <div class="d-flex align-items-center justify-content-between mb-4 pb-2 border-bottom flex-wrap gap-2">
       <div class="d-flex align-items-center gap-2">
         <span class="badge bg-danger text-uppercase px-3 py-2 fw-bold" style="letter-spacing: 1px; font-size: 0.75rem;"><i class="fa fa-bolt me-1"></i> Amakuru Agezweho</span>
-        <h2 class="text-dark fw-bold mb-0" style="font-size: clamp(1.25rem, 2.5vw, 1.75rem); letter-spacing: -0.5px;">Isesengura & Inkuru z'Imvaho</h2>
+        <h2 class="text-dark fw-bold mb-0" style="font-size: clamp(1.25rem, 2.5vw, 1.75rem); letter-spacing: -0.5px;">Amakuru agezweho mu Rwanda no Hanze yarwo</h2>
       </div>
       <a href="{{ route('frontend.category', 'politiki') }}" class="text-decoration-none text-primary small fw-semibold">
-        Reba byose mu Isesengura <i class="fa fa-arrow-right ms-1"></i>
+        Soma inkuru zose <i class="fa fa-arrow-right ms-1"></i>
       </a>
     </div>
 
