@@ -37,7 +37,7 @@
             <li class="breadcrumb-item"><a href="{{ route('frontend.index') }}"><i class="fa fa-home me-1"></i>Ahabanza</a></li>
             @if($article->category)
             <li class="breadcrumb-item">
-              <a href="{{ route('frontend.category', $article->category->slug) }}" style="color:{{ $article->category->color }}">
+              <a href="{{ route('frontend.category', $article->category->slug) }}" class="text-primary text-decoration-none fw-semibold">
                 {{ $article->category->name }}
               </a>
             </li>
@@ -54,7 +54,7 @@
         <!-- Article header -->
         <header class="article-header">
           @if($article->category)
-          <a href="{{ route('frontend.category', $article->category->slug) }}" class="category-badge mb-2" style="background:{{ $article->category->color }}">
+          <a href="{{ route('frontend.category', $article->category->slug) }}" class="text-uppercase fw-bold text-primary text-decoration-none d-inline-block mb-2" style="font-size: 0.82rem; letter-spacing: 0.5px;">
             {{ $article->category->name }}
           </a>
           @endif
@@ -227,13 +227,13 @@
                          decoding="async"
                          style="width: 100%; height: 100%; object-fit: cover;"
                          onerror="this.onerror=null; this.src='{{ asset('images/logo.png') }}';">
+                  </div>
+                  <div class="card-body p-3 d-flex flex-column">
                     @if($rel->category)
-                    <span class="position-absolute top-0 start-0 m-2 badge text-white" style="background: {{ $rel->category->color }}; font-size: 0.7rem; font-weight: 700;">
+                    <span class="text-uppercase fw-bold text-primary mb-1 d-inline-block" style="font-size: 0.7rem; letter-spacing: 0.5px;">
                       {{ $rel->category->name }}
                     </span>
                     @endif
-                  </div>
-                  <div class="card-body p-3 d-flex flex-column">
                     <h6 class="card-title fw-bold mb-2" style="font-size: 0.92rem; line-height: 1.4; color: #1e293b; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">
                       {{ $rel->title }}
                     </h6>

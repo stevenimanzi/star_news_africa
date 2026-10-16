@@ -15,7 +15,7 @@
 
       <!-- Category page header -->
       <div class="d-flex align-items-center gap-3 mb-4">
-        <div class="logo-icon text-white rounded d-flex align-items-center justify-content-center" style="background:{{ $category->color }}; width:44px; height:44px; font-size:18px;">
+        <div class="logo-icon text-white rounded d-flex align-items-center justify-content-center" style="background:#1a56db; width:44px; height:44px; font-size:18px;">
           <i class="fa {{ $category->icon }}"></i>
         </div>
         <div>
@@ -80,7 +80,7 @@
                 </div>
                 <div class="article-card-body">
                   @if($article->category)
-                  <a href="{{ route('frontend.category', $article->category->slug) }}" class="mb-2 d-inline-block text-uppercase" style="color:{{ $article->category->color }}; font-size:0.75rem; font-weight:800; letter-spacing:0.5px; text-decoration:none;">/ {{ $article->category->name }}</a>
+                  <a href="{{ route('frontend.category', $article->category->slug) }}" class="mb-2 d-inline-block text-uppercase fw-bold text-primary text-decoration-none" style="font-size:0.75rem; letter-spacing:0.5px;">{{ $article->category->name }}</a>
                   @endif
                   <h3><a href="{{ route('frontend.article', $article->slug) }}">{{ $article->title }}</a></h3>
                   <p class="article-excerpt">{{ \Illuminate\Support\Str::limit($article->excerpt ?? strip_tags($article->content), 80) }}</p>

@@ -31,10 +31,10 @@
                alt="{{ $heroArticle->title }}" class="position-absolute top-0 start-0 w-100 h-100 object-fit-cover" loading="eager" fetchpriority="high" decoding="async">
           <div class="bento-overlay position-absolute top-0 start-0 w-100 h-100" style="background: linear-gradient(180deg, rgba(0,0,0,0) 20%, rgba(0,0,0,0.85) 90%);"></div>
           <div class="bento-content position-absolute bottom-0 start-0 p-4 w-100">
-            <div class="mb-2">
-              <span class="badge px-3 py-2 text-uppercase fw-bold" style="background:{{ $heroArticle->category->color ?? '#10b981' }}; font-size: 0.75rem; letter-spacing: 0.5px;">{{ $heroArticle->category->name ?? 'Amakuru' }}</span>
+            <div class="mb-2 d-flex align-items-center">
+              <span class="text-uppercase fw-bold text-white-50" style="font-size: 0.8rem; letter-spacing: 1px;">{{ $heroArticle->category->name ?? 'Amakuru' }}</span>
               @if($heroArticle->is_breaking)
-                <span class="badge bg-danger px-3 py-2 text-uppercase fw-bold ms-2" style="font-size: 0.75rem;"><i class="fa fa-bolt me-1"></i>Agezweho</span>
+                <span class="badge bg-danger px-2.5 py-1 text-uppercase fw-bold ms-2" style="font-size: 0.7rem;"><i class="fa fa-bolt me-1"></i>Agezweho</span>
               @endif
             </div>
             <h2 class="text-white fw-bold mb-2" style="font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1.25; text-shadow: 0 2px 4px rgba(0,0,0,0.5);">{{ $heroArticle->title }}</h2>
@@ -62,7 +62,7 @@
                  onerror="this.onerror=null; this.src='{{ asset('images/logo.png') }}';">
             <div class="bento-overlay position-absolute top-0 start-0 w-100 h-100" style="background: linear-gradient(180deg, rgba(0,0,0,0) 10%, rgba(0,0,0,0.85) 90%);"></div>
             <div class="bento-content position-absolute bottom-0 start-0 p-3 w-100">
-              <span class="badge px-2 py-1 mb-2 text-uppercase fw-bold" style="background:{{ $bentoArticle->category->color ?? '#10b981' }}; font-size: 0.65rem;">{{ $bentoArticle->category->name ?? 'Amakuru' }}</span>
+              <span class="text-uppercase fw-bold text-white-50 d-inline-block mb-1" style="font-size: 0.72rem; letter-spacing: 0.5px;">{{ $bentoArticle->category->name ?? 'Amakuru' }}</span>
               <h3 class="text-white fw-bold mb-1" style="font-size: 1.05rem; line-height: 1.35; text-shadow: 0 1px 3px rgba(0,0,0,0.5);">{{ $bentoArticle->title }}</h3>
               <div class="text-white-50 small d-flex align-items-center gap-2" style="font-size: 0.75rem;">
                 <span><i class="fa fa-user me-1"></i>{{ $bentoArticle->author->name ?? 'Star News' }}</span>
@@ -116,7 +116,7 @@
               <!-- Visual Accent Line -->
               <div style="width: 44px; height: 4px; background: #3b82f6; border-radius: 2px; margin-bottom: 12px;"></div>
               
-              <span class="badge px-2 py-1 mb-2 text-uppercase fw-bold" style="background:{{ $spotlightMain->category->color ?? '#3b82f6' }}; font-size: 0.7rem;">
+              <span class="text-uppercase fw-bold text-white-50 d-inline-block mb-2" style="font-size: 0.75rem; letter-spacing: 0.5px;">
                 {{ $spotlightMain->category->name ?? 'Amakuru Agezweho' }}
               </span>
               <h3 class="text-white fw-bold mb-2" style="font-size: clamp(1.25rem, 2vw, 1.65rem); line-height: 1.3;">
@@ -141,9 +141,9 @@
         <!-- Top Editorial Lead Story -->
         <div class="pb-3 mb-3 border-bottom">
           <a href="{{ route('frontend.article', $spotlightLead->slug) }}" class="text-decoration-none text-dark d-block">
-            <span class="badge bg-primary-subtle text-primary mb-2 text-uppercase fw-bold px-2 py-1" style="font-size: 0.65rem;">
+            <div class="text-uppercase fw-bold text-primary mb-1" style="font-size: 0.72rem; letter-spacing: 0.5px;">
               {{ $spotlightLead->category->name ?? 'Amakuru' }}
-            </span>
+            </div>
             <h4 class="fw-bold mb-2 text-dark hover-primary" style="font-size: 1.15rem; line-height: 1.35; transition: color 0.2s;">
               {{ $spotlightLead->title }}
             </h4>
@@ -177,7 +177,7 @@
                 </a>
               </h5>
               <small class="text-muted d-flex align-items-center gap-2" style="font-size: 0.72rem;">
-                <span class="text-uppercase fw-bold" style="color: {{ $sItem->category->color ?? '#3b82f6' }};">{{ $sItem->category->name ?? 'Amakuru' }}</span>
+                <span class="text-uppercase fw-bold text-primary">{{ $sItem->category->name ?? 'Amakuru' }}</span>
                 <span>&bull;</span>
                 <span>{{ $sItem->published_rwanda_time }}</span>
               </small>
@@ -215,11 +215,9 @@
                    loading="lazy" decoding="async"
                    onerror="this.onerror=null; this.src='{{ asset('images/logo.png') }}';">
             </a>
-            <span class="position-absolute top-0 start-0 m-2 badge text-white fw-bold" style="background: #3b82f6; font-size: 0.65rem;">
-              IMIKINO
-            </span>
           </div>
           <div class="card-body p-3 d-flex flex-column">
+            <span class="text-uppercase fw-bold text-primary mb-1 d-inline-block" style="font-size: 0.7rem; letter-spacing: 0.5px;">Imikino</span>
             <h6 class="card-title fw-bold mb-2" style="font-size: 0.92rem; line-height: 1.35;">
               <a href="{{ route('frontend.article', $sport->slug) }}" class="text-dark text-decoration-none hover-primary">
                 {{ $sport->title }}
@@ -246,7 +244,7 @@
         <div class="p-4 rounded-4 shadow-sm border bg-white h-100">
           <div class="d-flex align-items-center justify-content-between mb-3 pb-2 border-bottom">
             <h4 class="fw-bold mb-0 text-dark d-flex align-items-center gap-2" style="font-size: 1.2rem;">
-              <span class="badge bg-warning text-dark px-2 py-1"><i class="fa fa-landmark me-1"></i> Politiki</span>
+              <i class="fa fa-landmark text-primary"></i>
               <span>Politiki n'Imiyoborere</span>
             </h4>
             <a href="{{ route('frontend.category', 'politiki') }}" class="text-decoration-none text-muted small fw-semibold">Reba byose &rarr;</a>
@@ -272,7 +270,7 @@
           <div class="d-flex flex-column gap-2 pt-2 border-top">
             @foreach($polRest as $pr)
             <div class="d-flex align-items-start gap-2 py-1">
-              <i class="fa fa-chevron-right text-warning mt-1" style="font-size: 10px;"></i>
+              <i class="fa fa-chevron-right text-primary mt-1" style="font-size: 10px;"></i>
               <a href="{{ route('frontend.article', $pr->slug) }}" class="text-dark text-decoration-none small fw-bold hover-primary" style="line-height: 1.35;">
                 {{ $pr->title }}
               </a>
@@ -289,7 +287,7 @@
         <div class="p-4 rounded-4 shadow-sm border bg-white h-100">
           <div class="d-flex align-items-center justify-content-between mb-3 pb-2 border-bottom">
             <h4 class="fw-bold mb-0 text-dark d-flex align-items-center gap-2" style="font-size: 1.2rem;">
-              <span class="badge bg-success text-white px-2 py-1"><i class="fa fa-chart-line me-1"></i> Ubukungu</span>
+              <i class="fa fa-chart-line text-primary"></i>
               <span>Ubukungu n'Ubucuruzi</span>
             </h4>
             <a href="{{ route('frontend.category', 'ubukungu') }}" class="text-decoration-none text-muted small fw-semibold">Reba byose &rarr;</a>
@@ -353,13 +351,13 @@
                          decoding="async"
                          onerror="this.onerror=null; this.src='{{ asset('images/logo.png') }}';">
                   </a>
-                  @if($article->category)
-                  <span class="position-absolute top-0 start-0 m-2 badge text-white fw-bold text-uppercase" style="background: {{ $article->category->color ?? '#3b82f6' }}; font-size: 0.65rem;">
-                    {{ $article->category->name }}
-                  </span>
-                  @endif
                 </div>
                 <div class="article-card-body d-flex flex-column flex-grow-1 p-3">
+                  @if($article->category)
+                  <a href="{{ route('frontend.category', $article->category->slug) }}" class="text-uppercase fw-bold text-primary text-decoration-none mb-1 d-inline-block hover-opacity" style="font-size: 0.72rem; letter-spacing: 0.5px;">
+                    {{ $article->category->name }}
+                  </a>
+                  @endif
                   <h3 style="font-size: 0.95rem; line-height: 1.35; font-weight: 700; margin-bottom: 8px;">
                     <a href="{{ route('frontend.article', $article->slug) }}" class="text-dark text-decoration-none hover-primary">
                       {{ $article->title }}

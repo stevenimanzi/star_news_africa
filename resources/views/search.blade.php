@@ -45,7 +45,7 @@
             <h6 class="fw-bold text-muted text-uppercase mb-3" style="font-size: .8rem; letter-spacing: .5px;">Ibyiciro</h6>
             <div class="d-flex flex-wrap gap-2">
                 @foreach($categories as $category)
-                <a href="{{ route('frontend.category', $category->slug) }}" class="category-badge" style="background:{{ $category->color }}">
+                <a href="{{ route('frontend.category', $category->slug) }}" class="btn btn-sm btn-outline-primary rounded-pill px-3 py-1 fw-bold" style="font-size: 0.75rem;">
                     {{ $category->name }}
                 </a>
                 @endforeach
@@ -77,7 +77,7 @@
                 </div>
                 <div class="article-card-body">
                   @if($article->category)
-                  <a href="{{ route('frontend.category', $article->category->slug) }}" class="mb-2 d-inline-block text-uppercase" style="color:{{ $article->category->color }}; font-size:0.75rem; font-weight:800; letter-spacing:0.5px; text-decoration:none;">/ {{ $article->category->name }}</a>
+                  <a href="{{ route('frontend.category', $article->category->slug) }}" class="mb-2 d-inline-block text-uppercase fw-bold text-primary text-decoration-none" style="font-size:0.75rem; letter-spacing:0.5px;">{{ $article->category->name }}</a>
                   @endif
                   <h3><a href="{{ route('frontend.article', $article->slug) }}">{{ $article->title }}</a></h3>
                   <p class="article-excerpt">{{ \Illuminate\Support\Str::limit($article->excerpt ?? strip_tags($article->content), 80) }}</p>
