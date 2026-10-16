@@ -110,9 +110,45 @@
         </div>
         @endif
 
-        <!-- Article body -->
+        <!-- Article body with in-content mixed ad -->
+        @php
+            $rawContent = $article->content ?? '';
+            $inArticleAd = trim(view('components.ad-space', ['position' => 'mid-article'])->render());
+            
+            if (!empty($inArticleAd)) {
+                $pParts = preg_split('/(<\/p>)/i', $rawContent, -1, PREG_SPLIT_DELIM_CAPTURE);
+                $pIndex = 0;
+                $injected = false;
+                $processedContent = '';
+
+                $pTotal = 0;
+                for ($k = 1; $k < count($pParts); $k += 2) {
+                    $pTotal++;
+                }
+
+                $targetIndex = $pTotal >= 3 ? 2 : 1;
+
+                for ($k = 0; $k < count($pParts); $k++) {
+                    $processedContent .= $pParts[$k];
+                    if (strcasecmp($pParts[$k], '</p>') === 0) {
+                        $pIndex++;
+                        if ($pIndex === $targetIndex && !$injected) {
+                            $processedContent .= '<div class="my-4 in-article-ad w-100">' . $inArticleAd . '</div>';
+                            $injected = true;
+                        }
+                    }
+                }
+
+                if (!$injected) {
+                    $processedContent .= '<div class="my-4 in-article-ad w-100">' . $inArticleAd . '</div>';
+                }
+            } else {
+                $processedContent = $rawContent;
+            }
+        @endphp
+
         <div class="article-body mb-4">
-          {!! $article->content !!}
+          {!! $processedContent !!}
         </div>
 
         <!-- Additional Images Gallery -->
@@ -165,8 +201,10 @@
 </div>
         @endif
 
-        <!-- Mid-article Ad -->
-        <x-ad-space position="mid-article" />
+        {{-- Mobile in-content ad banner right after article reading --}}
+        <div class="my-4 d-block d-lg-none">
+          <x-ad-space position="sidebar-top" />
+        </div>
 
         {{-- Social Sharing Bar --}}
         <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 py-3 border-top border-bottom mb-4">
@@ -248,6 +286,11 @@
           </div>
         </section>
         @endif
+
+        {{-- Mobile In-Content Ad between Related Articles & Comments --}}
+        <div class="my-4 d-block d-lg-none">
+          <x-ad-space position="mid-article" />
+        </div>
 
         <!-- COMMENTS SECTION -->
         <section class="comments-section border-top pt-4">

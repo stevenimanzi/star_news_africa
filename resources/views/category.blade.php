@@ -92,6 +92,15 @@
                 </div>
               </div>
             </div>
+            @if($loop->iteration == 3)
+              <div class="col-12 my-2">
+                <x-ad-space position="mid-article" />
+              </div>
+            @elseif($loop->iteration == 6)
+              <div class="col-12 my-2">
+                <x-ad-space position="sidebar-top" />
+              </div>
+            @endif
           @endforeach
         </div>
 

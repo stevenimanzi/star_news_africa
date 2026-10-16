@@ -190,6 +190,11 @@
   </div>
   @endif
 
+  <!-- Mid-Page In-Content Ad between Spotlight & Sports -->
+  <div class="my-4">
+    <x-ad-space position="mid-article" />
+  </div>
+
   <!-- ======================== 3. SPORTS HUB SECTION (IMIKINO & SIPORO) ======================== -->
   @if(isset($sportsArticles) && $sportsArticles->count() > 0)
   <div class="sports-hub-section my-5">
@@ -230,6 +235,11 @@
     </div>
   </div>
   @endif
+
+  <!-- In-Between Sections Ad Banner between Sports & Politics -->
+  <div class="my-4">
+    <x-ad-space position="sidebar-bottom" />
+  </div>
 
   <!-- ======================== 4. POLITICS & ECONOMY SPLIT SHOWCASE ======================== -->
   @if((isset($politicsArticles) && $politicsArticles->count() > 0) || (isset($economyArticles) && $economyArticles->count() > 0))
@@ -369,6 +379,15 @@
                 </div>
               </div>
             </div>
+            @if($loop->iteration == 3)
+              <div class="col-12 my-2">
+                <x-ad-space position="sidebar-top" />
+              </div>
+            @elseif($loop->iteration == 6)
+              <div class="col-12 my-2">
+                <x-ad-space position="mid-article" />
+              </div>
+            @endif
           @endforeach
         @else
             <p class="text-muted">Nta makuru aboneka.</p>
