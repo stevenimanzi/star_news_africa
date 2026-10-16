@@ -501,6 +501,17 @@
     font-weight: 400;
   }
 
+  .auth-clean-input::-ms-reveal,
+  .auth-clean-input::-ms-clear,
+  input::-ms-reveal,
+  input::-ms-clear {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+
   .auth-clean-eye {
     border: none;
     background: transparent;
@@ -732,7 +743,7 @@
               <div class="auth-field-group mb-4">
                 <div class="d-flex justify-content-between align-items-center mb-1">
                   <label class="auth-clean-label mb-0">Kode y'imibare 4 (OTP)</label>
-                  <span class="text-danger small fw-semibold" style="font-size: 11px;">⏱️ Iramara iminota 15</span>
+                  <span class="text-danger small fw-semibold" style="font-size: 11px;">Iramara iminota 15</span>
                 </div>
                 <div class="mt-2">
                   <input type="text" id="forgotOtpInput" name="otp" maxlength="4" pattern="[0-9]{4}" inputmode="numeric" class="form-control auth-otp-input w-100" placeholder="----" required autocomplete="one-time-code">

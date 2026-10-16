@@ -162,9 +162,9 @@
               </a>
 
               <div class="article-meta">
-                <span>🕒 {{ $article->published_rwanda_date ?? date('d/m/Y') }}</span>
+                <span>{{ $article->published_rwanda_date ?? date('d/m/Y') }}</span>
                 @if($article->author)
-                  <span>✍️ {{ $article->author->name }}</span>
+                  <span>&bull; {{ $article->author->name }}</span>
                 @endif
               </div>
 

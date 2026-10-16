@@ -138,6 +138,14 @@
             border-style: solid !important;
             box-shadow: 0 0 0 4px rgba(15, 43, 92, 0.12) !important;
         }
+        input::-ms-reveal,
+        input::-ms-clear {
+            display: none !important;
+            width: 0 !important;
+            height: 0 !important;
+            visibility: hidden !important;
+            pointer-events: none !important;
+        }
         .btn-submit {
             background-color: #0f2b5c;
             color: #ffffff;
@@ -206,7 +214,7 @@
                 <div class="mb-4">
                     <label class="form-label d-flex justify-content-between align-items-center mb-1">
                         <span>Kode y'imibare 4 (OTP)</span>
-                        <span class="text-danger small fw-semibold" style="font-size: 11px;">⏱️ Iramara iminota 15</span>
+                        <span class="text-danger small fw-semibold" style="font-size: 11px;">Iramara iminota 15</span>
                     </label>
                     <div class="text-center">
                         <input type="text" id="otpCodeInput" name="otp" maxlength="4" pattern="[0-9]{4}" inputmode="numeric" class="form-control otp-input-field w-100" placeholder="----" required autocomplete="one-time-code">

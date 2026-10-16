@@ -28,6 +28,16 @@
     --transition: 0.22s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+/* Suppress Microsoft Edge / IE native password reveal & clear icons */
+input::-ms-reveal,
+input::-ms-clear {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+
 /* --- Reset & Base --- */
 *,
 *::before,

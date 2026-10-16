@@ -17,7 +17,7 @@
       width: 100%;
       table-layout: fixed;
       background-color: #f1f5f9;
-      padding: 40px 16px;
+      padding: 36px 14px;
     }
     .container {
       max-width: 540px;
@@ -25,30 +25,44 @@
       background-color: #ffffff;
       border-radius: 16px;
       overflow: hidden;
-      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.06), 0 8px 10px -6px rgba(0, 0, 0, 0.03);
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
       border: 1px solid #e2e8f0;
     }
     .header {
-      background-color: #0f2b5c;
-      padding: 28px 32px;
+      background-color: #080e1a;
+      background-image: url('{{ url("images/imigongo-pattern.svg") }}');
+      background-repeat: repeat;
+      background-size: 54px 54px;
+      padding: 34px 24px 30px;
       text-align: center;
     }
     .brand-title {
       color: #ffffff;
-      font-size: 22px;
+      font-size: 23px;
       font-weight: 850;
       letter-spacing: 1px;
       margin: 0;
       text-transform: uppercase;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.5);
     }
     .brand-subtitle {
       color: #93c5fd;
       font-size: 12px;
-      margin-top: 4px;
-      letter-spacing: 0.5px;
+      margin-top: 5px;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+    .imigongo-ribbon {
+      line-height: 0;
+      font-size: 0;
+      display: block;
+      width: 100%;
+      height: 10px;
     }
     .body {
       padding: 36px 32px;
+      background-color: #ffffff;
     }
     .greeting {
       font-size: 18px;
@@ -59,18 +73,19 @@
     }
     .text {
       font-size: 15px;
-      line-height: 1.6;
+      line-height: 1.65;
       color: #475569;
       margin-top: 0;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
     }
     .otp-wrapper {
       text-align: center;
       background: #f8fafc;
       border: 1.5px solid #e2e8f0;
       border-radius: 14px;
-      padding: 24px 20px 20px;
+      padding: 24px 20px 22px;
       margin: 26px 0;
+      position: relative;
     }
     .otp-label {
       font-size: 11px;
@@ -78,7 +93,7 @@
       font-weight: 700;
       color: #64748b;
       letter-spacing: 1.8px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
     .digit-box {
       width: 52px;
@@ -99,11 +114,13 @@
       background: #fffbeb;
       border: 1px solid #fef3c7;
       color: #b45309;
-      font-size: 12.5px;
+      font-size: 12px;
       padding: 6px 14px;
       border-radius: 50px;
-      font-weight: 600;
-      margin-top: 14px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-top: 16px;
     }
     .security-card {
       background-color: #f8fafc;
@@ -113,27 +130,36 @@
       margin-top: 24px;
       font-size: 13px;
       color: #64748b;
-      line-height: 1.55;
+      line-height: 1.6;
     }
     .security-title {
       font-weight: 700;
       color: #0f172a;
       margin-bottom: 4px;
-      display: flex;
-      align-items: center;
+      text-transform: uppercase;
+      font-size: 12px;
+      letter-spacing: 0.5px;
     }
     .footer {
-      background-color: #f8fafc;
-      border-top: 1px solid #e2e8f0;
-      padding: 24px 32px;
+      background-color: #080e1a;
+      background-image: url('{{ url("images/imigongo-pattern.svg") }}');
+      background-repeat: repeat;
+      background-size: 54px 54px;
+      padding: 26px 24px;
       text-align: center;
       font-size: 12px;
-      color: #64748b;
+      color: #94a3b8;
       line-height: 1.65;
     }
     .footer a {
-      color: #0f2b5c;
+      color: #60a5fa;
       text-decoration: underline;
+    }
+    .footer-brand {
+      color: #ffffff;
+      font-weight: 700;
+      margin-bottom: 6px;
+      font-size: 13px;
     }
   </style>
 </head>
@@ -143,11 +169,44 @@
       <td align="center">
         <table class="container" role="presentation" cellpadding="0" cellspacing="0" width="100%">
           
-          <!-- Header -->
+          <!-- Top Imigongo Ribbon Band -->
+          <tr>
+            <td class="imigongo-ribbon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 10" width="100%" height="10" preserveAspectRatio="none" style="display:block; width:100%; height:10px;">
+                <defs>
+                  <pattern id="imigongo-top" width="20" height="10" patternUnits="userSpaceOnUse">
+                    <polygon points="0,0 10,10 20,0" fill="#ffffff" opacity="0.9"/>
+                    <polygon points="0,10 10,0 20,10" fill="#0f2b5c" opacity="0.95"/>
+                    <polygon points="5,5 10,10 15,5 10,0" fill="#dc2626"/>
+                  </pattern>
+                </defs>
+                <rect width="100%" height="10" fill="url(#imigongo-top)"/>
+              </svg>
+            </td>
+          </tr>
+
+          <!-- Header with Dark Imigongo Pattern Background -->
           <tr>
             <td class="header">
-              <h1 class="brand-title">Star News Africa</h1>
+              <a href="{{ url('/') }}" style="text-decoration: none;">
+                <h1 class="brand-title">Star News Africa</h1>
+              </a>
               <div class="brand-subtitle">Africa's Premier Trusted Digital News Platform</div>
+            </td>
+          </tr>
+
+          <!-- Middle Imigongo Ribbon Band -->
+          <tr>
+            <td class="imigongo-ribbon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 8" width="100%" height="8" preserveAspectRatio="none" style="display:block; width:100%; height:8px;">
+                <defs>
+                  <pattern id="imigongo-mid" width="16" height="8" patternUnits="userSpaceOnUse">
+                    <polygon points="0,0 8,8 16,0" fill="#0f2b5c"/>
+                    <polygon points="0,8 8,0 16,8" fill="#dc2626"/>
+                  </pattern>
+                </defs>
+                <rect width="100%" height="8" fill="url(#imigongo-mid)"/>
+              </svg>
             </td>
           </tr>
 
@@ -181,27 +240,44 @@
 
                 <div>
                   <span class="badge-expiry">
-                    ⏱️ Code expires in <strong>15 minutes</strong>
+                    Code expires in 15 minutes
                   </span>
                 </div>
               </div>
 
               <p class="text" style="font-size: 14px; margin-bottom: 0;">
-                Enter this code in your open browser window. Once verified, you will be prompted to create your new password.
+                Enter this code in your browser window. Once verified, you will be prompted to create your new password.
               </p>
 
               <!-- Security Notice -->
               <div class="security-card">
-                <div class="security-title">🛡️ Security Reminder</div>
+                <div class="security-title">Security Notice</div>
                 Never share this code with anyone. Star News Africa staff will never ask for your verification code. If you did not make this request, you can safely ignore this email — your account remains fully secure.
               </div>
             </td>
           </tr>
 
-          <!-- Footer -->
+          <!-- Bottom Imigongo Ribbon Band -->
+          <tr>
+            <td class="imigongo-ribbon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 10" width="100%" height="10" preserveAspectRatio="none" style="display:block; width:100%; height:10px;">
+                <defs>
+                  <pattern id="imigongo-bot" width="20" height="10" patternUnits="userSpaceOnUse">
+                    <polygon points="0,0 10,10 20,0" fill="#ffffff" opacity="0.9"/>
+                    <polygon points="0,10 10,0 20,10" fill="#0f2b5c" opacity="0.95"/>
+                    <polygon points="5,5 10,10 15,5 10,0" fill="#dc2626"/>
+                  </pattern>
+                </defs>
+                <rect width="100%" height="10" fill="url(#imigongo-bot)"/>
+              </svg>
+            </td>
+          </tr>
+
+          <!-- Footer with Dark Imigongo Pattern Background -->
           <tr>
             <td class="footer">
-              This automated notification was sent by <strong>Star News Africa</strong>.<br>
+              <div class="footer-brand">Star News Africa</div>
+              This automated notification was sent to your registered email.<br>
               Need assistance? Contact our support desk at <a href="mailto:support@starnewsafrica.com">support@starnewsafrica.com</a>.<br>
               &copy; 2026 Star News Africa Ltd. Kigali, Rwanda. All rights reserved.
             </td>

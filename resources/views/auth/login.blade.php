@@ -105,6 +105,14 @@
             background-color: white;
             box-shadow: 0 0 0 4px rgba(26, 86, 219, 0.1);
         }
+        input::-ms-reveal,
+        input::-ms-clear {
+            display: none !important;
+            width: 0 !important;
+            height: 0 !important;
+            visibility: hidden !important;
+            pointer-events: none !important;
+        }
         .password-container {
             position: relative;
         }
