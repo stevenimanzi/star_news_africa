@@ -450,7 +450,7 @@
             </p>
             <div class="d-flex flex-column gap-2">
               <a href="https://whatsapp.com/channel/0029Vb7Wwcc7tkj5yPFw4134" target="_blank" rel="noopener nofollow" class="btn btn-success fw-bold shadow-sm d-flex align-items-center justify-content-center gap-2 py-2" style="border-radius: 8px;">
-                <i class="fab fa-whatsapp fa-lg"></i> Injira kuri WhatsApp Channel
+                <i class="fab fa-whatsapp fa-lg"></i> Join our WhatsApp Channel
               </a>
             </div>
           </div>
