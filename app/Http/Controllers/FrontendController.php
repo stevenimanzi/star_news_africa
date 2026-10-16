@@ -13,13 +13,77 @@ class FrontendController extends Controller
 {
     public function index()
     {
+        $page = (int) request()->input('page', 1);
+
         // 1. Hero Article: strictly the newest published article at the top
         $heroArticle = Article::with(['category', 'author'])
             ->where('status', 'published')
             ->latest('published_at')
             ->first();
 
-        // 2. Latest Articles (strictly sorted by newest published_at, excluding hero)
+        // 2. Side Bento Articles (2 latest articles beside hero)
+        $sideBentoArticles = Article::with(['category', 'author'])
+            ->where('status', 'published')
+            ->when($heroArticle, fn($q) => $q->where('id', '!=', $heroArticle->id))
+            ->latest('published_at')
+            ->take(2)
+            ->get();
+
+        $bentoIds = array_filter(array_merge(
+            $heroArticle ? [$heroArticle->id] : [],
+            $sideBentoArticles->pluck('id')->all()
+        ));
+
+        // 3. Spotlight Section (CNN-inspired dark showcase: 1 big card + 1 top lead + 4 stacked items)
+        $spotlightArticles = Article::with(['category', 'author'])
+            ->where('status', 'published')
+            ->whereNotIn('id', $bentoIds)
+            ->latest('published_at')
+            ->take(6)
+            ->get();
+
+        if ($spotlightArticles->count() < 3) {
+            $spotlightArticles = Article::with(['category', 'author'])
+                ->where('status', 'published')
+                ->latest('published_at')
+                ->take(6)
+                ->get();
+        }
+
+        // 4. Category Showcase: Sports (Imikino)
+        $sportsCategory = Category::where('slug', 'imikino')->first();
+        $sportsArticles = $sportsCategory
+            ? Article::with(['category', 'author'])
+                ->where('status', 'published')
+                ->where('category_id', $sportsCategory->id)
+                ->latest('published_at')
+                ->take(4)
+                ->get()
+            : collect();
+
+        // Politics (Politiki)
+        $politicsCategory = Category::where('slug', 'politiki')->first();
+        $politicsArticles = $politicsCategory
+            ? Article::with(['category', 'author'])
+                ->where('status', 'published')
+                ->where('category_id', $politicsCategory->id)
+                ->latest('published_at')
+                ->take(4)
+                ->get()
+            : collect();
+
+        // Economy (Ubukungu)
+        $economyCategory = Category::where('slug', 'ubukungu')->first();
+        $economyArticles = $economyCategory
+            ? Article::with(['category', 'author'])
+                ->where('status', 'published')
+                ->where('category_id', $economyCategory->id)
+                ->latest('published_at')
+                ->take(4)
+                ->get()
+            : collect();
+
+        // 5. Main Feed: Latest Articles (24 per page)
         $articlesQuery = Article::with(['category', 'author'])
             ->where('status', 'published')
             ->latest('published_at');
@@ -28,17 +92,29 @@ class FrontendController extends Controller
             $articlesQuery->where('id', '!=', $heroArticle->id);
         }
 
-        // Increased number of articles displayed on home page (24 articles)
         $latestArticles = $articlesQuery->paginate(24);
 
-        // 3. Trending Articles (most viewed)
+        // 6. Ranked Trending Articles (Leaderboard #1 to #6)
         $trendingArticles = Article::with(['category', 'author'])
             ->where('status', 'published')
             ->orderBy('views', 'desc')
-            ->take(8)
+            ->take(6)
             ->get();
 
-        return view('welcome', compact('heroArticle', 'latestArticles', 'trendingArticles'));
+        return view('welcome', compact(
+            'heroArticle',
+            'sideBentoArticles',
+            'spotlightArticles',
+            'sportsCategory',
+            'sportsArticles',
+            'politicsCategory',
+            'politicsArticles',
+            'economyCategory',
+            'economyArticles',
+            'latestArticles',
+            'trendingArticles',
+            'page'
+        ));
     }
 
     public function category($slug)
