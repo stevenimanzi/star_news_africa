@@ -127,7 +127,7 @@
 
       <!-- Pagination -->
       @if(isset($latestArticles) && $latestArticles->hasPages())
-      <div class="d-flex justify-content-center mb-5">
+      <div class="w-100 my-4 pb-4">
           {{ $latestArticles->links('pagination::bootstrap-5') }}
       </div>
       @endif

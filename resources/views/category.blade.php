@@ -96,7 +96,7 @@
         </div>
 
         <!-- Pagination -->
-        <div class="d-flex justify-content-center mb-5">
+        <div class="w-100 my-4 pb-4">
             {{ $articles->links('pagination::bootstrap-5') }}
         </div>
       @endif
