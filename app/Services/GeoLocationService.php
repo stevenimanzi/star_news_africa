@@ -123,6 +123,37 @@ class GeoLocationService
     }
 
     /**
+     * Get the Flag CDN image URL for an ISO 2-letter country code.
+     */
+    public static function countryFlagUrl(?string $code): string
+    {
+        if (!$code || strlen($code) !== 2) {
+            return 'https://flagcdn.com/w40/un.png';
+        }
+
+        $code = strtolower($code);
+        return "https://flagcdn.com/w40/{$code}.png";
+    }
+
+    /**
+     * Render an HTML img element for the country flag.
+     * Works consistently across all operating systems including Windows laptops and PCs.
+     */
+    public static function countryFlagImg(?string $code, int $width = 20, int $height = 14, string $class = 'country-flag-sm'): string
+    {
+        $safeCode = strtoupper($code ?: 'UN');
+        $url = self::countryFlagUrl($code);
+        $url2x = str_replace('/w40/', '/w80/', $url);
+
+        return '<img src="' . htmlspecialchars($url, ENT_QUOTES, 'UTF-8') . '" ' .
+               'srcset="' . htmlspecialchars($url2x, ENT_QUOTES, 'UTF-8') . ' 2x" ' .
+               'width="' . $width . '" height="' . $height . '" ' .
+               'alt="' . htmlspecialchars($safeCode, ENT_QUOTES, 'UTF-8') . '" ' .
+               'class="' . htmlspecialchars($class, ENT_QUOTES, 'UTF-8') . '" ' .
+               'loading="lazy" onerror="this.style.display=\'none\'">';
+    }
+
+    /**
      * Convert an ISO 2-letter country code to a Unicode flag emoji.
      */
     public static function countryFlag(?string $code): string

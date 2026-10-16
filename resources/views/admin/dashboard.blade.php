@@ -123,10 +123,31 @@
     .country-row:last-child {
         border-bottom: none;
     }
-    .country-flag {
-        font-size: 20px;
-        line-height: 1;
+    .country-flag-img {
+        width: 24px;
+        height: 16px;
+        object-fit: cover;
+        border-radius: 2px;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.15);
         margin-right: 8px;
+        vertical-align: middle;
+        display: inline-block;
+        border: 1px solid rgba(0,0,0,0.1);
+        background: #f8fafc;
+        flex-shrink: 0;
+    }
+    .country-flag-sm {
+        width: 18px;
+        height: 12px;
+        object-fit: cover;
+        border-radius: 2px;
+        box-shadow: 0 1px 2px rgba(0,0,0,0.12);
+        margin-right: 6px;
+        vertical-align: middle;
+        display: inline-block;
+        border: 1px solid rgba(0,0,0,0.1);
+        background: #f8fafc;
+        flex-shrink: 0;
     }
     .progress-compact {
         height: 6px;
@@ -340,7 +361,14 @@
                     <div>
                         <div class="country-row">
                             <div class="d-flex align-items-center">
-                                <span class="country-flag">{{ $country->flag }}</span>
+                                @php $cCode = strtolower($country->country_code ?: 'un'); @endphp
+                                <img src="https://flagcdn.com/w40/{{ $cCode }}.png"
+                                     srcset="https://flagcdn.com/w80/{{ $cCode }}.png 2x"
+                                     width="24" height="16"
+                                     alt="{{ $country->country_code }}"
+                                     class="country-flag-img"
+                                     loading="lazy"
+                                     onerror="this.style.display='none'">
                                 <div>
                                     <span class="fw-bold text-dark fs-6">{{ $country->country }}</span>
                                     <span class="text-muted small ms-1">({{ $country->country_code }})</span>
@@ -381,9 +409,14 @@
                     @foreach($topCities as $city)
                     <li class="d-flex align-items-center justify-content-between py-2 border-bottom">
                         <div class="d-flex align-items-center">
-                            <span class="badge bg-light text-dark border me-2">
-                                {{ \App\Services\GeoLocationService::countryFlag($city->country_code) }}
-                            </span>
+                            @php $cityCode = strtolower($city->country_code ?: 'un'); @endphp
+                            <img src="https://flagcdn.com/w40/{{ $cityCode }}.png"
+                                 srcset="https://flagcdn.com/w80/{{ $cityCode }}.png 2x"
+                                 width="20" height="14"
+                                 alt="{{ $city->country_code }}"
+                                 class="country-flag-sm me-2"
+                                 loading="lazy"
+                                 onerror="this.style.display='none'">
                             <div>
                                 <strong class="text-dark d-block" style="font-size: 13px;">{{ $city->city }}</strong>
                                 <small class="text-muted">{{ $city->country }}</small>
@@ -430,7 +463,14 @@
                             @foreach($recentVisitors as $log)
                             <tr>
                                 <td>
-                                    <span class="me-1">{{ $log->flag }}</span>
+                                    @php $logCode = strtolower($log->country_code ?: 'un'); @endphp
+                                    <img src="https://flagcdn.com/w40/{{ $logCode }}.png"
+                                         srcset="https://flagcdn.com/w80/{{ $logCode }}.png 2x"
+                                         width="18" height="12"
+                                         alt="{{ $log->country_code }}"
+                                         class="country-flag-sm"
+                                         loading="lazy"
+                                         onerror="this.style.display='none'">
                                     <strong>{{ $log->city ?: $log->country }}</strong>, {{ $log->country_code }}
                                 </td>
                                 <td style="max-width: 140px;" class="text-truncate" title="{{ $log->article->title ?? $log->url }}">

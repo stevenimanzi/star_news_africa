@@ -44,6 +44,7 @@ class AdminController extends Controller
                 ->get()
                 ->map(function ($item) use ($totalPageViews) {
                     $item->flag = GeoLocationService::countryFlag($item->country_code);
+                    $item->flag_url = GeoLocationService::countryFlagUrl($item->country_code);
                     $item->percentage = $totalPageViews > 0 ? round(($item->visit_count / $totalPageViews) * 100, 1) : 0;
                     return $item;
                 });
@@ -62,6 +63,7 @@ class AdminController extends Controller
                 ->get()
                 ->map(function ($visitor) {
                     $visitor->flag = GeoLocationService::countryFlag($visitor->country_code);
+                    $visitor->flag_url = GeoLocationService::countryFlagUrl($visitor->country_code);
                     return $visitor;
                 });
         } else {
@@ -95,6 +97,7 @@ class AdminController extends Controller
                 ->get()
                 ->map(function ($item) use ($totalPageViews) {
                     $item->flag = GeoLocationService::countryFlag($item->country_code);
+                    $item->flag_url = GeoLocationService::countryFlagUrl($item->country_code);
                     $item->percentage = $totalPageViews > 0 ? round(($item->visit_count / $totalPageViews) * 100, 1) : 0;
                     return $item;
                 });
@@ -115,6 +118,7 @@ class AdminController extends Controller
                 ->get()
                 ->map(function ($visitor) {
                     $visitor->flag = GeoLocationService::countryFlag($visitor->country_code);
+                    $visitor->flag_url = GeoLocationService::countryFlagUrl($visitor->country_code);
                     return $visitor;
                 });
         }
