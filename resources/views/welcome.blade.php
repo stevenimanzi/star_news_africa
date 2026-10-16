@@ -438,23 +438,19 @@
           </div>
         </div>
 
-        <!-- WhatsApp & Telegram Community Channel Banner -->
-        <div class="card border-0 rounded-4 shadow-sm p-4 text-white position-relative overflow-hidden" style="background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);">
+        <!-- WhatsApp Community Channel Banner -->
+        <div class="card border rounded-4 shadow-sm p-4 bg-white position-relative overflow-hidden">
           <div class="position-relative" style="z-index: 2;">
             <div class="d-flex align-items-center gap-2 mb-2">
               <span class="badge bg-success text-white px-2 py-1"><i class="fab fa-whatsapp me-1"></i> WhatsApp</span>
-              <span class="badge bg-info text-dark px-2 py-1"><i class="fab fa-telegram me-1"></i> Telegram</span>
             </div>
-            <h5 class="fw-bold mb-2" style="font-size: 1.1rem;">Amakuru mu Kiganza Cyawe!</h5>
-            <p class="small text-light opacity-90 mb-3" style="font-size: 0.82rem; line-height: 1.45;">
+            <h5 class="fw-bold text-dark mb-2" style="font-size: 1.1rem;">Amakuru mu Kiganza Cyawe!</h5>
+            <p class="small text-muted mb-3" style="font-size: 0.85rem; line-height: 1.5;">
               Kurikirana amakuru yizewe, yihuse kandi asesenguye ako kanya kuri terefone yawe.
             </p>
             <div class="d-flex flex-column gap-2">
-              <a href="https://whatsapp.com" target="_blank" rel="noopener nofollow" class="btn btn-success btn-sm fw-bold shadow-sm d-flex align-items-center justify-content-center gap-2" style="border-radius: 8px;">
+              <a href="https://whatsapp.com/channel/0029Vb7Wwcc7tkj5yPFw4134" target="_blank" rel="noopener nofollow" class="btn btn-success fw-bold shadow-sm d-flex align-items-center justify-content-center gap-2 py-2" style="border-radius: 8px;">
                 <i class="fab fa-whatsapp fa-lg"></i> Injira kuri WhatsApp Channel
-              </a>
-              <a href="https://telegram.org" target="_blank" rel="noopener nofollow" class="btn btn-outline-light btn-sm fw-bold d-flex align-items-center justify-content-center gap-2" style="border-radius: 8px;">
-                <i class="fab fa-telegram fa-lg"></i> Kurikira kuri Telegram
               </a>
             </div>
           </div>
