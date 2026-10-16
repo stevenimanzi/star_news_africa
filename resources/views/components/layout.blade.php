@@ -55,8 +55,8 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"></noscript>
 <!-- Site CSS -->
-<link rel="preload" href="{{ asset('css/style.css?v=1791885500') }}" as="style">
-<link rel="stylesheet" href="{{ asset('css/style.css?v=1791885500') }}">
+<link rel="preload" href="{{ asset('css/style.css?v=1792159000') }}" as="style">
+<link rel="stylesheet" href="{{ asset('css/style.css?v=1792159000') }}">
 
 @stack('head')
 <style>
@@ -129,9 +129,26 @@ font {
         <span class="d-none d-md-flex align-items-center"><i class="fa fa-clock me-2"></i><span id="live-clock"></span></span>
       </div>
       <div class="top-bar-right d-flex align-items-center gap-3 h-100 text-light" style="font-size: 0.85rem; font-weight: 500;">
-        <span class="d-none d-lg-flex align-items-center" title="Iteganyagihe"><i class="fa fa-cloud-sun text-warning me-2" style="font-size: 1rem;"></i> Kigali, 24°C</span>
-        <span class="top-bar-divider d-none d-lg-block"></span>
-        <span class="d-none d-md-flex align-items-center" title="Ivunjisha" style="min-width: 140px;"><i class="fa fa-chart-line text-white me-2"></i> <span id="live-currency-display" style="transition: opacity 0.4s ease-in-out;">1 USD = 1,478 RWF</span></span>
+        <div class="imigongo-live-card d-none d-md-flex align-items-center" title="Iteganyagihe n'Ivunjisha">
+          <div class="imigongo-badge-icon" title="Umuco Nyarwanda - Imigongo">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <polygon points="12,2 22,12 12,22 2,12" stroke="#e63946" stroke-width="2.2" fill="none"/>
+              <polygon points="12,6 18,12 12,18 6,12" stroke="#ffffff" stroke-width="1.8" fill="rgba(255,255,255,0.15)"/>
+              <polygon points="12,9 15,12 12,15 9,12" fill="#ffffff"/>
+            </svg>
+          </div>
+          <div class="imigongo-card-content d-flex align-items-center">
+            <span class="imigongo-weather d-none d-lg-flex align-items-center" title="Iteganyagihe i Kigali">
+              <i class="fa fa-cloud-sun text-warning me-1.5" style="font-size: 0.95rem;"></i>
+              <span class="fw-semibold">Kigali, 24°C</span>
+            </span>
+            <span class="imigongo-card-sep d-none d-lg-block"></span>
+            <span class="imigongo-currency d-flex align-items-center" title="Ivunjisha ry'uyu munsi">
+              <i class="fa fa-chart-line text-info me-1.5" style="font-size: 0.95rem;"></i>
+              <span id="live-currency-display" class="fw-bold" style="transition: opacity 0.4s ease-in-out; min-width: 135px;">1 USD = 1,478 RWF</span>
+            </span>
+          </div>
+        </div>
         <span class="top-bar-divider d-none d-md-block"></span>
         <a href="{{ route('frontend.advertise') }}" class="text-white text-decoration-none hover-opacity d-none d-sm-flex"><i class="fa fa-bullhorn me-1"></i> Advertise</a>
         <span class="top-bar-divider d-none d-sm-block"></span>
@@ -206,8 +223,19 @@ font {
         <span class="navbar-toggler-icon"></span>
       </button>
       <div class="collapse navbar-collapse" id="mainNav">
-        <div class="d-flex d-lg-none align-items-center justify-content-between text-white py-2 px-3 my-2 rounded" style="background: rgba(255, 255, 255, 0.12); font-size: 0.82rem;">
-          <div class="d-flex align-items-center"><i class="fa fa-chart-line text-white me-2"></i> <span id="live-currency-mobile" style="transition: opacity 0.4s ease-in-out;">1 USD = 1,478 RWF</span></div>
+        <div class="d-flex d-lg-none align-items-center justify-content-between text-white py-2 px-3 my-2 rounded imigongo-mobile-card" style="font-size: 0.82rem;">
+          <div class="d-flex align-items-center gap-2">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" class="flex-shrink-0">
+              <polygon points="12,2 22,12 12,22 2,12" stroke="#e63946" stroke-width="2" fill="none"/>
+              <polygon points="12,6 18,12 12,18 6,12" stroke="#ffffff" stroke-width="1.5" fill="none"/>
+              <polygon points="12,9 15,12 12,15 9,12" fill="#ffffff"/>
+            </svg>
+            <div class="d-flex align-items-center gap-2">
+              <span><i class="fa fa-cloud-sun text-warning me-1"></i> Kigali, 24°C</span>
+              <span class="opacity-50">|</span>
+              <div class="d-flex align-items-center"><i class="fa fa-chart-line text-info me-1.5"></i> <span id="live-currency-mobile" style="transition: opacity 0.4s ease-in-out;">1 USD = 1,478 RWF</span></div>
+            </div>
+          </div>
           {{-- Theme Switcher Button Mobile (Hidden per request, functionality preserved)
           <button type="button" class="btn btn-sm text-white p-0 border-0 d-flex align-items-center" onclick="toggleDarkMode()" title="Hindura Urumuri">
             <i class="fa fa-moon" id="themeToggleIconMobile"></i>

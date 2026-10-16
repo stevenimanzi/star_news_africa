@@ -78,13 +78,114 @@ img {
    TOP BAR
    ============================================================ */
 #top-bar {
-    background: var(--secondary);
-    color: rgba(255, 255, 255, 0.82);
+    background-color: #0c172a;
+    background-image: 
+        linear-gradient(180deg, rgba(12, 23, 42, 0.88) 0%, rgba(15, 23, 42, 0.94) 100%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='rgba%28255,255,255,0.22%29' stroke-width='2.5' stroke-linecap='square'%3E%3Cpolygon points='32,24 40,32 32,40 24,32'/%3E%3Cpolygon points='32,16 48,32 32,48 16,32'/%3E%3Cpolygon points='32,8 56,32 32,56 8,32'/%3E%3Cpolygon points='32,0 64,32 32,64 0,32'/%3E%3Cpath d='M0,24 L24,0 M0,16 L16,0 M0,8 L8,0'/%3E%3Cpath d='M40,0 L64,24 M48,0 L64,16 M56,0 L64,8'/%3E%3Cpath d='M0,40 L24,64 M0,48 L16,64 M0,56 L8,64'/%3E%3Cpath d='M40,64 L64,40 M48,64 L64,48 M56,64 L64,56'/%3E%3C/g%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: auto, 64px 64px;
+    color: rgba(255, 255, 255, 0.92);
     font-size: 12px;
-    padding: 6px 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 6px 0 9px 0;
     position: relative;
     z-index: 1050;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
+#top-bar::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='6' viewBox='0 0 24 6'%3E%3Cpolygon points='0,0 12,6 24,0' fill='%23ffffff' opacity='0.95'/%3E%3Cpolygon points='0,6 12,0 24,6' fill='%231a56db' opacity='0.95'/%3E%3Cpolygon points='6,3 12,6 18,3 12,0' fill='%23e63946'/%3E%3C/svg%3E");
+    background-repeat: repeat-x;
+    background-size: 20px 5px;
+    z-index: 2;
+    opacity: 0.95;
+}
+
+/* Imigongo Cultural Info Card for Currency & Weather */
+.imigongo-live-card {
+    background: rgba(15, 23, 42, 0.75);
+    background-image: 
+        linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.04) 100%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='rgba%28255,255,255,0.18%29' stroke-width='2.5'%3E%3Cpolygon points='32,24 40,32 32,40 24,32'/%3E%3Cpolygon points='32,16 48,32 32,48 16,32'/%3E%3Cpolygon points='32,8 56,32 32,56 8,32'/%3E%3Cpolygon points='32,0 64,32 32,64 0,32'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: auto, 48px 48px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 50px;
+    padding: 3px 14px 3px 6px;
+    box-shadow: 
+        0 2px 8px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: all 0.25s ease;
+}
+
+.imigongo-live-card:hover {
+    border-color: rgba(255, 255, 255, 0.45);
+    background-color: rgba(15, 23, 42, 0.9);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+    transform: translateY(-1px);
+}
+
+.imigongo-badge-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #0f172a;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    margin-right: 8px;
+    flex-shrink: 0;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+.imigongo-card-sep {
+    width: 1px;
+    height: 14px;
+    background: rgba(255, 255, 255, 0.28);
+    margin: 0 10px;
+}
+
+.imigongo-weather {
+    font-size: 0.82rem;
+    color: #f1f5f9;
+    white-space: nowrap;
+}
+
+.imigongo-currency {
+    font-size: 0.82rem;
+    color: #ffffff;
+    white-space: nowrap;
+}
+
+/* Mobile Imigongo Navigation Card */
+.imigongo-mobile-card {
+    background: #0f172a;
+    background-image: 
+        linear-gradient(135deg, rgba(15, 23, 42, 0.9) 0%, rgba(30, 58, 95, 0.9) 100%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='rgba%28255,255,255,0.18%29' stroke-width='2.5'%3E%3Cpolygon points='32,24 40,32 32,40 24,32'/%3E%3Cpolygon points='32,16 48,32 32,48 16,32'/%3E%3Cpolygon points='32,8 56,32 32,56 8,32'/%3E%3Cpolygon points='32,0 64,32 32,64 0,32'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: auto, 48px 48px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    position: relative;
+    overflow: hidden;
+}
+
+.imigongo-mobile-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='6' viewBox='0 0 24 6'%3E%3Cpolygon points='0,0 12,6 24,0' fill='%23ffffff' opacity='0.95'/%3E%3Cpolygon points='0,6 12,0 24,6' fill='%231a56db' opacity='0.95'/%3E%3Cpolygon points='6,3 12,6 18,3 12,0' fill='%23e63946'/%3E%3C/svg%3E");
+    background-repeat: repeat-x;
+    background-size: 16px 3px;
 }
 
 #top-bar .social-icon {
