@@ -190,9 +190,9 @@
   </div>
   @endif
 
-  <!-- Mid-Page In-Content Ad between Spotlight & Sports -->
-  <div class="my-4">
-    <x-ad-space position="mid-article" />
+  <!-- Mid-Page In-Content Ad between Spotlight & Sports (Mobile only, on laptop ads stay in sidebar) -->
+  <div class="my-4 d-block d-lg-none">
+    <x-ad-space position="mid-article,sidebar-top" />
   </div>
 
   <!-- ======================== 3. SPORTS HUB SECTION (IMIKINO & SIPORO) ======================== -->
@@ -236,8 +236,8 @@
   </div>
   @endif
 
-  <!-- In-Between Sections Ad Banner between Sports & Politics -->
-  <div class="my-4">
+  <!-- In-Between Sections Ad Banner between Sports & Politics (Mobile only) -->
+  <div class="my-4 d-block d-lg-none">
     <x-ad-space position="sidebar-bottom" />
   </div>
 
@@ -380,12 +380,12 @@
               </div>
             </div>
             @if($loop->iteration == 3)
-              <div class="col-12 my-2">
-                <x-ad-space position="sidebar-top" />
+              <div class="col-12 my-2 d-block d-lg-none">
+                <x-ad-space position="sidebar-top,mid-article" />
               </div>
             @elseif($loop->iteration == 6)
-              <div class="col-12 my-2">
-                <x-ad-space position="mid-article" />
+              <div class="col-12 my-2 d-block d-lg-none">
+                <x-ad-space position="sidebar-bottom" />
               </div>
             @endif
           @endforeach

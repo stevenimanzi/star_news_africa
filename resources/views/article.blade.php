@@ -401,138 +401,286 @@
 </div>
 
 {{-- READER AUTH MODAL --}}
+{{-- READER AUTH MODAL (CLEAN MODERN PURE-WHITE DESIGN) --}}
 <style>
-  .auth-input-group .form-control {
-    border-radius: 12px;
-    border: 1.5px solid #e2e8f0;
-    background-color: #f8fafc;
-    padding: 12px 16px 12px 48px;
-    font-size: 15px;
+  #readerLoginModal .modal-content {
+    background: #ffffff !important;
+    border-radius: 28px;
+    border: none;
+    box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.25), 0 0 1px 1px rgba(0, 0, 0, 0.04);
+    overflow: hidden;
+  }
+
+  .auth-card-title {
+    font-size: 26px;
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: -0.5px;
+  }
+
+  .auth-segment-wrap {
+    background: #f1f5f9;
+    border-radius: 9999px;
+    padding: 4px;
+    display: flex;
+    max-width: 290px;
+    margin: 0 auto 24px;
+    border: 1px solid #e2e8f0;
+  }
+
+  .auth-segment-btn {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 8px 16px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #64748b;
+    border-radius: 9999px;
     transition: all 0.2s ease;
-    box-shadow: none;
+    cursor: pointer;
   }
-  .auth-input-group .form-control:focus {
-    border-color: #1a56db;
-    background-color: #fff;
-    box-shadow: 0 0 0 4px rgba(26, 86, 219, 0.1);
+
+  .auth-segment-btn.active {
+    background: #ffffff;
+    color: #0f172a;
+    font-weight: 700;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
   }
-  .auth-input-icon {
-    position: absolute;
-    left: 18px;
-    top: 50%;
-    transform: translateY(-50%);
+
+  .auth-clean-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: #475569;
+    margin-bottom: 6px;
+  }
+
+  .auth-clean-input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    border-bottom: 2px solid #e2e8f0;
+    padding: 4px 0 8px 0;
+    transition: border-color 0.25s ease;
+  }
+
+  .auth-clean-input-wrap:focus-within {
+    border-bottom-color: #0f2b5c;
+  }
+
+  .auth-clean-icon {
     color: #94a3b8;
-    font-size: 16px;
-    pointer-events: none;
+    font-size: 15px;
+    width: 20px;
+    flex-shrink: 0;
     transition: color 0.2s ease;
   }
-  .auth-input-group .form-control:focus ~ .auth-input-icon,
-  .auth-input-group .form-control:not(:placeholder-shown) ~ .auth-input-icon {
-    color: #1a56db;
+
+  .auth-clean-input-wrap:focus-within .auth-clean-icon {
+    color: #0f2b5c;
   }
-  .auth-btn-submit {
-    border-radius: 12px;
-    background: linear-gradient(135deg, #1a56db, #1e3a5f);
+
+  .auth-clean-input {
+    border: none !important;
+    outline: none !important;
+    background: transparent !important;
+    width: 100%;
+    font-size: 14.5px;
+    color: #0f172a;
+    padding: 0 10px;
+    font-family: inherit;
+    font-weight: 500;
+    box-shadow: none !important;
+  }
+
+  .auth-clean-input::placeholder {
+    color: #94a3b8;
+    font-size: 13px;
+    font-weight: 400;
+  }
+
+  .auth-clean-eye {
     border: none;
-    padding: 14px;
-    font-size: 16px;
-    font-weight: 600;
-    transition: transform 0.2s, box-shadow 0.2s;
+    background: transparent;
+    color: #94a3b8;
+    cursor: pointer;
+    padding: 4px 6px;
+    font-size: 14px;
+    flex-shrink: 0;
+    transition: color 0.2s ease;
   }
-  .auth-btn-submit:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(26, 86, 219, 0.25);
+
+  .auth-clean-eye:hover {
+    color: #0f2b5c;
   }
-  .auth-tabs-container {
-    background: #f1f5f9;
-    border-radius: 14px;
-    padding: 6px;
-    display: flex;
-    margin-bottom: 24px;
-  }
-  .auth-tabs-container .nav-link {
-    border-radius: 10px;
+
+  .auth-clean-forgot {
+    font-size: 12px;
     color: #64748b;
-    font-weight: 600;
-    padding: 10px 0;
-    transition: all 0.2s;
+    text-decoration: none;
+    transition: color 0.2s;
   }
-  .auth-tabs-container .nav-link.active {
-    background: #fff;
-    color: #1a56db;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+
+  .auth-clean-forgot:hover {
+    color: #0f2b5c;
+    text-decoration: underline;
+  }
+
+  .auth-clean-btn {
+    width: 100%;
+    border-radius: 9999px;
+    padding: 13px 24px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    border: none;
+    background: #0f2b5c;
+    color: #ffffff;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 14px rgba(15, 43, 92, 0.22);
+  }
+
+  .auth-clean-btn:hover {
+    background: #173b75;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 22px rgba(15, 43, 92, 0.32);
+  }
+
+  .auth-clean-btn:active {
+    transform: translateY(0);
+  }
+
+  .auth-clean-footer {
+    border-top: 1px solid #f1f5f9;
+  }
+
+  .auth-clean-switch {
+    color: #0f2b5c !important;
+    font-weight: 700 !important;
+  }
+
+  .auth-clean-switch:hover {
+    text-decoration: underline !important;
   }
 </style>
 
 <div class="modal fade" id="readerLoginModal" tabindex="-1" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered" style="max-width:440px;">
-    <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+    <div class="modal-content border-0 position-relative p-4 p-sm-5">
       
-      {{-- Header --}}
-      <div class="modal-header border-0 pb-0 position-relative bg-white pt-4 px-4 flex-column align-items-center">
-        <button type="button" class="btn-close position-absolute top-0 end-0 m-3" data-bs-dismiss="modal" style="font-size: 12px;"></button>
-        <img src="{{ asset('images/logo.png') }}" alt="Star News Africa" style="height: 55px; margin-bottom: 12px;">
-        <h5 class="fw-bold text-dark mb-1">Ikaze kuri Star News</h5>
-        <p class="text-muted small mb-0">Isoko y'amakuru yizewe</p>
+      {{-- Close Button --}}
+      <button type="button" class="btn-close position-absolute top-0 end-0 m-3 shadow-none" data-bs-dismiss="modal" aria-label="Funga" style="font-size: 12px; z-index: 10;"></button>
+      
+      {{-- Brand & Header --}}
+      <div class="text-center pt-2 mb-3">
+        <img src="{{ asset('images/logo.png') }}" alt="Star News Africa" style="height: 42px; object-fit: contain;" class="mb-2">
+        <h3 class="auth-card-title mb-1" id="authModalTitle">Injira</h3>
+        <p class="text-muted small mb-0" id="authModalSubtitle">Injira muri konti yawe ya Star News</p>
       </div>
 
-      <div class="modal-body px-4 pb-5 pt-4">
-        
-        {{-- Custom Tabs --}}
-        <div class="auth-tabs-container">
-          <ul class="nav nav-pills w-100 flex-nowrap m-0" id="authTabs" role="tablist">
-            <li class="nav-item flex-fill text-center" role="presentation">
-              <button class="nav-link w-100 active" id="login-tab-btn" data-bs-toggle="tab" data-bs-target="#loginTab" type="button" role="tab">Injira</button>
-            </li>
-            <li class="nav-item flex-fill text-center" role="presentation">
-              <button class="nav-link w-100" id="register-tab-btn" data-bs-toggle="tab" data-bs-target="#registerTab" type="button" role="tab">Fungura konti</button>
-            </li>
-          </ul>
-        </div>
-
-        <div class="tab-content">
-          {{-- LOGIN --}}
-          <div class="tab-pane fade show active" id="loginTab" role="tabpanel">
-            <div id="login-error" class="alert alert-danger py-2 small d-none" style="border-radius: 8px;"></div>
-            <form id="login-form" onsubmit="readerLogin(event)">
-              <div class="mb-3 position-relative auth-input-group">
-                <input type="email" name="email" class="form-control" placeholder="Imeli yawe" required>
-                <i class="fa fa-envelope auth-input-icon"></i>
-              </div>
-              <div class="mb-4 position-relative auth-input-group">
-                <input type="password" name="password" class="form-control" placeholder="Ijambo banga" required>
-                <i class="fa fa-lock auth-input-icon"></i>
-              </div>
-              <button type="submit" id="login-submit-btn" class="btn btn-primary w-100 auth-btn-submit text-white">Injira</button>
-            </form>
-          </div>
-
-          {{-- REGISTER --}}
-          <div class="tab-pane fade" id="registerTab" role="tabpanel">
-            <div id="register-error" class="alert alert-danger py-2 small d-none" style="border-radius: 8px;"></div>
-            <form id="register-form" onsubmit="readerRegister(event)">
-              <div class="mb-3 position-relative auth-input-group">
-                <input type="text" name="name" class="form-control" placeholder="Amazina yawe" required>
-                <i class="fa fa-user auth-input-icon"></i>
-              </div>
-              <div class="mb-3 position-relative auth-input-group">
-                <input type="email" name="email" class="form-control" placeholder="Imeli yawe" required>
-                <i class="fa fa-envelope auth-input-icon"></i>
-              </div>
-              <div class="mb-3 position-relative auth-input-group">
-                <input type="password" name="password" class="form-control" placeholder="Ijambo banga (nibura 8)" required minlength="8">
-                <i class="fa fa-lock auth-input-icon"></i>
-              </div>
-              <div class="mb-4 position-relative auth-input-group">
-                <input type="password" name="password_confirmation" class="form-control" placeholder="Emeza ijambo banga" required>
-                <i class="fa fa-check-circle auth-input-icon"></i>
-              </div>
-              <button type="submit" id="register-submit-btn" class="btn btn-primary w-100 auth-btn-submit text-white">Fungura konti</button>
-            </form>
-          </div>
-
-        </div>
+      {{-- Segmented Pill Nav --}}
+      <div class="auth-segment-wrap">
+        <button type="button" class="auth-segment-btn active" id="login-tab-btn" onclick="switchAuthTab('login')">Injira</button>
+        <button type="button" class="auth-segment-btn" id="register-tab-btn" onclick="switchAuthTab('register')">Fungura konti</button>
       </div>
+
+      <div class="tab-content">
+        {{-- LOGIN TAB --}}
+        <div class="tab-pane fade show active" id="loginTab" role="tabpanel">
+          <div id="login-error" class="alert alert-danger py-2 small d-none" style="border-radius: 10px;"></div>
+          
+          <form id="login-form" onsubmit="readerLogin(event)">
+            <div class="auth-field-group mb-3">
+              <label class="auth-clean-label">Imeli</label>
+              <div class="auth-clean-input-wrap">
+                <i class="fa fa-envelope auth-clean-icon"></i>
+                <input type="email" name="email" class="auth-clean-input" placeholder="Andika imeli yawe" required autocomplete="email">
+              </div>
+            </div>
+
+            <div class="auth-field-group mb-2">
+              <label class="auth-clean-label">Ijambo banga</label>
+              <div class="auth-clean-input-wrap">
+                <i class="fa fa-lock auth-clean-icon"></i>
+                <input type="password" name="password" id="loginPasswordInput" class="auth-clean-input" placeholder="Andika ijambo banga" required autocomplete="current-password">
+                <button type="button" class="auth-clean-eye" onclick="togglePasswordVisibility('loginPasswordInput', this)" aria-label="Erekana ijambo banga">
+                  <i class="fa fa-eye-slash"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="d-flex justify-content-end mb-4">
+              <a href="mailto:contact@starnewsafrica.com?subject=Gusaba%20guhindura%20ijambo%20banga" class="auth-clean-forgot">Wibagiwe ijambo banga?</a>
+            </div>
+
+            <button type="submit" id="login-submit-btn" class="auth-clean-btn">INJIRA</button>
+
+            <div class="auth-clean-footer text-center mt-4 pt-3">
+              <span class="text-muted small">Nta konti ufite?</span>
+              <button type="button" class="btn btn-link p-0 ms-1 fw-bold text-decoration-none small auth-clean-switch" onclick="switchAuthTab('register')">Fungura konti</button>
+            </div>
+          </form>
+        </div>
+
+        {{-- REGISTER TAB --}}
+        <div class="tab-pane fade" id="registerTab" role="tabpanel">
+          <div id="register-error" class="alert alert-danger py-2 small d-none" style="border-radius: 10px;"></div>
+          
+          <form id="register-form" onsubmit="readerRegister(event)">
+            <div class="auth-field-group mb-3">
+              <label class="auth-clean-label">Amazina yawe</label>
+              <div class="auth-clean-input-wrap">
+                <i class="fa fa-user auth-clean-icon"></i>
+                <input type="text" name="name" class="auth-clean-input" placeholder="Andika amazina yawe" required autocomplete="name">
+              </div>
+            </div>
+
+            <div class="auth-field-group mb-3">
+              <label class="auth-clean-label">Imeli</label>
+              <div class="auth-clean-input-wrap">
+                <i class="fa fa-envelope auth-clean-icon"></i>
+                <input type="email" name="email" class="auth-clean-input" placeholder="Andika imeli yawe" required autocomplete="email">
+              </div>
+            </div>
+
+            <div class="auth-field-group mb-3">
+              <label class="auth-clean-label">Ijambo banga (nibura 8)</label>
+              <div class="auth-clean-input-wrap">
+                <i class="fa fa-lock auth-clean-icon"></i>
+                <input type="password" name="password" id="registerPasswordInput" class="auth-clean-input" placeholder="Andika ijambo banga (nibura 8)" required minlength="8" autocomplete="new-password">
+                <button type="button" class="auth-clean-eye" onclick="togglePasswordVisibility('registerPasswordInput', this)" aria-label="Erekana ijambo banga">
+                  <i class="fa fa-eye-slash"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="auth-field-group mb-4">
+              <label class="auth-clean-label">Emeza ijambo banga</label>
+              <div class="auth-clean-input-wrap">
+                <i class="fa fa-check-circle auth-clean-icon"></i>
+                <input type="password" name="password_confirmation" id="registerPasswordConfirmInput" class="auth-clean-input" placeholder="Ongera wandike ijambo banga" required autocomplete="new-password">
+                <button type="button" class="auth-clean-eye" onclick="togglePasswordVisibility('registerPasswordConfirmInput', this)" aria-label="Erekana ijambo banga">
+                  <i class="fa fa-eye-slash"></i>
+                </button>
+              </div>
+            </div>
+
+            <button type="submit" id="register-submit-btn" class="auth-clean-btn">FUNGURA KONTI</button>
+
+            <div class="auth-clean-footer text-center mt-4 pt-3">
+              <span class="text-muted small">Usanzwe ufite konti?</span>
+              <button type="button" class="btn btn-link p-0 ms-1 fw-bold text-decoration-none small auth-clean-switch" onclick="switchAuthTab('login')">Injira</button>
+            </div>
+          </form>
+        </div>
+
+      </div>
+
     </div>
   </div>
 </div>
@@ -541,14 +689,48 @@
 const IS_LOGGED_IN = {{ auth()->check() ? 'true' : 'false' }};
 const CSRF = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
 
+function togglePasswordVisibility(inputId, btn) {
+    const input = document.getElementById(inputId);
+    if (!input) return;
+    const icon = btn.querySelector('i');
+    if (input.type === 'password') {
+        input.type = 'text';
+        if (icon) { icon.classList.remove('fa-eye-slash'); icon.classList.add('fa-eye'); }
+    } else {
+        input.type = 'password';
+        if (icon) { icon.classList.remove('fa-eye'); icon.classList.add('fa-eye-slash'); }
+    }
+}
+
+function switchAuthTab(tab) {
+    const loginBtn = document.getElementById('login-tab-btn');
+    const registerBtn = document.getElementById('register-tab-btn');
+    const loginTab = document.getElementById('loginTab');
+    const registerTab = document.getElementById('registerTab');
+    const title = document.getElementById('authModalTitle');
+    const subtitle = document.getElementById('authModalSubtitle');
+
+    if (tab === 'register') {
+        if (loginBtn) loginBtn.classList.remove('active');
+        if (registerBtn) registerBtn.classList.add('active');
+        if (loginTab) loginTab.classList.remove('show', 'active');
+        if (registerTab) registerTab.classList.add('show', 'active');
+        if (title) title.textContent = 'Fungura konti';
+        if (subtitle) subtitle.textContent = 'Iyandikishe kugira ngo usangize abandi ibitekerezo';
+    } else {
+        if (registerBtn) registerBtn.classList.remove('active');
+        if (loginBtn) loginBtn.classList.add('active');
+        if (registerTab) registerTab.classList.remove('show', 'active');
+        if (loginTab) loginTab.classList.add('show', 'active');
+        if (title) title.textContent = 'Injira';
+        if (subtitle) subtitle.textContent = 'Injira muri konti yawe ya Star News';
+    }
+}
+
 function showAuthModal(tab) {
     const el = document.getElementById('readerLoginModal');
-    const modal = new bootstrap.Modal(el);
-    if (tab === 'register') {
-        document.getElementById('register-tab-btn').click();
-    } else {
-        document.getElementById('login-tab-btn').click();
-    }
+    const modal = bootstrap.Modal.getOrCreateInstance(el);
+    switchAuthTab(tab === 'register' ? 'register' : 'login');
     modal.show();
 }
 
@@ -562,7 +744,7 @@ function readerLogin(e) {
     const btn = document.getElementById('login-submit-btn');
     const errBox = document.getElementById('login-error');
     btn.disabled = true;
-    btn.innerHTML = '<i class="fa fa-spinner fa-spin me-2"></i>Tegereza...';
+    btn.innerHTML = '<i class="fa fa-spinner fa-spin me-2"></i>TEGEREZA...';
     errBox.classList.add('d-none');
 
     const data = Object.fromEntries(new FormData(document.getElementById('login-form')));
@@ -581,7 +763,7 @@ function readerLogin(e) {
             errBox.classList.remove('d-none');
         }
     })
-    .finally(() => { btn.disabled = false; btn.innerHTML = 'Injira'; });
+    .finally(() => { btn.disabled = false; btn.innerHTML = 'INJIRA'; });
 }
 
 function readerRegister(e) {
@@ -589,7 +771,7 @@ function readerRegister(e) {
     const btn = document.getElementById('register-submit-btn');
     const errBox = document.getElementById('register-error');
     btn.disabled = true;
-    btn.innerHTML = '<i class="fa fa-spinner fa-spin me-2"></i>Tegereza...';
+    btn.innerHTML = '<i class="fa fa-spinner fa-spin me-2"></i>TEGEREZA...';
     errBox.classList.add('d-none');
 
     const form = document.getElementById('register-form');
@@ -602,15 +784,13 @@ function readerRegister(e) {
     .then(r => r.json())
     .then(res => {
         if (res.success) {
-            // Show success message in the login tab and switch to it
             form.reset();
             const loginErrBox = document.getElementById('login-error');
-            loginErrBox.textContent = 'Kwiyandikisha Byagenze neza! Ubu ushobora kwinjira.';
+            loginErrBox.textContent = 'Kwiyandikisha byagenze neza! Ubu ushobora kwinjira.';
             loginErrBox.classList.remove('alert-danger', 'd-none');
             loginErrBox.classList.add('alert-success');
             
-            // Switch to login tab
-            document.getElementById('login-tab-btn').click();
+            switchAuthTab('login');
         } else {
             const msg = res.errors ? Object.values(res.errors).flat().join(' ') : (res.message || 'Habaye ikosa.');
             errBox.textContent = msg;
@@ -618,7 +798,7 @@ function readerRegister(e) {
             errBox.classList.add('alert-danger');
         }
     })
-    .finally(() => { btn.disabled = false; btn.innerHTML = 'Fungura konti'; });
+    .finally(() => { btn.disabled = false; btn.innerHTML = 'FUNGURA KONTI'; });
 }
 
 document.addEventListener('DOMContentLoaded', function() {

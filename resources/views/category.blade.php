@@ -93,12 +93,12 @@
               </div>
             </div>
             @if($loop->iteration == 3)
-              <div class="col-12 my-2">
-                <x-ad-space position="mid-article" />
+              <div class="col-12 my-2 d-block d-lg-none">
+                <x-ad-space position="mid-article,sidebar-top" />
               </div>
             @elseif($loop->iteration == 6)
-              <div class="col-12 my-2">
-                <x-ad-space position="sidebar-top" />
+              <div class="col-12 my-2 d-block d-lg-none">
+                <x-ad-space position="sidebar-bottom" />
               </div>
             @endif
           @endforeach

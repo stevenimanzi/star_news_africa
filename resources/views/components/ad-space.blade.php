@@ -1,12 +1,12 @@
-@props(['position', 'fallback' => true])
+@props(['position'])
 
 @php
     $positions = array_map('trim', explode(',', $position));
     
-    // Fetch cached active advertisement IDs for requested positions
-    $cacheKey = 'active_ad_ids_' . md5(implode('_', $positions) . ($fallback ? '_fb' : ''));
-    $activeAdIds = \Illuminate\Support\Facades\Cache::remember($cacheKey, 60, function () use ($positions, $fallback) {
-        $ids = \App\Models\Advertisement::whereIn('position', $positions)
+    // Fetch cached active advertisement IDs for requested positions ONLY (no cross-slot fallback)
+    $cacheKey = 'active_ad_ids_' . md5(implode('_', $positions));
+    $activeAdIds = \Illuminate\Support\Facades\Cache::remember($cacheKey, 60, function () use ($positions) {
+        return \App\Models\Advertisement::whereIn('position', $positions)
             ->where('is_active', true)
             ->where(function ($q) {
                 $q->whereNull('start_date')->orWhere('start_date', '<=', now());
@@ -17,22 +17,6 @@
             ->orderBy('id', 'asc')
             ->pluck('id')
             ->all();
-
-        if (empty($ids) && $fallback) {
-            $ids = \App\Models\Advertisement::where('is_active', true)
-                ->where(function ($q) {
-                    $q->whereNull('start_date')->orWhere('start_date', '<=', now());
-                })
-                ->where(function ($q) {
-                    $q->whereNull('end_date')->orWhere('end_date', '>=', now());
-                })
-                ->orderBy('id', 'asc')
-                ->limit(2)
-                ->pluck('id')
-                ->all();
-        }
-
-        return $ids;
     });
 
     $ads = !empty($activeAdIds) ? \App\Models\Advertisement::whereIn('id', $activeAdIds)->orderBy('id', 'asc')->get() : collect();
