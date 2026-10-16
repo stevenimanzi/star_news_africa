@@ -420,24 +420,24 @@
   .auth-segment-wrap {
     background: #f1f5f9;
     border-radius: 9999px;
-    padding: 4px;
-    display: flex;
-    max-width: 290px;
-    margin: 0 auto 24px;
+    padding: 3px;
+    display: inline-flex;
+    align-items: center;
     border: 1px solid #e2e8f0;
   }
 
   .auth-segment-btn {
-    flex: 1;
     border: none;
     background: transparent;
-    padding: 8px 16px;
-    font-size: 13.5px;
+    padding: 6px 16px;
+    font-size: 12.5px;
     font-weight: 600;
     color: #64748b;
     border-radius: 9999px;
     transition: all 0.2s ease;
     cursor: pointer;
+    white-space: nowrap;
+    line-height: 1.2;
   }
 
   .auth-segment-btn.active {
@@ -583,9 +583,11 @@
       </div>
 
       {{-- Segmented Pill Nav --}}
-      <div class="auth-segment-wrap">
-        <button type="button" class="auth-segment-btn active" id="login-tab-btn" onclick="switchAuthTab('login')">Injira</button>
-        <button type="button" class="auth-segment-btn" id="register-tab-btn" onclick="switchAuthTab('register')">Fungura konti</button>
+      <div class="d-flex justify-content-center mb-4">
+        <div class="auth-segment-wrap">
+          <button type="button" class="auth-segment-btn active" id="login-tab-btn" onclick="switchAuthTab('login')">Injira</button>
+          <button type="button" class="auth-segment-btn" id="register-tab-btn" onclick="switchAuthTab('register')">Fungura konti</button>
+        </div>
       </div>
 
       <div class="tab-content">
