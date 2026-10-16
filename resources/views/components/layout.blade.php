@@ -55,8 +55,8 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"></noscript>
 <!-- Site CSS -->
-<link rel="preload" href="{{ asset('css/style.css?v=1792161000') }}" as="style">
-<link rel="stylesheet" href="{{ asset('css/style.css?v=1792161000') }}">
+<link rel="preload" href="{{ asset('css/style.css?v=1792162000') }}" as="style">
+<link rel="stylesheet" href="{{ asset('css/style.css?v=1792162000') }}">
 
 @stack('head')
 <style>
@@ -116,7 +116,9 @@ font {
 </head>
 <body class="notranslate">
 
-<!-- ===== TOP BAR ===== -->
+<!-- ===== FIXED SITE HEADER (TOP BAR + PRIMARY NAVIGATION) ===== -->
+<header id="site-header" class="sticky-top">
+<!-- ===== 1. TOP BAR ===== -->
 <div id="top-bar">
   <div class="container-xl">
     <div class="d-flex justify-content-between align-items-center" style="min-height: 38px;">
@@ -182,22 +184,8 @@ font {
   </div>
 </div>
 
-@if(!empty($breakingNews))
-<!-- ===== BREAKING NEWS TICKER ===== -->
-<div id="breaking-bar">
-  <div class="container-xl">
-    <div class="d-flex align-items-center">
-      <span class="breaking-label"><i class="fa fa-bolt me-1"></i>Amakuru Agezweho</span>
-      <div class="ticker-wrap">
-        <div class="ticker-content"><a href="{{ route('frontend.article', $breakingNews->slug) }}" class="text-white text-decoration-none">{{ $breakingNews->title }}</a></div>
-      </div>
-    </div>
-  </div>
-</div>
-@endif
-
-<!-- ===== PRIMARY NAVIGATION ===== -->
-<nav id="primary-nav" class="navbar navbar-expand-lg sticky-top" style="z-index: 1030;">
+<!-- ===== 2. PRIMARY NAVIGATION ===== -->
+<nav id="primary-nav" class="navbar navbar-expand-lg">
   <div class="container-xl">
           <a href="{{ url('/') }}" class="nav-brand" aria-label="Star News Africa - Home">
         <img src="{{ asset('images/logo.png?v=1791471037') }}" alt="Star News Africa" class="nav-brand-img">
@@ -264,6 +252,7 @@ font {
     </div>
   </div>
 </nav>
+</header>
 
 <!-- Top Ad Banner -->
 <div class="container-xl">
