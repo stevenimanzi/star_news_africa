@@ -118,7 +118,7 @@
         <!-- Additional Images Gallery -->
         @if($article->images->isNotEmpty())
         <div class="article-gallery mb-4">
-  <h6 class="fw-bold mb-3"><i class="fa fa-images me-2 text-primary"></i>Andi Mafoto</h6>
+  <h6 class="fw-bold mb-3">Andi Mafoto</h6>
   
   <div id="articleImageCarousel" class="carousel slide position-relative" data-bs-ride="carousel" data-bs-interval="5000">
       @if($article->images->count() > 1)
@@ -206,7 +206,7 @@
         <section class="related-articles-section mb-4 pt-2">
           <div class="d-flex align-items-center justify-content-between mb-3 border-bottom pb-2">
             <h5 class="fw-bold mb-0 text-dark" style="font-size: 1.15rem; letter-spacing: -0.3px;">
-              <i class="fa fa-newspaper text-primary me-2"></i>Inkuru Zifitanye Isano
+              Inkuru Zifitanye Isano
             </h5>
             @if($article->category)
             <a href="{{ route('frontend.category', $article->category->slug) }}" class="small fw-bold text-decoration-none text-primary">

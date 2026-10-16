@@ -194,10 +194,7 @@
   @if(isset($sportsArticles) && $sportsArticles->count() > 0)
   <div class="sports-hub-section my-5">
     <div class="d-flex flex-column flex-sm-row align-items-start align-items-sm-center justify-content-between mb-3 pb-2 border-bottom gap-2">
-      <div class="d-flex align-items-center gap-2">
-        <i class="fa fa-futbol text-primary fs-5 flex-shrink-0"></i>
-        <h3 class="fw-bold mb-0 text-dark" style="font-size: clamp(1.15rem, 2vw, 1.35rem); letter-spacing: -0.3px;">Amakuru agezweho mu mikino</h3>
-      </div>
+      <h3 class="fw-bold mb-0 text-dark" style="font-size: clamp(1.15rem, 2vw, 1.35rem); letter-spacing: -0.3px;">Amakuru agezweho mu mikino</h3>
       <a href="{{ route('frontend.category', 'imikino') }}" class="text-decoration-none text-primary fw-bold small flex-shrink-0">
         Soma amakuru yose y'imikino <i class="fa fa-arrow-right ms-1"></i>
       </a>
@@ -243,8 +240,7 @@
       <div class="col-lg-6">
         <div class="p-4 rounded-4 shadow-sm border bg-white h-100">
           <div class="d-flex align-items-center justify-content-between mb-3 pb-2 border-bottom">
-            <h4 class="fw-bold mb-0 text-dark d-flex align-items-center gap-2" style="font-size: 1.2rem;">
-              <i class="fa fa-landmark text-primary"></i>
+            <h4 class="fw-bold mb-0 text-dark" style="font-size: 1.2rem;">
               <span>Politiki n'Imiyoborere</span>
             </h4>
             <a href="{{ route('frontend.category', 'politiki') }}" class="text-decoration-none text-muted small fw-semibold">Reba byose &rarr;</a>
@@ -286,8 +282,7 @@
       <div class="col-lg-6">
         <div class="p-4 rounded-4 shadow-sm border bg-white h-100">
           <div class="d-flex align-items-center justify-content-between mb-3 pb-2 border-bottom">
-            <h4 class="fw-bold mb-0 text-dark d-flex align-items-center gap-2" style="font-size: 1.2rem;">
-              <i class="fa fa-chart-line text-primary"></i>
+            <h4 class="fw-bold mb-0 text-dark" style="font-size: 1.2rem;">
               <span>Ubukungu n'Ubucuruzi</span>
             </h4>
             <a href="{{ route('frontend.category', 'ubukungu') }}" class="text-decoration-none text-muted small fw-semibold">Reba byose &rarr;</a>
@@ -333,7 +328,7 @@
     <div class="col-xl-8 col-lg-8">
       <div class="section-header d-flex align-items-center justify-content-between mb-3 pb-2 border-bottom">
         <h2 class="section-title mb-0" style="font-size: 1.35rem; font-weight: 800;">
-          <i class="fa fa-newspaper cat-icon text-primary me-2"></i> Amakuru Mashya Yose
+          Amakuru Mashya Yose
         </h2>
         <span class="text-muted small">Amakuru yose</span>
       </div>
@@ -399,8 +394,8 @@
         <!-- Ranked Trending Leaderboard (01 - 06) -->
         <div class="widget shadow-sm border rounded-4 overflow-hidden bg-white">
           <div class="widget-header p-3 bg-light border-bottom d-flex align-items-center justify-content-between">
-            <span class="fw-bold text-dark d-flex align-items-center gap-2" style="font-size: 0.95rem;">
-              <i class="fa fa-fire text-danger"></i> Inkuru Zisomwa Cyane
+            <span class="fw-bold text-dark" style="font-size: 0.95rem;">
+              Inkuru Zisomwa Cyane
             </span>
             <span class="badge bg-danger text-white rounded-pill px-2 py-1" style="font-size: 0.65rem;">TOP 6</span>
           </div>

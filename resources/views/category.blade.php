@@ -54,7 +54,7 @@
       @endphp
       <div class="section-header">
         <h2 class="section-title">
-          <i class="fa fa-newspaper cat-icon"></i> {{ $amakuruMashya }}
+          {{ $amakuruMashya }}
         </h2>
         <a href="{{ route('frontend.index') }}" class="section-more"><i class="fa fa-home me-1"></i>Ahabanza</a>
       </div>
