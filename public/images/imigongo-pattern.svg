@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-  <!-- Authentic Rwandan Imigongo Geometric Pattern (Amashyo & Itekerere) -->
-  <g fill="none" stroke="rgba(255, 255, 255, 0.22)" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter">
+  <!-- Authentic Rwandan Imigongo Geometric Pattern (Amashyo & Itekerere) in Dark Blue -->
+  <g fill="none" stroke="rgba(30, 58, 95, 0.18)" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
     <!-- Center Concentric Diamonds (Amashyo) -->
     <polygon points="32,24 40,32 32,40 24,32" />
     <polygon points="32,16 48,32 32,48 16,32" />
