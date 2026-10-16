@@ -199,7 +199,7 @@
         <h3 class="fw-bold mb-0 text-dark" style="font-size: 1.35rem; letter-spacing: -0.3px;">Imikino na Siporo</h3>
       </div>
       <a href="{{ route('frontend.category', 'imikino') }}" class="text-decoration-none text-primary fw-bold small">
-        Reba byose mu Mikino <i class="fa fa-arrow-right ms-1"></i>
+        Soma amakuru yose y'imikino <i class="fa fa-arrow-right ms-1"></i>
       </a>
     </div>
 
