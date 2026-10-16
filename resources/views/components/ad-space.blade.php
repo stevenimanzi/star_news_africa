@@ -1,8 +1,8 @@
 @props(['position'])
 
 @php
-    // Fetch all active advertisements for this position (5-min cache, auto-cleared on ad updates)
-    $ads = \Illuminate\Support\Facades\Cache::remember('active_ads_' . $position, 300, function () use ($position) {
+    // Fetch cached active advertisement IDs (plain array to prevent serialization issues)
+    $activeAdIds = \Illuminate\Support\Facades\Cache::remember('active_ad_ids_' . $position, 300, function () use ($position) {
         return \App\Models\Advertisement::where('position', $position)
             ->where('is_active', true)
             ->where(function ($q) {
@@ -12,8 +12,11 @@
                 $q->whereNull('end_date')->orWhere('end_date', '>=', now());
             })
             ->orderBy('id', 'asc')
-            ->get();
+            ->pluck('id')
+            ->all();
     });
+
+    $ads = !empty($activeAdIds) ? \App\Models\Advertisement::whereIn('id', $activeAdIds)->orderBy('id', 'asc')->get() : collect();
 @endphp
 
 @if($ads && $ads->isNotEmpty())
