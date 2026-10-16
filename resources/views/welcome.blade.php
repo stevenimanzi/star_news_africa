@@ -82,15 +82,15 @@
     <x-ad-space position="mid-article" />
   </div>
 
-  <!-- ======================== 2. CNN-INSPIRED EDITORIAL SPOTLIGHT (DARK SHOWCASE) ======================== -->
+  <!-- ======================== 2. EDITORIAL SPOTLIGHT (LIGHT SHOWCASE) ======================== -->
   @if(isset($spotlightArticles) && $spotlightArticles->count() >= 3)
-  <div class="spotlight-section rounded-4 p-4 p-md-5 my-5 text-white shadow-lg" style="background: linear-gradient(145deg, #090d16 0%, #111827 100%); border: 1px solid rgba(255, 255, 255, 0.08);">
-    <div class="d-flex align-items-center justify-content-between mb-4 pb-2 border-bottom border-secondary border-opacity-25 flex-wrap gap-2">
+  <div class="spotlight-section rounded-4 p-4 p-md-5 my-5 shadow-sm bg-white border">
+    <div class="d-flex align-items-center justify-content-between mb-4 pb-2 border-bottom flex-wrap gap-2">
       <div class="d-flex align-items-center gap-2">
-        <span class="badge bg-danger text-uppercase px-3 py-2 fw-bold" style="letter-spacing: 1px; font-size: 0.75rem;"><i class="fa fa-bolt me-1"></i> Iby'Ingenzi</span>
-        <h2 class="text-white fw-bold mb-0" style="font-size: clamp(1.25rem, 2.5vw, 1.75rem); letter-spacing: -0.5px;">Isesengura & Inkuru z'Imvaho</h2>
+        <span class="badge bg-danger text-uppercase px-3 py-2 fw-bold" style="letter-spacing: 1px; font-size: 0.75rem;"><i class="fa fa-bolt me-1"></i> Amakuru Agezweho</span>
+        <h2 class="text-dark fw-bold mb-0" style="font-size: clamp(1.25rem, 2.5vw, 1.75rem); letter-spacing: -0.5px;">Isesengura & Inkuru z'Imvaho</h2>
       </div>
-      <a href="{{ route('frontend.category', 'politiki') }}" class="text-decoration-none text-light opacity-75 small fw-semibold hover-opacity">
+      <a href="{{ route('frontend.category', 'politiki') }}" class="text-decoration-none text-primary small fw-semibold">
         Reba byose mu Isesengura <i class="fa fa-arrow-right ms-1"></i>
       </a>
     </div>
@@ -102,7 +102,7 @@
     @endphp
 
     <div class="row g-4 align-items-stretch">
-      <!-- Left: Big Feature Card (CNN Large Showcase) -->
+      <!-- Left: Big Feature Card -->
       <div class="col-lg-7">
         <div class="position-relative rounded-3 overflow-hidden h-100 shadow-sm" style="min-height: 420px; background: #030712;">
           <a href="{{ route('frontend.article', $spotlightMain->slug) }}" class="d-block w-100 h-100 text-decoration-none text-white">
@@ -113,11 +113,11 @@
             <div class="position-absolute top-0 start-0 w-100 h-100" style="background: linear-gradient(180deg, rgba(3,7,18,0.1) 30%, rgba(3,7,18,0.92) 90%);"></div>
             
             <div class="position-absolute bottom-0 start-0 p-4 w-100">
-              <!-- Visual Accent Line (CNN Style) -->
+              <!-- Visual Accent Line -->
               <div style="width: 44px; height: 4px; background: #3b82f6; border-radius: 2px; margin-bottom: 14px;"></div>
               
               <span class="badge px-2 py-1 mb-2 text-uppercase fw-bold" style="background:{{ $spotlightMain->category->color ?? '#3b82f6' }}; font-size: 0.7rem;">
-                {{ $spotlightMain->category->name ?? 'Isesengura' }}
+                {{ $spotlightMain->category->name ?? 'Amakuru Agezweho' }}
               </span>
               <h3 class="text-white fw-bold mb-2" style="font-size: clamp(1.25rem, 2vw, 1.65rem); line-height: 1.3;">
                 {{ $spotlightMain->title }}
@@ -135,22 +135,22 @@
         </div>
       </div>
 
-      <!-- Right: Curated List Stack (CNN Right Column) -->
+      <!-- Right: Curated List Stack (Clean Light Column) -->
       <div class="col-lg-5 d-flex flex-column justify-content-between">
         @if($spotlightLead)
         <!-- Top Editorial Lead Story -->
-        <div class="pb-3 mb-3 border-bottom border-secondary border-opacity-25">
-          <a href="{{ route('frontend.article', $spotlightLead->slug) }}" class="text-decoration-none text-white d-block">
+        <div class="pb-3 mb-3 border-bottom">
+          <a href="{{ route('frontend.article', $spotlightLead->slug) }}" class="text-decoration-none text-dark d-block">
             <span class="badge bg-primary-subtle text-primary mb-2 text-uppercase fw-bold px-2 py-1" style="font-size: 0.65rem;">
               {{ $spotlightLead->category->name ?? 'Amakuru' }}
             </span>
-            <h4 class="fw-bold mb-2 text-white hover-primary" style="font-size: 1.15rem; line-height: 1.35; transition: color 0.2s;">
+            <h4 class="fw-bold mb-2 text-dark hover-primary" style="font-size: 1.15rem; line-height: 1.35; transition: color 0.2s;">
               {{ $spotlightLead->title }}
             </h4>
-            <p class="text-white-50 small mb-2" style="font-size: 0.82rem; line-height: 1.45;">
-              {{ \Illuminate\Support\Str::limit($spotlightLead->excerpt ?? strip_tags($spotlightLead->content), 90) }}
+            <p class="text-muted small mb-2" style="font-size: 0.85rem; line-height: 1.45;">
+              {{ \Illuminate\Support\Str::limit($spotlightLead->excerpt ?? strip_tags($spotlightLead->content), 95) }}
             </p>
-            <small class="text-white-50" style="font-size: 0.75rem;">
+            <small class="text-muted" style="font-size: 0.75rem;">
               <i class="fa fa-calendar-alt me-1"></i>{{ $spotlightLead->published_rwanda_time }}
             </small>
           </a>
@@ -160,8 +160,8 @@
         <!-- 4 Stacked News Rows with Thumbnails -->
         <div class="d-flex flex-column gap-3">
           @foreach($spotlightList as $sItem)
-          <div class="d-flex align-items-center gap-3 pb-2 {{ !$loop->last ? 'border-bottom border-secondary border-opacity-25' : '' }}">
-            <div class="flex-shrink-0" style="width: 100px; height: 70px; border-radius: 6px; overflow: hidden; background: #1e293b;">
+          <div class="d-flex align-items-center gap-3 pb-2 {{ !$loop->last ? 'border-bottom' : '' }}">
+            <div class="flex-shrink-0" style="width: 100px; height: 70px; border-radius: 6px; overflow: hidden; background: #f1f5f9;">
               <a href="{{ route('frontend.article', $sItem->slug) }}">
                 <img src="{{ $sItem->featured_image ? (str_starts_with($sItem->featured_image, 'http') ? $sItem->featured_image : asset('storage/' . $sItem->featured_image)) : asset('images/logo.png') }}"
                      alt="{{ $sItem->title }}"
@@ -172,12 +172,12 @@
             </div>
             <div class="flex-grow-1 min-w-0">
               <h5 class="mb-1" style="font-size: 0.88rem; font-weight: 700; line-height: 1.35;">
-                <a href="{{ route('frontend.article', $sItem->slug) }}" class="text-white text-decoration-none hover-primary text-truncate-2">
+                <a href="{{ route('frontend.article', $sItem->slug) }}" class="text-dark text-decoration-none hover-primary text-truncate-2">
                   {{ $sItem->title }}
                 </a>
               </h5>
-              <small class="text-white-50 d-flex align-items-center gap-2" style="font-size: 0.72rem;">
-                <span class="text-uppercase" style="color: {{ $sItem->category->color ?? '#38bdf8' }}; font-weight: 700;">{{ $sItem->category->name ?? 'Amakuru' }}</span>
+              <small class="text-muted d-flex align-items-center gap-2" style="font-size: 0.72rem;">
+                <span class="text-uppercase fw-bold" style="color: {{ $sItem->category->color ?? '#3b82f6' }};">{{ $sItem->category->name ?? 'Amakuru' }}</span>
                 <span>&bull;</span>
                 <span>{{ $sItem->published_rwanda_time }}</span>
               </small>
