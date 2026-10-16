@@ -162,21 +162,7 @@ function showToast(msg, type = "info") {
     }, 4000);
 }
 
-/* ============================================================
-   NAV BRAND ON SCROLL
-   Reveals the small logo in the sticky nav once the top-bar
-   logo has scrolled out of view.
-   ============================================================ */
-window.addEventListener(
-    "scroll",
-    function () {
-        const nav = document.getElementById("primary-nav");
-        if (nav) {
-            nav.classList.toggle("nav-scrolled", window.scrollY > 80);
-        }
-    },
-    { passive: true },
-);
+
 
 /* ============================================================
    GLOBAL NAV SEARCH (live dropdown)

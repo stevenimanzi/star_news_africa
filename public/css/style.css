@@ -86,8 +86,7 @@ img {
 }
 
 @media (min-width: 992px) {
-    #primary-nav .nav-brand,
-    #primary-nav.nav-scrolled .nav-brand {
+    #primary-nav .nav-brand {
         display: none !important;
         max-width: 0 !important;
         opacity: 0 !important;
@@ -373,14 +372,6 @@ img {
         opacity var(--transition),
         margin var(--transition);
 }
-#primary-nav.nav-scrolled .nav-brand {
-    max-width: 350px;
-    opacity: 1;
-    margin-right: 16px;
-    margin-left: 10px;
-    flex-shrink: 0;
-    min-width: 0;
-}
 .nav-brand-img { height: 75px !important; width: auto !important; max-width: 350px !important; flex-shrink: 0; object-fit: contain; margin-left: 0; }
 
 #primary-nav .nav-link {
@@ -421,9 +412,6 @@ img {
 }
 
 
-#primary-nav.nav-scrolled .nav-link {
-    padding: 14px 6px !important;
-}
 
 /* ============================================================
    GLOBAL NAV SEARCH

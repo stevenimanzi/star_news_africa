@@ -55,8 +55,8 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"></noscript>
 <!-- Site CSS -->
-<link rel="preload" href="{{ asset('css/style.css?v=1792162000') }}" as="style">
-<link rel="stylesheet" href="{{ asset('css/style.css?v=1792162000') }}">
+<link rel="preload" href="{{ asset('css/style.css?v=1792163000') }}" as="style">
+<link rel="stylesheet" href="{{ asset('css/style.css?v=1792163000') }}">
 
 @stack('head')
 <style>
@@ -583,7 +583,7 @@ font {
 }
 </style>
 
-<script src="{{ asset('js/main.js') }}"></script>
+<script src="{{ asset('js/main.js?v=1792163000') }}"></script>
 <script>
 // Live clock fallback if main.js is missing
 function updateClock() {
