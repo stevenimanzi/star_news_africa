@@ -15,8 +15,7 @@
 
       <!-- Category page header -->
       <div class="mb-4">
-        <h1 class="mb-1" style="font-size:1.85rem; font-weight:800; color:#0f172a;">{{ $category->name }}</h1>
-        <p class="mb-0 text-muted" style="font-size:13px;">{{ $articles->total() }} amakuru yanditswe</p>
+        <h1 class="mb-0" style="font-size:1.85rem; font-weight:800; color:#0f172a;">{{ $category->name }}</h1>
       </div>
 
       <!-- ---- ARTICLES GRID ---- -->

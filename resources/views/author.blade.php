@@ -33,10 +33,6 @@
         @else
             <p class="lead text-muted mx-auto" style="max-width: 600px; font-size: 1.1rem;">Umunyamakuru wa Star News Africa.</p>
         @endif
-
-        <div class="mt-4">
-            <span class="badge bg-secondary rounded-pill px-3 py-2"><i class="fa fa-newspaper me-1"></i> Inkuru {{ $articles->total() }} Zasohotse</span>
-        </div>
     </div>
 </div>
 
