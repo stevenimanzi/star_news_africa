@@ -5,6 +5,12 @@
     $activeAdIds = \Illuminate\Support\Facades\Cache::remember('active_ad_ids_' . $position, 300, function () use ($position) {
         return \App\Models\Advertisement::where('position', $position)
             ->where('is_active', true)
+            ->where(function ($q) {
+                $q->whereNull('start_date')->orWhere('start_date', '<=', now());
+            })
+            ->where(function ($q) {
+                $q->whereNull('end_date')->orWhere('end_date', '>=', now());
+            })
             ->pluck('id')
             ->all();
     });
@@ -15,7 +21,7 @@
 @if($ad && (($ad->ad_type === 'image' && $ad->image_path) || ($ad->ad_type === 'video' && $ad->video_path) || ($ad->ad_type === 'code' && $ad->embed_code)))
     @php
         // Determine classes based on position
-        $wrapperClass = 'promo-container promo-' . $position . ' w-full flex justify-center items-center my-4';
+        $wrapperClass = 'promo-container promo-' . $position . ' w-100 d-flex justify-content-center align-items-center my-3';
         if ($position === 'floating-overlay') {
             $wrapperClass = 'promo-floating-overlay fixed-bottom w-100 bg-dark bg-opacity-75 d-flex justify-content-center p-2 shadow-lg';
         } elseif ($position === 'masthead') {
@@ -29,8 +35,8 @@
         @endif
         
         @if($ad->ad_type === 'image')
-            <a href="{{ $ad->link_url ?? '#' }}" target="_blank" rel="noopener noreferrer" class="w-100 d-block">
-                <img src="{{ str_starts_with($ad->image_path, 'http') ? $ad->image_path : asset('storage/' . $ad->image_path) }}" alt="{{ $ad->alt_text ?? 'Advertisement' }}" class="img-fluid w-100" style="height: auto; object-fit: contain; {{ $position === 'floating-overlay' ? 'max-height: 90px;' : ($position === 'masthead' ? 'max-height: 100px;' : '') }}">
+            <a href="{{ $ad->link_url ?? '#' }}" target="_blank" rel="noopener noreferrer" class="w-100 d-block text-center">
+                <img src="{{ str_starts_with($ad->image_path, 'http') ? $ad->image_path : asset('storage/' . $ad->image_path) }}" alt="{{ $ad->alt_text ?? $ad->title ?? 'Advertisement' }}" class="img-fluid w-100 rounded-3 shadow-sm border" style="height: auto; object-fit: contain; {{ $position === 'floating-overlay' ? 'max-height: 90px;' : ($position === 'masthead' ? 'max-height: 100px;' : '') }}">
             </a>
         @elseif($ad->ad_type === 'video')
             <a href="{{ $ad->link_url ?? '#' }}" target="_blank" rel="noopener noreferrer" class="w-100 d-block">

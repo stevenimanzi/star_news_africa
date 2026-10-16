@@ -456,6 +456,9 @@
           </div>
         </div>
 
+        <!-- Sidebar Bottom Ad -->
+        <x-ad-space position="sidebar-bottom" />
+
       </div>
     </div><!-- /sidebar col -->
 

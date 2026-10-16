@@ -261,10 +261,20 @@ font {
   </div>
 </nav>
 
+<!-- Top Ad Banner -->
+<div class="container-xl">
+  <x-ad-space position="top-banner" />
+</div>
+
 <!-- ===== MAIN CONTENT WRAPPER ===== -->
 <main id="main-content">
   {{ $slot }}
 </main>
+
+<!-- Footer Ad Banner -->
+<div class="container-xl">
+  <x-ad-space position="footer-banner" />
+</div>
 
 <!-- ===== FOOTER ===== -->
 <footer id="site-footer">

@@ -13,6 +13,9 @@ class Advertisement extends Model
     {
         static::saved(function ($ad) {
             Cache::forget('active_ad_ids_' . $ad->position);
+            if ($ad->isDirty('position') || $ad->wasChanged('position')) {
+                Cache::forget('active_ad_ids_' . $ad->getOriginal('position'));
+            }
         });
 
         static::deleted(function ($ad) {

@@ -349,6 +349,9 @@
             @endif
           </div>
         </div>
+        <div class="mt-4">
+          <x-ad-space position="sidebar-bottom" />
+        </div>
       </div>
     </div><!-- /sidebar -->
   </div>
