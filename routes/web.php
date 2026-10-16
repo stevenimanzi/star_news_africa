@@ -43,11 +43,13 @@ Route::post('/reader/register', [ReaderAuthController::class, 'register'])->midd
 Route::post('/reader/login', [ReaderAuthController::class, 'login'])->middleware('throttle:5,1')->name('reader.login');
 Route::post('/reader/logout', [ReaderAuthController::class, 'logout'])->name('reader.logout');
 Route::post('/reader/forgot-password', [ReaderAuthController::class, 'sendResetOtp'])->middleware('throttle:5,1')->name('reader.forgot-password');
+Route::post('/reader/verify-otp', [ReaderAuthController::class, 'verifyResetOtp'])->middleware('throttle:10,1')->name('reader.verify-otp');
 Route::post('/reader/reset-password', [ReaderAuthController::class, 'resetPasswordWithOtp'])->middleware('throttle:5,1')->name('reader.reset-password');
 
 // Standalone Password Reset Routes (web form)
 Route::get('/forgot-password', [ReaderAuthController::class, 'showForgotPasswordForm'])->name('password.request');
 Route::post('/forgot-password', [ReaderAuthController::class, 'sendResetOtp'])->middleware('throttle:5,1')->name('password.email');
+Route::post('/verify-otp', [ReaderAuthController::class, 'verifyResetOtp'])->middleware('throttle:10,1')->name('password.verify-otp');
 Route::post('/reset-password', [ReaderAuthController::class, 'resetPasswordWithOtp'])->middleware('throttle:5,1')->name('password.update');
 
 Route::middleware('auth')->group(function () {

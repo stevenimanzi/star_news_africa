@@ -24,7 +24,7 @@ class PasswordResetOtpMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Kode yo guhindura ijambo banga (OTP) - Star News Africa',
+            subject: $this->otp . ' is your Star News Africa verification code',
         );
     }
 

@@ -569,12 +569,23 @@
 
   .auth-otp-input {
     font-family: 'Courier New', Courier, monospace !important;
-    font-size: 26px !important;
+    font-size: 28px !important;
     font-weight: 800 !important;
-    letter-spacing: 12px !important;
+    letter-spacing: 14px !important;
     text-align: center !important;
     padding-left: 18px !important;
     color: #0f2b5c !important;
+    background: #f8fafc !important;
+    border: 2px dashed #0f2b5c !important;
+    border-radius: 12px !important;
+    padding-top: 10px !important;
+    padding-bottom: 10px !important;
+  }
+
+  .auth-otp-input:focus {
+    background: #ffffff !important;
+    border-style: solid !important;
+    box-shadow: 0 0 0 4px rgba(15, 43, 92, 0.12) !important;
   }
 </style>
 
@@ -715,19 +726,40 @@
             </form>
           </div>
 
-          <!-- Step 2: Submit OTP & New Password -->
+          <!-- Step 2: Verify OTP Only -->
           <div id="forgot-step2" class="d-none">
-            <form id="forgot-step2-form" onsubmit="readerResetPassword(event)">
-              <input type="hidden" id="forgot-verified-email" name="email">
-
-              <div class="auth-field-group mb-3">
-                <label class="auth-clean-label d-flex justify-content-between">
-                  <span>Kode y'imibare 4 (OTP)</span>
-                  <span class="text-danger small fw-normal">Iramara iminota 15</span>
-                </label>
-                <div class="auth-clean-input-wrap text-center">
-                  <input type="text" id="forgotOtpInput" name="otp" maxlength="4" pattern="[0-9]{4}" inputmode="numeric" class="auth-clean-input auth-otp-input" placeholder="----" required autocomplete="one-time-code">
+            <form id="forgot-step2-form" onsubmit="readerVerifyOtp(event)">
+              <div class="auth-field-group mb-4">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <label class="auth-clean-label mb-0">Kode y'imibare 4 (OTP)</label>
+                  <span class="text-danger small fw-semibold" style="font-size: 11px;">⏱️ Iramara iminota 15</span>
                 </div>
+                <div class="mt-2">
+                  <input type="text" id="forgotOtpInput" name="otp" maxlength="4" pattern="[0-9]{4}" inputmode="numeric" class="form-control auth-otp-input w-100" placeholder="----" required autocomplete="one-time-code">
+                </div>
+                <div class="text-muted small mt-2 text-center" style="font-size: 12.5px;">
+                  Andika kode y'imibare 4 yohererejwe kuri imeli yawe.
+                </div>
+              </div>
+
+              <button type="submit" id="forgot-step2-btn" class="auth-clean-btn">EMEZA KODE (VERIFY OTP)</button>
+
+              <div class="auth-clean-footer text-center mt-4 pt-3 d-flex justify-content-between align-items-center">
+                <button type="button" class="btn btn-link p-0 text-muted small text-decoration-none" onclick="forgotBackToStep1()">
+                  <i class="fa fa-arrow-left me-1"></i> Hindura imeli
+                </button>
+                <button type="button" class="btn btn-link p-0 fw-bold text-decoration-none small auth-clean-switch" onclick="switchAuthTab('login')">
+                  Injira
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Step 3: Enter New Password (ONLY SHOWN IF CORRECT OTP IS ENTERED) -->
+          <div id="forgot-step3" class="d-none">
+            <form id="forgot-step3-form" onsubmit="readerResetPassword(event)">
+              <div class="alert alert-success py-2 small mb-3 text-center" style="border-radius: 8px;">
+                <i class="fa fa-check-circle me-1"></i> Kode yemejwe neza! Ubu shyiraho ijambo banga rishya.
               </div>
 
               <div class="auth-field-group mb-3">
@@ -752,11 +784,11 @@
                 </div>
               </div>
 
-              <button type="submit" id="forgot-step2-btn" class="auth-clean-btn">HINDURA IJAMBO BANGA</button>
+              <button type="submit" id="forgot-step3-btn" class="auth-clean-btn">HINDURA IJAMBO BANGA</button>
 
               <div class="auth-clean-footer text-center mt-4 pt-3 d-flex justify-content-between align-items-center">
-                <button type="button" class="btn btn-link p-0 text-muted small text-decoration-none" onclick="forgotBackToStep1()">
-                  <i class="fa fa-arrow-left me-1"></i> Hindura imeli
+                <button type="button" class="btn btn-link p-0 text-muted small text-decoration-none" onclick="forgotBackToStep2()">
+                  <i class="fa fa-arrow-left me-1"></i> Subira inyuma
                 </button>
                 <button type="button" class="btn btn-link p-0 fw-bold text-decoration-none small auth-clean-switch" onclick="switchAuthTab('login')">
                   Injira
@@ -910,12 +942,28 @@ function forgotShowAlert(msg, isSuccess = false) {
     errBox.classList.add(isSuccess ? 'alert-success' : 'alert-danger');
 }
 
+let currentResetEmail = '';
+let currentVerifiedOtp = '';
+
 function forgotBackToStep1() {
     const s1 = document.getElementById('forgot-step1');
     const s2 = document.getElementById('forgot-step2');
+    const s3 = document.getElementById('forgot-step3');
     const errBox = document.getElementById('forgot-error');
     if (s1) s1.classList.remove('d-none');
     if (s2) s2.classList.add('d-none');
+    if (s3) s3.classList.add('d-none');
+    if (errBox) errBox.classList.add('d-none');
+}
+
+function forgotBackToStep2() {
+    const s1 = document.getElementById('forgot-step1');
+    const s2 = document.getElementById('forgot-step2');
+    const s3 = document.getElementById('forgot-step3');
+    const errBox = document.getElementById('forgot-error');
+    if (s1) s1.classList.add('d-none');
+    if (s2) s2.classList.remove('d-none');
+    if (s3) s3.classList.add('d-none');
     if (errBox) errBox.classList.add('d-none');
 }
 
@@ -939,9 +987,10 @@ function readerRequestOtp(e) {
     .then(r => r.json())
     .then(res => {
         if (res.success) {
-            document.getElementById('forgot-verified-email').value = email;
+            currentResetEmail = email;
             document.getElementById('forgot-step1').classList.add('d-none');
             document.getElementById('forgot-step2').classList.remove('d-none');
+            document.getElementById('forgot-step3').classList.add('d-none');
             forgotShowAlert(res.message, true);
             const otpIn = document.getElementById('forgotOtpInput');
             if (otpIn) { otpIn.value = ''; otpIn.focus(); }
@@ -954,11 +1003,59 @@ function readerRequestOtp(e) {
     .finally(() => { btn.disabled = false; btn.innerHTML = 'OHEREZA KODE (OTP)'; });
 }
 
+function readerVerifyOtp(e) {
+    if (e) e.preventDefault();
+    const btn = document.getElementById('forgot-step2-btn');
+    const otpInput = document.getElementById('forgotOtpInput');
+    const otp = otpInput ? otpInput.value.trim() : '';
+
+    if (otp.length !== 4) {
+        forgotShowAlert('Nyamuneka andika imibare 4 ya kode neza.', false);
+        return;
+    }
+
+    if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fa fa-spinner fa-spin me-2"></i>KWEMEZA...';
+    }
+    document.getElementById('forgot-error').classList.add('d-none');
+
+    fetch('/reader/verify-otp', {
+        method: 'POST',
+        headers: { 'X-CSRF-TOKEN': CSRF, 'Accept': 'application/json', 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: currentResetEmail, otp: otp })
+    })
+    .then(r => r.json())
+    .then(res => {
+        if (res.success) {
+            currentVerifiedOtp = otp;
+            document.getElementById('forgot-step2').classList.add('d-none');
+            document.getElementById('forgot-step3').classList.remove('d-none');
+            document.getElementById('forgot-error').classList.add('d-none');
+            const passIn = document.getElementById('forgotPasswordInput');
+            if (passIn) passIn.focus();
+        } else {
+            const msg = res.message || (res.errors ? Object.values(res.errors).flat().join(' ') : 'Kode wanditse si yo.');
+            forgotShowAlert(msg, false);
+        }
+    })
+    .catch(() => forgotShowAlert('Habaye ikosa. Ongera ugerageze.', false))
+    .finally(() => {
+        if (btn) {
+            btn.disabled = false;
+            btn.innerHTML = 'EMEZA KODE (VERIFY OTP)';
+        }
+    });
+}
+
 function readerResetPassword(e) {
     e.preventDefault();
-    const btn = document.getElementById('forgot-step2-btn');
-    const form = document.getElementById('forgot-step2-form');
+    const btn = document.getElementById('forgot-step3-btn');
+    const form = document.getElementById('forgot-step3-form');
     const data = Object.fromEntries(new FormData(form));
+
+    data.email = currentResetEmail;
+    data.otp = currentVerifiedOtp;
 
     if (data.password !== data.password_confirmation) {
         forgotShowAlert('Amagambo banga yombi ntabwo ahuye.', false);

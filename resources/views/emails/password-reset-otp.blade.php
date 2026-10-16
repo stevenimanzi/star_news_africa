@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="rw">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kode yo guhindura ijambo banga - Star News Africa</title>
+  <title>{{ $otp }} is your Star News Africa verification code</title>
   <style>
     body {
       margin: 0;
@@ -20,12 +20,12 @@
       padding: 40px 16px;
     }
     .container {
-      max-width: 560px;
+      max-width: 540px;
       margin: 0 auto;
       background-color: #ffffff;
       border-radius: 16px;
       overflow: hidden;
-      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.06), 0 8px 10px -6px rgba(0, 0, 0, 0.03);
       border: 1px solid #e2e8f0;
     }
     .header {
@@ -36,7 +36,7 @@
     .brand-title {
       color: #ffffff;
       font-size: 22px;
-      font-weight: 800;
+      font-weight: 850;
       letter-spacing: 1px;
       margin: 0;
       text-transform: uppercase;
@@ -55,67 +55,85 @@
       font-weight: 700;
       color: #0f172a;
       margin-top: 0;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
     .text {
       font-size: 15px;
       line-height: 1.6;
       color: #475569;
       margin-top: 0;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
     }
-    .otp-card {
+    .otp-wrapper {
       text-align: center;
       background: #f8fafc;
-      border: 2px dashed #0f2b5c;
-      border-radius: 12px;
-      padding: 22px 16px;
-      margin: 28px 0;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 24px 20px 20px;
+      margin: 26px 0;
     }
     .otp-label {
-      font-size: 12px;
+      font-size: 11px;
       text-transform: uppercase;
       font-weight: 700;
       color: #64748b;
-      letter-spacing: 1.5px;
-      margin-bottom: 8px;
+      letter-spacing: 1.8px;
+      margin-bottom: 14px;
     }
-    .otp-code {
+    .digit-box {
+      width: 52px;
+      height: 60px;
+      background-color: #0f2b5c;
+      border-radius: 10px;
+      text-align: center;
+      vertical-align: middle;
       font-family: 'Courier New', Courier, monospace;
-      font-size: 38px;
+      font-size: 32px;
       font-weight: 800;
-      color: #0f2b5c;
-      letter-spacing: 14px;
-      margin: 0;
-      padding-left: 14px; /* balance letter-spacing */
+      color: #ffffff;
+      letter-spacing: 0;
+      box-shadow: 0 4px 10px rgba(15, 43, 92, 0.22);
     }
-    .badge-warning {
+    .badge-expiry {
       display: inline-block;
       background: #fffbeb;
       border: 1px solid #fef3c7;
       color: #b45309;
-      font-size: 13px;
-      padding: 8px 14px;
-      border-radius: 8px;
+      font-size: 12.5px;
+      padding: 6px 14px;
+      border-radius: 50px;
       font-weight: 600;
-      margin-bottom: 20px;
+      margin-top: 14px;
     }
-    .notice {
-      font-size: 13px;
-      color: #94a3b8;
-      line-height: 1.5;
-      border-top: 1px solid #f1f5f9;
-      padding-top: 20px;
+    .security-card {
+      background-color: #f8fafc;
+      border-left: 3px solid #0f2b5c;
+      border-radius: 0 8px 8px 0;
+      padding: 14px 16px;
       margin-top: 24px;
+      font-size: 13px;
+      color: #64748b;
+      line-height: 1.55;
+    }
+    .security-title {
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
     }
     .footer {
       background-color: #f8fafc;
       border-top: 1px solid #e2e8f0;
-      padding: 22px 32px;
+      padding: 24px 32px;
       text-align: center;
       font-size: 12px;
       color: #64748b;
-      line-height: 1.6;
+      line-height: 1.65;
+    }
+    .footer a {
+      color: #0f2b5c;
+      text-decoration: underline;
     }
   </style>
 </head>
@@ -129,37 +147,53 @@
           <tr>
             <td class="header">
               <h1 class="brand-title">Star News Africa</h1>
-              <div class="brand-subtitle">Amakuru yihuse kandi yizewe</div>
+              <div class="brand-subtitle">Africa's Premier Trusted Digital News Platform</div>
             </td>
           </tr>
 
-          <!-- Content -->
+          <!-- Body -->
           <tr>
             <td class="body">
-              <p class="greeting">Muraho{{ !empty($name) ? ' ' . e($name) : '' }},</p>
+              <p class="greeting">Hello{{ !empty($name) ? ' ' . e($name) : '' }},</p>
               
               <p class="text">
-                Twakiriye ubusabe bwo guhindura ijambo banga rya konti yawe kuri <strong>Star News Africa</strong>. Koresha iyi kode y'imibare 4 iri hasi kugira ngo ukomeze iki gikorwa:
+                We received a request to reset your password for your <strong>Star News Africa</strong> account. Enter the 4-digit verification code below to proceed:
               </p>
 
-              <!-- OTP Code Display -->
-              <div class="otp-card">
-                <div class="otp-label">Kode yawe y'umutekano (OTP)</div>
-                <div class="otp-code">{{ $otp }}</div>
-              </div>
+              <!-- 4-Digit OTP Box -->
+              <div class="otp-wrapper">
+                <div class="otp-label">One-Time Verification Code (OTP)</div>
 
-              <div style="text-align: center;">
-                <span class="badge-warning">
-                  ⏱️ Iyi kode iramara <strong>iminota 15 gusa</strong>
-                </span>
+                @php
+                  $digits = str_split(str_pad($otp, 4, '0', STR_PAD_LEFT));
+                @endphp
+
+                <table role="presentation" cellpadding="0" cellspacing="0" align="center" style="margin: 0 auto;">
+                  <tr>
+                    @foreach($digits as $i => $d)
+                      <td class="digit-box">{{ $d }}</td>
+                      @if($i < count($digits) - 1)
+                        <td style="width: 10px;"></td>
+                      @endif
+                    @endforeach
+                  </tr>
+                </table>
+
+                <div>
+                  <span class="badge-expiry">
+                    ⏱️ Code expires in <strong>15 minutes</strong>
+                  </span>
+                </div>
               </div>
 
               <p class="text" style="font-size: 14px; margin-bottom: 0;">
-                Ntugasangize iyi kode undi muntu uwo ari we wese. Abakozi ba Star News Africa ntibazigera bagusaba kode yawe.
+                Enter this code in your open browser window. Once verified, you will be prompted to create your new password.
               </p>
 
-              <div class="notice">
-                Niba atari wowe wasabye guhindura ijambo banga, nta cyo ugomba gukora. Konti yawe iracyatekanye, kandi ushobora kwirengagiza iyi baruwa.
+              <!-- Security Notice -->
+              <div class="security-card">
+                <div class="security-title">🛡️ Security Reminder</div>
+                Never share this code with anyone. Star News Africa staff will never ask for your verification code. If you did not make this request, you can safely ignore this email — your account remains fully secure.
               </div>
             </td>
           </tr>
@@ -167,9 +201,9 @@
           <!-- Footer -->
           <tr>
             <td class="footer">
-              Iyi baruwa yoherejwe mu buryo bwikora na <strong>Star News Africa</strong>.<br>
-              Niba ufite ikibazo, twandikire kuri <a href="mailto:support@starnewsafrica.com" style="color: #0f2b5c; text-decoration: underline;">support@starnewsafrica.com</a>.<br>
-              &copy; 2026 Star News Africa. Kigali, Rwanda. Uburenganzira bwose burabitswe.
+              This automated notification was sent by <strong>Star News Africa</strong>.<br>
+              Need assistance? Contact our support desk at <a href="mailto:support@starnewsafrica.com">support@starnewsafrica.com</a>.<br>
+              &copy; 2026 Star News Africa Ltd. Kigali, Rwanda. All rights reserved.
             </td>
           </tr>
 

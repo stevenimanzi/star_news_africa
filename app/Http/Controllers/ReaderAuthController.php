@@ -148,6 +148,46 @@ class ReaderAuthController extends Controller
     }
 
     /**
+     * Verify 4-digit OTP code before displaying new password fields.
+     */
+    public function verifyResetOtp(Request $request)
+    {
+        $request->validate([
+            'email' => ['required', 'email'],
+            'otp'   => ['required', 'string', 'size:4'],
+        ], [
+            'email.required' => 'Imeli irakenewe.',
+            'otp.required'   => 'Andika kode y\'imibare 4 wahawe kuri imeli.',
+            'otp.size'       => 'Kode igomba kuba igizwe n\'imibare 4 neza.',
+        ]);
+
+        $email = strtolower(trim($request->email));
+        $otp = trim($request->otp);
+
+        $record = DB::table('password_reset_tokens')->where('email', $email)->first();
+
+        if (!$record || trim((string)$record->token) !== $otp) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Kode wanditse si yo. Ongera urebe neza imibare 4 yo muri imeli yawe.',
+            ], 422);
+        }
+
+        if (Carbon::parse($record->created_at)->addMinutes(15)->isPast()) {
+            DB::table('password_reset_tokens')->where('email', $email)->delete();
+            return response()->json([
+                'success' => false,
+                'message' => 'Iyi kode yarengeje igihe cyayo cy\'iminota 15. Nyamuneka saba indi nshya.',
+            ], 422);
+        }
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Kode yemejwe neza! Ubu ushobora gushyiraho ijambo banga rishya.',
+        ]);
+    }
+
+    /**
      * Verify 4-digit OTP and reset password.
      */
     public function resetPasswordWithOtp(Request $request)

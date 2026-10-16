@@ -52,7 +52,7 @@
         }
         .back-btn:hover {
             background: #f8fafc;
-            color: #0f172a;
+            color: #0f2b5c;
         }
         .reset-card {
             background: #ffffff;
@@ -120,13 +120,23 @@
             color: #0f172a;
         }
         .otp-input-field {
-            font-family: 'Courier New', Courier, monospace;
+            font-family: 'Courier New', Courier, monospace !important;
             font-size: 28px !important;
             font-weight: 800 !important;
-            letter-spacing: 12px !important;
-            text-align: center;
+            letter-spacing: 14px !important;
+            text-align: center !important;
             padding-left: 20px !important;
             color: #0f2b5c !important;
+            background: #f8fafc !important;
+            border: 2px dashed #0f2b5c !important;
+            border-radius: 12px !important;
+            padding-top: 10px !important;
+            padding-bottom: 10px !important;
+        }
+        .otp-input-field:focus {
+            background: #ffffff !important;
+            border-style: solid !important;
+            box-shadow: 0 0 0 4px rgba(15, 43, 92, 0.12) !important;
         }
         .btn-submit {
             background-color: #0f2b5c;
@@ -190,19 +200,39 @@
             </form>
         </div>
 
-        <!-- STEP 2: Enter OTP & New Password -->
+        <!-- STEP 2: Enter & Verify OTP ONLY -->
         <div id="step2Box" class="d-none">
-            <form id="resetPassForm" onsubmit="handleResetPassword(event)">
-                <input type="hidden" id="verifiedEmail" name="email">
-
-                <div class="mb-3">
-                    <label class="form-label d-flex justify-content-between">
+            <form id="verifyOtpForm" onsubmit="handleVerifyOtp(event)">
+                <div class="mb-4">
+                    <label class="form-label d-flex justify-content-between align-items-center mb-1">
                         <span>Kode y'imibare 4 (OTP)</span>
-                        <span class="text-danger small fw-normal">Iramara iminota 15</span>
+                        <span class="text-danger small fw-semibold" style="font-size: 11px;">⏱️ Iramara iminota 15</span>
                     </label>
-                    <div class="input-group-custom text-center">
-                        <input type="text" id="otpCodeInput" name="otp" maxlength="4" pattern="[0-9]{4}" inputmode="numeric" class="otp-input-field" placeholder="----" required autocomplete="one-time-code">
+                    <div class="text-center">
+                        <input type="text" id="otpCodeInput" name="otp" maxlength="4" pattern="[0-9]{4}" inputmode="numeric" class="form-control otp-input-field w-100" placeholder="----" required autocomplete="one-time-code">
                     </div>
+                    <div class="text-muted small mt-2 text-center" style="font-size: 12.5px;">
+                        Andika kode y'imibare 4 yohererejwe kuri imeli yawe.
+                    </div>
+                </div>
+
+                <button type="submit" id="verifyOtpBtn" class="btn-submit mb-3">
+                    EMEZA KODE (VERIFY OTP)
+                </button>
+
+                <div class="text-center">
+                    <button type="button" class="btn btn-link btn-link-clean p-0 small" onclick="backToStep1()">
+                        <i class="fa fa-arrow-left me-1"></i> Hindura imeli
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- STEP 3: Enter New Password (ONLY IF OTP VERIFIED) -->
+        <div id="step3Box" class="d-none">
+            <form id="resetPassForm" onsubmit="handleResetPassword(event)">
+                <div class="alert alert-success py-2 small mb-3 text-center rounded-3">
+                    <i class="fa fa-check-circle me-1"></i> Kode yemejwe neza! Ubu shyiraho ijambo banga rishya.
                 </div>
 
                 <div class="mb-3">
@@ -226,8 +256,8 @@
                 </button>
 
                 <div class="text-center">
-                    <button type="button" class="btn btn-link btn-link-clean p-0 small" onclick="backToStep1()">
-                        <i class="fa fa-arrow-left me-1"></i> Hindura imeli cyangwa ongera usabe kode
+                    <button type="button" class="btn btn-link btn-link-clean p-0 small" onclick="backToStep2()">
+                        <i class="fa fa-arrow-left me-1"></i> Subira inyuma
                     </button>
                 </div>
             </form>
@@ -242,6 +272,8 @@
 
     <script>
         const CSRF = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+        let verifiedEmail = '';
+        let verifiedOtp = '';
 
         function showAlert(msg, isSuccess = false) {
             const el = document.getElementById('statusAlert');
@@ -255,6 +287,8 @@
             const btn = document.getElementById('requestOtpBtn');
             const emailInput = document.getElementById('resetEmailInput');
             const email = emailInput.value.trim();
+
+            if (!email) return;
 
             btn.disabled = true;
             btn.innerHTML = '<i class="fa fa-spinner fa-spin me-2"></i>Kohereza kode...';
@@ -272,13 +306,16 @@
             .then(res => res.json())
             .then(data => {
                 if (data.success) {
-                    document.getElementById('verifiedEmail').value = email;
+                    verifiedEmail = email;
                     document.getElementById('step1Box').classList.add('d-none');
                     document.getElementById('step2Box').classList.remove('d-none');
+                    document.getElementById('step3Box').classList.add('d-none');
                     document.getElementById('pageTitle').textContent = 'Andika Kode (OTP)';
                     document.getElementById('pageSubtitle').textContent = 'Konti: ' + email;
                     showAlert(data.message, true);
-                    document.getElementById('otpCodeInput').focus();
+                    const otpInput = document.getElementById('otpCodeInput');
+                    otpInput.value = '';
+                    otpInput.focus();
                 } else {
                     showAlert(data.message || 'Habaye ikosa.');
                 }
@@ -290,13 +327,57 @@
             });
         }
 
+        function handleVerifyOtp(e) {
+            if (e) e.preventDefault();
+            const btn = document.getElementById('verifyOtpBtn');
+            const otp = document.getElementById('otpCodeInput').value.trim();
+
+            if (otp.length !== 4) {
+                showAlert('Nyamuneka andika kode y\'imibare 4 neza.');
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa fa-spinner fa-spin me-2"></i>Kwemeza...';
+            document.getElementById('statusAlert').classList.add('d-none');
+
+            fetch('/reader/verify-otp', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                    'X-CSRF-TOKEN': CSRF
+                },
+                body: JSON.stringify({ email: verifiedEmail, otp: otp })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    verifiedOtp = otp;
+                    document.getElementById('step2Box').classList.add('d-none');
+                    document.getElementById('step3Box').classList.remove('d-none');
+                    document.getElementById('pageTitle').textContent = 'Ijambo Banga Rishya';
+                    document.getElementById('pageSubtitle').textContent = 'Konti: ' + verifiedEmail;
+                    document.getElementById('statusAlert').classList.add('d-none');
+                    document.getElementById('newPasswordInput').focus();
+                } else {
+                    showAlert(data.message || 'Kode wanditse si yo.');
+                }
+            })
+            .catch(() => showAlert('Habaye ikosa. Ongera ugerageze.'))
+            .finally(() => {
+                btn.disabled = false;
+                btn.innerHTML = 'EMEZA KODE (VERIFY OTP)';
+            });
+        }
+
         function handleResetPassword(e) {
             e.preventDefault();
             const btn = document.getElementById('resetPassBtn');
-            const form = document.getElementById('resetPassForm');
-            const data = Object.fromEntries(new FormData(form));
+            const password = document.getElementById('newPasswordInput').value;
+            const password_confirmation = document.getElementById('confirmPasswordInput').value;
 
-            if (data.password !== data.password_confirmation) {
+            if (password !== password_confirmation) {
                 showAlert('Amagambo banga yombi ntabwo ahuye.');
                 return;
             }
@@ -312,7 +393,12 @@
                     'Accept': 'application/json',
                     'X-CSRF-TOKEN': CSRF
                 },
-                body: JSON.stringify(data)
+                body: JSON.stringify({
+                    email: verifiedEmail,
+                    otp: verifiedOtp,
+                    password: password,
+                    password_confirmation: password_confirmation
+                })
             })
             .then(res => res.json())
             .then(data => {
@@ -335,10 +421,19 @@
         }
 
         function backToStep1() {
+            document.getElementById('step3Box').classList.add('d-none');
             document.getElementById('step2Box').classList.add('d-none');
             document.getElementById('step1Box').classList.remove('d-none');
             document.getElementById('pageTitle').textContent = 'Guhindura Ijambo Banga';
             document.getElementById('pageSubtitle').textContent = 'Andika imeli yawe kugira ngo tukoherereze kode y\'imibare 4 (OTP).';
+            document.getElementById('statusAlert').classList.add('d-none');
+        }
+
+        function backToStep2() {
+            document.getElementById('step3Box').classList.add('d-none');
+            document.getElementById('step2Box').classList.remove('d-none');
+            document.getElementById('pageTitle').textContent = 'Andika Kode (OTP)';
+            document.getElementById('pageSubtitle').textContent = 'Konti: ' + verifiedEmail;
             document.getElementById('statusAlert').classList.add('d-none');
         }
     </script>
