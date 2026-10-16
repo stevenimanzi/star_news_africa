@@ -18,6 +18,10 @@
 <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('favicon.png') }}">
 <link rel="shortcut icon" href="{{ asset('favicon.png') }}">
 
+<!-- RSS Feed & Sitemap Discovery for Search Engines and Google News -->
+<link rel="alternate" type="application/rss+xml" title="Star News Africa - Amakuru Mashya RSS" href="{{ url('/feed') }}">
+<link rel="sitemap" type="application/xml" title="Sitemap" href="{{ url('/sitemap.xml') }}">
+
 <!-- Progressive Web App (PWA) -->
 <link rel="manifest" href="{{ asset('manifest.json') }}">
 <meta name="theme-color" content="#1a56db" id="meta-theme-color">

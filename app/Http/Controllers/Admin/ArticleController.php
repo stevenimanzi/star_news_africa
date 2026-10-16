@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Article;
 use App\Models\ArticleImage;
 use App\Models\Category;
+use App\Services\SeoPingService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -114,6 +115,10 @@ class ArticleController extends Controller
             }
         }
 
+        if ($article->status === 'published') {
+            SeoPingService::pingArticle($article);
+        }
+
         $message = $data['status'] === 'pending'
             ? 'Article submitted successfully to Chief Editor for approval.'
             : ($data['status'] === 'published' ? 'Article published successfully.' : 'Article saved as draft.');
@@ -202,6 +207,12 @@ class ArticleController extends Controller
             }
         }
 
+        if ($article->status === 'published') {
+            SeoPingService::pingArticle($article);
+        } else {
+            SeoPingService::clearSeoCaches($article);
+        }
+
         $msg = $data['status'] === 'pending'
             ? 'Article updated and submitted to Chief Editor for approval.'
             : ($data['status'] === 'published' ? 'Article updated and published.' : 'Article updated as draft.');
@@ -219,6 +230,8 @@ class ArticleController extends Controller
         }
 
         $article->delete();
+        SeoPingService::clearSeoCaches($article);
+
         return back()->with('success', 'Article deleted successfully.');
     }
 
@@ -238,6 +251,7 @@ class ArticleController extends Controller
         }
 
         $query->delete();
+        SeoPingService::clearSeoCaches();
 
         return back()->with('success', 'Selected articles deleted successfully.');
     }
@@ -256,6 +270,8 @@ class ArticleController extends Controller
             'published_at' => $article->published_at ?? now(),
         ]);
 
+        SeoPingService::pingArticle($article);
+
         return back()->with('success', "Article '{$article->title}' has been approved and published!");
     }
 
@@ -271,6 +287,8 @@ class ArticleController extends Controller
         $article->update([
             'status' => 'draft',
         ]);
+
+        SeoPingService::clearSeoCaches($article);
 
         return back()->with('info', "Article '{$article->title}' returned to draft status.");
     }
@@ -292,4 +310,3 @@ class ArticleController extends Controller
         ]);
     }
 }
-

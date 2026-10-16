@@ -5,11 +5,17 @@ use Illuminate\Support\Facades\Cache;
 
 use App\Http\Controllers\FrontendController;
 use App\Http\Controllers\SitemapController;
+use App\Http\Controllers\FeedController;
 
-// World-Class XML Sitemaps (Google Search, Google News & Google Discover)
+// World-Class XML Sitemaps & RSS Feeds (Google Search, Google News & Google Discover)
 Route::get('/sitemap.xml', [SitemapController::class, 'sitemap'])->name('sitemap');
 Route::get('/news-sitemap.xml', [SitemapController::class, 'newsSitemap'])->name('sitemap.news');
 Route::get('/sitemap-index.xml', [SitemapController::class, 'sitemapIndex'])->name('sitemap.index');
+Route::get('/feed', [FeedController::class, 'feed'])->name('feed');
+Route::get('/feed.xml', [FeedController::class, 'feed']);
+Route::get('/rss', [FeedController::class, 'feed'])->name('rss');
+Route::get('/rss.xml', [FeedController::class, 'feed']);
+Route::get('/category/{slug}/feed', [FeedController::class, 'feed'])->name('feed.category');
 
 Route::get('/', [FrontendController::class, 'index'])->name('frontend.index');
 Route::get('/category/{slug}', [FrontendController::class, 'category'])->name('frontend.category');
