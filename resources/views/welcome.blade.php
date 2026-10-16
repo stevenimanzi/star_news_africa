@@ -84,13 +84,13 @@
 
   <!-- ======================== 2. EDITORIAL SPOTLIGHT (LIGHT SHOWCASE) ======================== -->
   @if(isset($spotlightArticles) && $spotlightArticles->count() >= 3)
-  <div class="spotlight-section rounded-4 p-4 p-md-5 my-5 shadow-sm bg-white border">
-    <div class="d-flex align-items-center justify-content-between mb-4 pb-2 border-bottom flex-wrap gap-2">
-      <div class="d-flex align-items-center gap-2">
-        <span class="badge bg-danger text-uppercase px-3 py-2 fw-bold" style="letter-spacing: 1px; font-size: 0.75rem;"><i class="fa fa-bolt me-1"></i> Amakuru Agezweho</span>
-        <h2 class="text-dark fw-bold mb-0" style="font-size: clamp(1.25rem, 2.5vw, 1.75rem); letter-spacing: -0.5px;">Amakuru agezweho mu Rwanda no Hanze yarwo</h2>
+  <div class="spotlight-section rounded-4 p-3 p-sm-4 p-md-5 my-4 my-md-5 shadow-sm bg-white border">
+    <div class="d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between mb-4 pb-3 border-bottom gap-3">
+      <div class="d-flex flex-column flex-sm-row align-items-start align-items-sm-center gap-2 gap-sm-3">
+        <span class="badge bg-danger text-uppercase px-2.5 py-1.5 fw-bold flex-shrink-0" style="letter-spacing: 0.5px; font-size: 0.75rem;"><i class="fa fa-bolt me-1"></i> Amakuru Agezweho</span>
+        <h2 class="text-dark fw-bold mb-0" style="font-size: clamp(1.15rem, 2vw, 1.65rem); letter-spacing: -0.3px; line-height: 1.35;">Amakuru agezweho mu Rwanda no Hanze yarwo</h2>
       </div>
-      <a href="{{ route('frontend.category', 'politiki') }}" class="text-decoration-none text-primary small fw-semibold">
+      <a href="{{ route('frontend.category', 'politiki') }}" class="text-decoration-none text-primary small fw-semibold flex-shrink-0">
         Soma inkuru zose <i class="fa fa-arrow-right ms-1"></i>
       </a>
     </div>
@@ -104,7 +104,7 @@
     <div class="row g-4 align-items-stretch">
       <!-- Left: Big Feature Card -->
       <div class="col-lg-7">
-        <div class="position-relative rounded-3 overflow-hidden h-100 shadow-sm" style="min-height: 420px; background: #030712;">
+        <div class="position-relative rounded-3 overflow-hidden h-100 shadow-sm" style="min-height: clamp(320px, 45vw, 440px); background: #030712;">
           <a href="{{ route('frontend.article', $spotlightMain->slug) }}" class="d-block w-100 h-100 text-decoration-none text-white">
             <img src="{{ $spotlightMain->featured_image ? (str_starts_with($spotlightMain->featured_image, 'http') ? $spotlightMain->featured_image : asset('storage/' . $spotlightMain->featured_image)) : asset('images/logo.png') }}"
                  alt="{{ $spotlightMain->title }}" 
@@ -112,9 +112,9 @@
                  loading="lazy" decoding="async">
             <div class="position-absolute top-0 start-0 w-100 h-100" style="background: linear-gradient(180deg, rgba(3,7,18,0.1) 30%, rgba(3,7,18,0.92) 90%);"></div>
             
-            <div class="position-absolute bottom-0 start-0 p-4 w-100">
+            <div class="position-absolute bottom-0 start-0 p-3 p-md-4 w-100">
               <!-- Visual Accent Line -->
-              <div style="width: 44px; height: 4px; background: #3b82f6; border-radius: 2px; margin-bottom: 14px;"></div>
+              <div style="width: 44px; height: 4px; background: #3b82f6; border-radius: 2px; margin-bottom: 12px;"></div>
               
               <span class="badge px-2 py-1 mb-2 text-uppercase fw-bold" style="background:{{ $spotlightMain->category->color ?? '#3b82f6' }}; font-size: 0.7rem;">
                 {{ $spotlightMain->category->name ?? 'Amakuru Agezweho' }}
@@ -193,12 +193,12 @@
   <!-- ======================== 3. SPORTS HUB SECTION (IMIKINO & SIPORO) ======================== -->
   @if(isset($sportsArticles) && $sportsArticles->count() > 0)
   <div class="sports-hub-section my-5">
-    <div class="d-flex align-items-center justify-content-between mb-3 pb-2 border-bottom">
+    <div class="d-flex flex-column flex-sm-row align-items-start align-items-sm-center justify-content-between mb-3 pb-2 border-bottom gap-2">
       <div class="d-flex align-items-center gap-2">
-        <span class="badge px-2 py-1 text-white fw-bold" style="background: #3b82f6; font-size: 0.8rem;"><i class="fa fa-futbol me-1"></i> SIPORO</span>
-        <h3 class="fw-bold mb-0 text-dark" style="font-size: 1.35rem; letter-spacing: -0.3px;">Imikino na Siporo</h3>
+        <span class="badge px-2 py-1 text-white fw-bold flex-shrink-0" style="background: #3b82f6; font-size: 0.8rem;"><i class="fa fa-futbol me-1"></i> SIPORO</span>
+        <h3 class="fw-bold mb-0 text-dark" style="font-size: clamp(1.15rem, 2vw, 1.35rem); letter-spacing: -0.3px;">Amakuru agezweho mu mikino</h3>
       </div>
-      <a href="{{ route('frontend.category', 'imikino') }}" class="text-decoration-none text-primary fw-bold small">
+      <a href="{{ route('frontend.category', 'imikino') }}" class="text-decoration-none text-primary fw-bold small flex-shrink-0">
         Soma amakuru yose y'imikino <i class="fa fa-arrow-right ms-1"></i>
       </a>
     </div>
@@ -337,7 +337,7 @@
         <h2 class="section-title mb-0" style="font-size: 1.35rem; font-weight: 800;">
           <i class="fa fa-newspaper cat-icon text-primary me-2"></i> Amakuru Mashya Yose
         </h2>
-        <span class="text-muted small">Ibihari ubu</span>
+        <span class="text-muted small">Amakuru yose</span>
       </div>
 
       <div class="row g-3 mb-4">
