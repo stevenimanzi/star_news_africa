@@ -496,7 +496,7 @@
             <div id="login-error" class="alert alert-danger py-2 small d-none" style="border-radius: 8px;"></div>
             <form id="login-form" onsubmit="readerLogin(event)">
               <div class="mb-3 position-relative auth-input-group">
-                <input type="email" name="email" class="form-control" placeholder="Imeyili yawe" required>
+                <input type="email" name="email" class="form-control" placeholder="Imeli yawe" required>
                 <i class="fa fa-envelope auth-input-icon"></i>
               </div>
               <div class="mb-4 position-relative auth-input-group">
@@ -516,7 +516,7 @@
                 <i class="fa fa-user auth-input-icon"></i>
               </div>
               <div class="mb-3 position-relative auth-input-group">
-                <input type="email" name="email" class="form-control" placeholder="Imeyili yawe" required>
+                <input type="email" name="email" class="form-control" placeholder="Imeli yawe" required>
                 <i class="fa fa-envelope auth-input-icon"></i>
               </div>
               <div class="mb-3 position-relative auth-input-group">

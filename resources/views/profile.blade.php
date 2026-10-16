@@ -1,4 +1,4 @@
-﻿<x-layout>
+<x-layout>
 <x-slot name="seo">
     <title>Umwirondoro Wanjye - Star News Africa</title>
 </x-slot>
@@ -59,7 +59,7 @@
                             </div>
 
                             <div class="mb-4">
-                                <label class="form-label fw-semibold text-dark small mb-2">Imeyili yawe</label>
+                                <label class="form-label fw-semibold text-dark small mb-2">Imeli yawe</label>
                                 <div class="position-relative">
                                     <i class="fa fa-envelope position-absolute text-muted" style="left:16px;top:50%;transform:translateY(-50%);pointer-events:none;font-size:14px;"></i>
                                     <input type="email" name="email" class="form-control py-2 ps-5 pe-4" style="border-radius:12px;border:1.5px solid #e2e8f0;background:#f8fafc;" value="{{ old('email', $user->email) }}" required>

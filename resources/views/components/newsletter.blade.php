@@ -5,11 +5,11 @@
                 <div class="mb-4">
                     <div class="text-uppercase fw-bold text-primary mb-2" style="letter-spacing: 1.5px; font-size: 0.85rem;">MENYA AMAKURU</div>
                     <h3 class="fw-bold mb-3" style="font-family: serif; font-size: 2.2rem;">Iyandikishe ku Makuru Buri Munsi</h3>
-                    <p class="text-muted" style="font-size: 1.1rem;">Habwa inkuru z'ingenzi za Afurika buri gitondo kuri imeyili yawe. Nta spam, na rimwe.</p>
+                    <p class="text-muted" style="font-size: 1.1rem;">Habwa inkuru z'ingenzi za Afurika buri gitondo kuri imeli yawe. Nta spam, na rimwe.</p>
                 </div>
 
                 <form id="newsletterForm" onsubmit="submitNewsletter(event)" class="d-flex flex-column flex-sm-row gap-2 justify-content-center">
-                    <input type="email" id="newsletterEmail" class="form-control form-control-lg border-secondary shadow-none" placeholder="Andika imeyili yawe" required style="max-width: 400px; border-radius: 30px; padding-left: 20px;">
+                    <input type="email" id="newsletterEmail" class="form-control form-control-lg border-secondary shadow-none" placeholder="Andika imeli yawe" required style="max-width: 400px; border-radius: 30px; padding-left: 20px;">
                     <button type="submit" id="newsletterBtn" class="btn btn-primary btn-lg px-4" style="border-radius: 30px; font-weight: 600;">Iyandikishe</button>
                 </form>
                 <div id="newsletterMessage" class="mt-3 fw-bold" style="display: none;"></div>

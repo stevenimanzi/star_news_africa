@@ -322,11 +322,11 @@ font {
 
         <!-- Newsletter -->
         <div class="col-lg-4 col-md-6">
-          <h5 class="footer-heading"><i class="fa fa-envelope me-2"></i>Amakuru ku Imeyili</h5>
-          <p class="text-white small mb-3">Andika imeyili yawe kugira ngo uhabwe amakuru buri munsi.</p>
+          <h5 class="footer-heading"><i class="fa fa-envelope me-2"></i>Bona amakuru kuri imeli</h5>
+          <p class="text-white small mb-3">Andika imeli yawe kugira ngo uhabwe amakuru buri munsi.</p>
           <form class="footer-newsletter-form" onsubmit="submitFooterNewsletter(event)">
             <i class="fa fa-envelope footer-newsletter-icon"></i>
-            <input type="email" id="footerNewsletterEmail" class="footer-newsletter-input" placeholder="imeyili@urugero.com" required>
+            <input type="email" id="footerNewsletterEmail" class="footer-newsletter-input" placeholder="imeli@urugero.com" required>
             <button class="footer-newsletter-submit" id="footerNewsletterBtn" type="submit" aria-label="Iyandikishe">
               <i class="fa fa-paper-plane"></i>
             </button>

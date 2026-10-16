@@ -20,7 +20,7 @@ class ReaderAuthController extends Controller
             'email'    => ['required', 'email', 'max:150', 'unique:users,email'],
             'password' => ['required', 'confirmed', Password::min(8)],
         ], [
-            'email.unique'    => 'Iyo imeyili isanzwe ifite konti. Injira kurubuga.',
+            'email.unique'    => 'Iyo imeli isanzwe ifite konti. Injira kurubuga.',
             'password.min'    => 'Ijambo banga rigomba kuba rigufi nibura inyuguti 8.',
             'password.confirmed' => 'Amagambo banga ntahuje.',
         ]);
@@ -74,7 +74,7 @@ class ReaderAuthController extends Controller
 
         return response()->json([
             'success' => false,
-            'message' => 'Imeyili cyangwa ijambo banga si ryo. Ongera ugerageze.',
+            'message' => 'Imeli cyangwa ijambo banga si ryo. Ongera ugerageze.',
         ], 401);
     }
 
