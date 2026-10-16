@@ -195,7 +195,7 @@
   <div class="sports-hub-section my-5">
     <div class="d-flex flex-column flex-sm-row align-items-start align-items-sm-center justify-content-between mb-3 pb-2 border-bottom gap-2">
       <div class="d-flex align-items-center gap-2">
-        <span class="badge px-2 py-1 text-white fw-bold flex-shrink-0" style="background: #3b82f6; font-size: 0.8rem;"><i class="fa fa-futbol me-1"></i> SIPORO</span>
+        <i class="fa fa-futbol text-primary fs-5 flex-shrink-0"></i>
         <h3 class="fw-bold mb-0 text-dark" style="font-size: clamp(1.15rem, 2vw, 1.35rem); letter-spacing: -0.3px;">Amakuru agezweho mu mikino</h3>
       </div>
       <a href="{{ route('frontend.category', 'imikino') }}" class="text-decoration-none text-primary fw-bold small flex-shrink-0">
