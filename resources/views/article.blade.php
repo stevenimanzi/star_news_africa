@@ -46,11 +46,6 @@
           </ol>
         </nav>
 
-        <!-- ---- TOP BANNER AD ---- -->
-        <div class="mb-3">
-          <x-ad-space position="mid-article" />
-        </div>
-
         <!-- Article header -->
         <header class="article-header">
           @if($article->category)
@@ -287,9 +282,9 @@
         </section>
         @endif
 
-        {{-- Mobile In-Content Ad between Related Articles & Comments --}}
+        {{-- Mobile In-Content Ad 2 of 2: between Related Articles & Comments --}}
         <div class="my-4 d-block d-lg-none">
-          <x-ad-space position="mid-article" />
+          <x-ad-space position="sidebar-bottom,mid-article" />
         </div>
 
         <!-- COMMENTS SECTION -->
@@ -365,7 +360,10 @@
     <!-- SIDEBAR -->
     <div class="col-xl-4 col-lg-4">
       <div class="sidebar">
-        <x-ad-space position="sidebar-top" />
+        <!-- Sidebar Top Ad (Desktop/Laptop only, on mobile it's in-content) -->
+        <div class="d-none d-lg-block">
+          <x-ad-space position="sidebar-top" />
+        </div>
         <div class="widget mt-4">
           <div class="widget-header"><i class="fa fa-fire"></i> Amakuru agezweho</div>
           <div class="widget-body">
@@ -392,7 +390,8 @@
             @endif
           </div>
         </div>
-        <div class="mt-4">
+        <!-- Sidebar Bottom Ad (Desktop/Laptop only, on mobile it's in-content) -->
+        <div class="mt-4 d-none d-lg-block">
           <x-ad-space position="sidebar-bottom" />
         </div>
       </div>

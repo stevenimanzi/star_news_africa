@@ -77,11 +77,6 @@
     </div>
   </div>
 
-  <!-- Top Ad Banner -->
-  <div class="my-4">
-    <x-ad-space position="mid-article" />
-  </div>
-
   <!-- ======================== 2. EDITORIAL SPOTLIGHT (LIGHT SHOWCASE) ======================== -->
   @if(isset($spotlightArticles) && $spotlightArticles->count() >= 3)
   <div class="spotlight-section rounded-4 p-3 p-sm-4 p-md-5 my-4 my-md-5 shadow-sm bg-white border">
@@ -379,15 +374,6 @@
                 </div>
               </div>
             </div>
-            @if($loop->iteration == 3)
-              <div class="col-12 my-2 d-block d-lg-none">
-                <x-ad-space position="sidebar-top,mid-article" />
-              </div>
-            @elseif($loop->iteration == 6)
-              <div class="col-12 my-2 d-block d-lg-none">
-                <x-ad-space position="sidebar-bottom" />
-              </div>
-            @endif
           @endforeach
         @else
             <p class="text-muted">Nta makuru aboneka.</p>
@@ -407,8 +393,10 @@
     <div class="col-xl-4 col-lg-4">
       <div class="sidebar d-flex flex-column gap-4">
 
-        <!-- Sidebar Top Ad -->
-        <x-ad-space position="sidebar-top" />
+        <!-- Sidebar Top Ad (Desktop/Laptop only, on mobile it's in-content) -->
+        <div class="d-none d-lg-block">
+          <x-ad-space position="sidebar-top" />
+        </div>
 
         <!-- Ranked Trending Leaderboard (01 - 06) -->
         <div class="widget shadow-sm border rounded-4 overflow-hidden bg-white">
@@ -468,8 +456,10 @@
           </div>
         </div>
 
-        <!-- Sidebar Bottom Ad -->
-        <x-ad-space position="sidebar-bottom" />
+        <!-- Sidebar Bottom Ad (Desktop/Laptop only, on mobile it's in-content) -->
+        <div class="d-none d-lg-block">
+          <x-ad-space position="sidebar-bottom" />
+        </div>
 
       </div>
     </div><!-- /sidebar col -->

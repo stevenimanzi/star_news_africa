@@ -24,11 +24,6 @@
         </div>
       </div>
 
-      <!-- ---- TOP BANNER AD ---- -->
-      <div class="mb-3">
-        <x-ad-space position="mid-article" />
-      </div>
-
       <!-- ---- ARTICLES GRID ---- -->
       @php
           $catName = trim($category->name);
@@ -94,7 +89,7 @@
             </div>
             @if($loop->iteration == 3)
               <div class="col-12 my-2 d-block d-lg-none">
-                <x-ad-space position="mid-article,sidebar-top" />
+                <x-ad-space position="sidebar-top" />
               </div>
             @elseif($loop->iteration == 6)
               <div class="col-12 my-2 d-block d-lg-none">
@@ -116,7 +111,10 @@
     <div class="col-xl-4 col-lg-4">
       <div class="sidebar">
 
-        <x-ad-space position="sidebar-top" />
+        <!-- Sidebar Top Ad (Desktop/Laptop only, on mobile it's in-content) -->
+        <div class="d-none d-lg-block">
+          <x-ad-space position="sidebar-top" />
+        </div>
 
         <!-- Trending widget -->
         <div class="widget mt-4">
@@ -150,7 +148,8 @@
           </div>
         </div>
 
-        <div class="mt-4">
+        <!-- Sidebar Bottom Ad (Desktop/Laptop only, on mobile it's in-content) -->
+        <div class="mt-4 d-none d-lg-block">
           <x-ad-space position="sidebar-bottom" />
         </div>
 
