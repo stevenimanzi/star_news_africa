@@ -130,12 +130,12 @@ img {
     background: #ffffff !important;
     border: 1px solid #e2e8f0;
     border-radius: 50px;
-    padding: 5px 16px;
+    padding: 6px 18px;
     box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
     display: inline-flex;
     align-items: center;
     white-space: nowrap;
-    font-size: 0.82rem;
+    font-size: 0.875rem;
     font-weight: 500;
     color: #1e293b;
     line-height: 1;
@@ -144,26 +144,56 @@ img {
 .top-bar-data-card i,
 .top-bar-data-card .icon-black {
     color: #000000 !important;
-    font-size: 0.85rem;
+    font-size: 0.92rem;
+    margin-right: 7px;
 }
 
 .top-bar-card-sep {
     width: 1px;
     height: 14px;
     background: #cbd5e1;
-    margin: 0 10px;
+    margin: 0 12px;
     flex-shrink: 0;
 }
 
 .top-bar-card-link {
     color: #1e293b;
     text-decoration: none;
+    font-size: 0.875rem;
     font-weight: 500;
     transition: color 0.2s ease;
 }
 
 .top-bar-card-link:hover {
     color: #1a56db;
+}
+
+/* Mobile Toggler inside Top Bar */
+.top-bar-toggler {
+    padding: 5px 8px !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 8px !important;
+    background: #ffffff !important;
+    cursor: pointer;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.top-bar-toggler:hover,
+.top-bar-toggler:focus {
+    background: #f8fafc !important;
+    border-color: #94a3b8 !important;
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(26, 86, 219, 0.15) !important;
+}
+
+.top-bar-toggler .navbar-toggler-icon {
+    width: 22px !important;
+    height: 22px !important;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23000000' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2.6' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
 }
 
 #top-bar .social-icon {
@@ -1899,66 +1929,88 @@ font {
 }
 
 @media (max-width: 991.98px) {
-    .nav-brand-img {
-        height: 45px !important;
-        margin-left: 0 !important;
+    #top-bar {
+        padding: 6px 0 !important;
     }
+
     .top-bar-logo-img {
-        height: 40px !important;
+        height: 38px !important;
+        max-height: 38px !important;
+        width: auto !important;
+        max-width: 145px !important;
+    }
+
+    .top-bar-data-card {
+        padding: 5px 10px !important;
+        font-size: 0.8rem !important;
+    }
+
+    .top-bar-data-card i,
+    .top-bar-data-card .icon-black {
+        font-size: 0.82rem !important;
+        margin-right: 5px !important;
+    }
+
+    #primary-nav {
+        padding: 0 !important;
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        min-height: 0 !important;
+    }
+
+    #primary-nav .container-xl {
+        padding: 0 12px !important;
+        display: block !important;
+    }
+
+    #primary-nav .nav-brand {
+        display: none !important;
+    }
+
+    #primary-nav > .container-xl > .navbar-toggler {
+        display: none !important;
+    }
+
+    #primary-nav .navbar-collapse {
+        background: #1a56db !important;
+        padding: 12px 16px !important;
+        border-radius: 0 0 12px 12px !important;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2) !important;
+        margin-top: 0 !important;
+        flex-basis: 100% !important;
+        width: 100% !important;
+    }
+
+    #primary-nav .nav-link {
+        padding: 9px 12px !important;
     }
 }
 
+@media (max-width: 380px) {
+    .top-bar-logo-img {
+        height: 32px !important;
+        max-width: 115px !important;
+    }
 
-/* Mobile Navigation: Logo on left, Hamburger on right, ALWAYS on same line */
-@media (max-width: 991.98px) {
-    #primary-nav {
-        padding: 6px 0 !important;
+    .top-bar-data-card {
+        padding: 4px 8px !important;
+        font-size: 0.74rem !important;
     }
-    #primary-nav .container-xl {
-        display: flex !important;
-        flex-direction: row !important;
-        flex-wrap: wrap !important;
-        align-items: center !important;
-        justify-content: space-between !important;
+
+    .top-bar-data-card i,
+    .top-bar-data-card .icon-black {
+        font-size: 0.76rem !important;
+        margin-right: 4px !important;
     }
-    #primary-nav .nav-brand {
-        display: flex !important;
-        align-items: center !important;
-        max-width: 220px !important;
-        opacity: 1 !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        flex-shrink: 0 !important;
+
+    .top-bar-toggler {
+        padding: 4px 6px !important;
     }
-    #primary-nav .nav-brand-img {
-        height: 42px !important;
-        max-height: 42px !important;
-        width: auto !important;
-        max-width: 180px !important;
-        object-fit: contain !important;
-        margin-left: 0 !important;
-    }
-    #primary-nav .navbar-toggler {
-        display: inline-flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-        margin-left: auto !important;
-        margin-right: 0 !important;
-        margin-top: 0 !important;
-        margin-bottom: 0 !important;
-        padding: 6px 12px !important;
-        border: 1px solid rgba(255, 255, 255, 0.4) !important;
-        border-radius: 6px !important;
-        background: rgba(255, 255, 255, 0.1) !important;
-        flex-shrink: 0 !important;
-    }
-    #primary-nav .navbar-toggler:focus {
-        box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.35) !important;
-    }
-    #primary-nav .navbar-collapse {
-        flex-basis: 100% !important;
-        width: 100% !important;
-        margin-top: 8px !important;
+
+    .top-bar-toggler .navbar-toggler-icon {
+        width: 18px !important;
+        height: 18px !important;
     }
 }
 

@@ -55,8 +55,8 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"></noscript>
 <!-- Site CSS -->
-<link rel="preload" href="{{ asset('css/style.css?v=1792164000') }}" as="style">
-<link rel="stylesheet" href="{{ asset('css/style.css?v=1792164000') }}">
+<link rel="preload" href="{{ asset('css/style.css?v=1792165000') }}" as="style">
+<link rel="stylesheet" href="{{ asset('css/style.css?v=1792165000') }}">
 
 @stack('head')
 <style>
@@ -123,25 +123,31 @@ font {
   <div class="container-xl">
     <div class="d-flex justify-content-between align-items-center" style="min-height: 38px;">
       <div class="top-bar-left d-flex align-items-center h-100">
-        <a href="{{ url('/') }}" class="top-bar-logo d-none d-lg-flex align-items-center" aria-label="Star News Africa - Home">
+        <a href="{{ url('/') }}" class="top-bar-logo d-flex align-items-center" aria-label="Star News Africa - Home">
           <img src="{{ asset('images/logo.png?v=1791471037') }}" alt="Star News Africa" class="top-bar-logo-img">
         </a>
       </div>
       <div class="top-bar-right d-flex align-items-center gap-2 h-100">
         <!-- Pure White Card holding all data on one line with black icons -->
         <div class="top-bar-data-card d-flex align-items-center">
-          <span class="d-flex align-items-center"><i class="fa fa-calendar-alt me-1.5 icon-black"></i>{{ now('Africa/Kigali')->format('d/m/Y') }}</span>
-          <span class="top-bar-card-sep"></span>
-          <span class="d-none d-sm-flex align-items-center"><i class="fa fa-clock me-1.5 icon-black"></i><span id="live-clock"></span></span>
+          <span class="d-flex align-items-center"><i class="fa fa-calendar-alt me-2 icon-black"></i>{{ now('Africa/Kigali')->format('d/m/Y') }}</span>
+          <span class="top-bar-card-sep d-none d-sm-block"></span>
+          <span class="d-none d-sm-flex align-items-center"><i class="fa fa-clock me-2 icon-black"></i><span id="live-clock"></span></span>
           <span class="top-bar-card-sep d-none d-md-block"></span>
-          <span class="d-none d-md-flex align-items-center" title="Iteganyagihe"><i class="fa fa-cloud-sun me-1.5 icon-black"></i> Kigali, 24°C</span>
+          <span class="d-none d-md-flex align-items-center" title="Iteganyagihe"><i class="fa fa-cloud-sun me-2 icon-black"></i> Kigali, 24°C</span>
           <span class="top-bar-card-sep d-none d-md-block"></span>
-          <span class="d-none d-md-flex align-items-center" title="Ivunjisha" style="min-width: 140px;"><i class="fa fa-chart-line me-1.5 icon-black"></i> <span id="live-currency-display" class="fw-bold">1 USD = 1,478 RWF</span></span>
+          <span class="d-none d-md-flex align-items-center" title="Ivunjisha" style="min-width: 140px;"><i class="fa fa-chart-line me-2 icon-black"></i> <span id="live-currency-display" class="fw-bold">1 USD = 1,478 RWF</span></span>
           <span class="top-bar-card-sep d-none d-lg-block"></span>
-          <a href="{{ route('frontend.advertise') }}" class="top-bar-card-link d-none d-lg-flex align-items-center"><i class="fa fa-bullhorn me-1.5 icon-black"></i> Advertise</a>
+          <a href="{{ route('frontend.advertise') }}" class="top-bar-card-link d-none d-lg-flex align-items-center"><i class="fa fa-bullhorn me-2 icon-black"></i> Advertise</a>
           <span class="top-bar-card-sep d-none d-lg-block"></span>
-          <a href="{{ route('frontend.contact') }}" class="top-bar-card-link d-none d-sm-flex align-items-center"><i class="fa fa-envelope me-1.5 icon-black"></i> Contact Us</a>
+          <a href="{{ route('frontend.contact') }}" class="top-bar-card-link d-none d-sm-flex align-items-center"><i class="fa fa-envelope me-2 icon-black"></i> Contact Us</a>
         </div>
+
+        <!-- Mobile Menu Toggler (visible only on mobile) -->
+        <button class="navbar-toggler top-bar-toggler d-inline-flex d-lg-none align-items-center justify-content-center" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
         {{-- Theme Switcher Button (Hidden per request, functionality preserved)
         <span class="top-bar-divider d-none d-sm-block"></span>
         <button type="button" class="btn btn-sm text-dark p-0 border-0 d-flex align-items-center" onclick="toggleDarkMode()" id="themeToggleBtn" title="Hindura Urumuri (Dark/Light Mode)" style="background: transparent; font-size: 14px;">
@@ -151,8 +157,8 @@ font {
 
         @auth
           @if(auth()->user()->isAdmin() || auth()->user()->isAuthor())
-            <a href="{{ route('admin.articles.create') }}" class="btn btn-sm btn-primary ms-2 fw-bold" style="background-color: #e63946; border-color: #e63946;"><i class="fa fa-pen me-1"></i>Andika</a>
-            <a href="{{ route('admin.dashboard') }}" class="btn btn-sm btn-outline-dark ms-2"><i class="fa fa-tachometer-alt me-1"></i>Dashboard</a>
+            <a href="{{ route('admin.articles.create') }}" class="btn btn-sm btn-primary ms-2 fw-bold d-none d-md-inline-flex" style="background-color: #e63946; border-color: #e63946;"><i class="fa fa-pen me-1"></i>Andika</a>
+            <a href="{{ route('admin.dashboard') }}" class="btn btn-sm btn-outline-dark ms-2 d-none d-md-inline-flex"><i class="fa fa-tachometer-alt me-1"></i>Dashboard</a>
           @else
             <div class="dropdown ms-2">
               <button class="btn btn-sm btn-outline-dark dropdown-toggle d-flex align-items-center gap-1" type="button" id="readerDropdown" data-bs-toggle="dropdown" aria-expanded="false" style="border-radius: 50px; padding-left: 10px; padding-right: 12px;">
@@ -191,13 +197,7 @@ font {
 <!-- ===== 2. PRIMARY NAVIGATION ===== -->
 <nav id="primary-nav" class="navbar navbar-expand-lg">
   <div class="container-xl">
-          <a href="{{ url('/') }}" class="nav-brand" aria-label="Star News Africa - Home">
-        <img src="{{ asset('images/logo.png?v=1791471037') }}" alt="Star News Africa" class="nav-brand-img">
-      </a>
-      <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="mainNav">
+    <div class="collapse navbar-collapse" id="mainNav">
         <div class="d-flex d-lg-none align-items-center justify-content-between text-dark py-2 px-3 my-2 rounded bg-white border" style="font-size: 0.82rem;">
           <div class="d-flex align-items-center gap-2">
             <span><i class="fa fa-cloud-sun me-1" style="color: #000000;"></i> Kigali, 24°C</span>
