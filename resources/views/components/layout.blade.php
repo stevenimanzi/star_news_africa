@@ -295,7 +295,7 @@ font {
 
         <!-- Categories -->
         <div class="col-lg-3 col-md-6">
-          <h5 class="footer-heading"><i class="fa fa-th-list me-2"></i>IBYICIRO</h5>
+          <h5 class="footer-heading">IBYICIRO</h5>
           <ul class="footer-links footer-links-cols">
             @if(isset($navCategories))
               @foreach($navCategories as $cat)
@@ -309,7 +309,7 @@ font {
 
         <!-- Quick links -->
         <div class="col-lg-2 col-md-6">
-          <h5 class="footer-heading"><i class="fa fa-link me-2"></i>Igenamigambi</h5>
+          <h5 class="footer-heading">Igenamigambi</h5>
           <ul class="footer-links">
             <li><a href="{{ route('frontend.about') }}">About Us</a></li>
             <li><a href="{{ route('frontend.contact') }}">Contact Us</a></li>
@@ -322,7 +322,7 @@ font {
 
         <!-- Newsletter -->
         <div class="col-lg-4 col-md-6">
-          <h5 class="footer-heading"><i class="fa fa-envelope me-2"></i>Bona amakuru kuri imeli</h5>
+          <h5 class="footer-heading">Bona amakuru kuri imeli</h5>
           <p class="text-white small mb-3">Andika imeli yawe kugira ngo uhabwe amakuru buri munsi.</p>
           <form class="footer-newsletter-form" onsubmit="submitFooterNewsletter(event)">
             <i class="fa fa-envelope footer-newsletter-icon"></i>

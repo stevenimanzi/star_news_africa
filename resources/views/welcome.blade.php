@@ -34,7 +34,7 @@
             <div class="mb-2 d-flex align-items-center">
               <span class="text-uppercase fw-bold text-white-50" style="font-size: 0.8rem; letter-spacing: 1px;">{{ $heroArticle->category->name ?? 'Amakuru' }}</span>
               @if($heroArticle->is_breaking)
-                <span class="badge bg-danger px-2.5 py-1 text-uppercase fw-bold ms-2" style="font-size: 0.7rem;"><i class="fa fa-bolt me-1"></i>Agezweho</span>
+                <span class="badge bg-danger px-2.5 py-1 text-uppercase fw-bold ms-2" style="font-size: 0.7rem;">Agezweho</span>
               @endif
             </div>
             <h2 class="text-white fw-bold mb-2" style="font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1.25; text-shadow: 0 2px 4px rgba(0,0,0,0.5);">{{ $heroArticle->title }}</h2>
@@ -82,7 +82,7 @@
   <div class="spotlight-section rounded-4 p-3 p-sm-4 p-md-5 my-4 my-md-5 shadow-sm bg-white border">
     <div class="d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between mb-4 pb-3 border-bottom gap-3">
       <div class="d-flex flex-column flex-sm-row align-items-start align-items-sm-center gap-2 gap-sm-3">
-        <span class="badge bg-danger text-uppercase px-2.5 py-1.5 fw-bold flex-shrink-0" style="letter-spacing: 0.5px; font-size: 0.75rem;"><i class="fa fa-bolt me-1"></i> Amakuru Agezweho</span>
+        <span class="badge bg-danger text-uppercase px-2.5 py-1.5 fw-bold flex-shrink-0" style="letter-spacing: 0.5px; font-size: 0.75rem;">Amakuru Agezweho</span>
         <h2 class="text-dark fw-bold mb-0" style="font-size: clamp(1.15rem, 2vw, 1.65rem); letter-spacing: -0.3px; line-height: 1.35;">Amakuru agezweho mu Rwanda no Hanze yarwo</h2>
       </div>
       <a href="{{ route('frontend.category', 'politiki') }}" class="text-decoration-none text-primary small fw-semibold flex-shrink-0">

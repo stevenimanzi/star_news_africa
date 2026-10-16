@@ -365,7 +365,7 @@
           <x-ad-space position="sidebar-top" />
         </div>
         <div class="widget mt-4">
-          <div class="widget-header"><i class="fa fa-fire"></i> Amakuru agezweho</div>
+          <div class="widget-header">Amakuru agezweho</div>
           <div class="widget-body">
             @if(isset($trendingArticles) && $trendingArticles->count() > 0)
               @foreach($trendingArticles as $ti => $tr)

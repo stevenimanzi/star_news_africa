@@ -14,14 +14,9 @@
     <div class="col-xl-8 col-lg-8">
 
       <!-- Category page header -->
-      <div class="d-flex align-items-center gap-3 mb-4">
-        <div class="logo-icon text-white rounded d-flex align-items-center justify-content-center" style="background:#1a56db; width:44px; height:44px; font-size:18px;">
-          <i class="fa {{ $category->icon }}"></i>
-        </div>
-        <div>
-          <h1 class="mb-0" style="font-size:1.7rem; font-weight:800;">{{ $category->name }}</h1>
-          <p class="mb-0 text-muted" style="font-size:13px;">{{ $articles->total() }} amakuru yanditswe</p>
-        </div>
+      <div class="mb-4">
+        <h1 class="mb-1" style="font-size:1.85rem; font-weight:800; color:#0f172a;">{{ $category->name }}</h1>
+        <p class="mb-0 text-muted" style="font-size:13px;">{{ $articles->total() }} amakuru yanditswe</p>
       </div>
 
       <!-- ---- ARTICLES GRID ---- -->
@@ -119,7 +114,7 @@
         <!-- Trending widget -->
         <div class="widget mt-4">
           <div class="widget-header">
-            <i class="fa fa-fire"></i> {{ $amakuruAgezweho }}
+            {{ $amakuruAgezweho }}
           </div>
           <div class="widget-body">
             @if(isset($trendingArticles) && $trendingArticles->count() > 0)
