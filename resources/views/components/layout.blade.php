@@ -55,8 +55,8 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"></noscript>
 <!-- Site CSS -->
-<link rel="preload" href="{{ asset('css/style.css?v=1792159000') }}" as="style">
-<link rel="stylesheet" href="{{ asset('css/style.css?v=1792159000') }}">
+<link rel="preload" href="{{ asset('css/style.css?v=1792160000') }}" as="style">
+<link rel="stylesheet" href="{{ asset('css/style.css?v=1792160000') }}">
 
 @stack('head')
 <style>
@@ -132,8 +132,8 @@ font {
         <div class="imigongo-live-card d-none d-md-flex align-items-center" title="Iteganyagihe n'Ivunjisha">
           <div class="imigongo-badge-icon" title="Umuco Nyarwanda - Imigongo">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-              <polygon points="12,2 22,12 12,22 2,12" stroke="#e63946" stroke-width="2.2" fill="none"/>
-              <polygon points="12,6 18,12 12,18 6,12" stroke="#ffffff" stroke-width="1.8" fill="rgba(255,255,255,0.15)"/>
+              <polygon points="12,2 22,12 12,22 2,12" stroke="#ffffff" stroke-width="2" fill="none"/>
+              <polygon points="12,6 18,12 12,18 6,12" stroke="#ffffff" stroke-width="1.5" fill="rgba(255,255,255,0.2)"/>
               <polygon points="12,9 15,12 12,15 9,12" fill="#ffffff"/>
             </svg>
           </div>
@@ -226,8 +226,8 @@ font {
         <div class="d-flex d-lg-none align-items-center justify-content-between text-white py-2 px-3 my-2 rounded imigongo-mobile-card" style="font-size: 0.82rem;">
           <div class="d-flex align-items-center gap-2">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" class="flex-shrink-0">
-              <polygon points="12,2 22,12 12,22 2,12" stroke="#e63946" stroke-width="2" fill="none"/>
-              <polygon points="12,6 18,12 12,18 6,12" stroke="#ffffff" stroke-width="1.5" fill="none"/>
+              <polygon points="12,2 22,12 12,22 2,12" stroke="#ffffff" stroke-width="2" fill="none"/>
+              <polygon points="12,6 18,12 12,18 6,12" stroke="#ffffff" stroke-width="1.5" fill="rgba(255,255,255,0.2)"/>
               <polygon points="12,9 15,12 12,15 9,12" fill="#ffffff"/>
             </svg>
             <div class="d-flex align-items-center gap-2">
