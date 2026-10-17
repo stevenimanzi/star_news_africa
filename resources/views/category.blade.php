@@ -13,18 +13,17 @@
     <!-- ======================== MAIN CONTENT ======================== -->
     <div class="col-xl-8 col-lg-8">
 
-      <!-- Category page header -->
-      <div class="mb-4">
-        <h1 class="mb-0" style="font-size:1.85rem; font-weight:800; color:#0f172a;">{{ $category->name }}</h1>
-      </div>
-
       <!-- ---- ARTICLES GRID ---- -->
       @php
           $catName = trim($category->name);
           $catLower = strtolower($catName);
           $firstChar = substr($catLower, 0, 1);
+          $isAmatangazo = str_contains($catLower, 'amatangazo') || str_contains(strtolower($category->slug ?? ''), 'amatangazo');
           
-          if (str_contains($catLower, 'mahanga')) {
+          if ($isAmatangazo) {
+              $amakuruMashya = '';
+              $amakuruAgezweho = 'Amatangazo agezweho';
+          } elseif (str_contains($catLower, 'mahanga')) {
               $amakuruMashya = "Amakuru yo mu mahanga";
               $amakuruAgezweho = "Amakuru agezweho mu mahanga";
           } else {
@@ -41,17 +40,31 @@
               $amakuruAgezweho = "Amakuru agezweho " . $displayCat;
           }
       @endphp
-      <div class="section-header">
-        <h2 class="section-title">
-          {{ $amakuruMashya }}
-        </h2>
-        <a href="{{ route('frontend.index') }}" class="section-more"><i class="fa fa-home me-1"></i>Ahabanza</a>
-      </div>
+
+      @if($isAmatangazo)
+        <!-- Category page header without redundant sub-heading -->
+        <div class="d-flex align-items-center justify-content-between mb-4 pb-2 border-bottom">
+          <h1 class="mb-0" style="font-size:1.85rem; font-weight:800; color:#0f172a;">{{ $category->name }}</h1>
+          <a href="{{ route('frontend.index') }}" class="section-more"><i class="fa fa-home me-1"></i>Ahabanza</a>
+        </div>
+      @else
+        <!-- Category page header -->
+        <div class="mb-4">
+          <h1 class="mb-0" style="font-size:1.85rem; font-weight:800; color:#0f172a;">{{ $category->name }}</h1>
+        </div>
+
+        <div class="section-header">
+          <h2 class="section-title">
+            {{ $amakuruMashya }}
+          </h2>
+          <a href="{{ route('frontend.index') }}" class="section-more"><i class="fa fa-home me-1"></i>Ahabanza</a>
+        </div>
+      @endif
 
       @if($articles->isEmpty())
         <div class="text-center py-5 text-muted">
           <i class="fa fa-newspaper fa-3x mb-3 d-block" style="opacity:.3"></i>
-          <p>Nta makuru aboneka muri iyi category.</p>
+          <p>{{ $isAmatangazo ? 'Nta matangazo aboneka muri iki cyiciro.' : 'Nta makuru aboneka muri iyi category.' }}</p>
         </div>
       @else
         <div class="row g-3 mb-4">
@@ -137,7 +150,7 @@
                   </div>
                 @endforeach
             @else
-                <p class="text-muted small">Nta makuru ahari.</p>
+                <p class="text-muted small">{{ $isAmatangazo ? 'Nta matangazo ahari.' : 'Nta makuru ahari.' }}</p>
             @endif
           </div>
         </div>
