@@ -25,25 +25,28 @@
     <!-- Main Bento Featured (Strictly Newest Published Article) -->
     <div class="col-lg-8">
       @if(isset($heroArticle))
-      <div class="bento-hero-card position-relative rounded-4 overflow-hidden shadow-sm h-100" style="min-height: 420px; display: block;">
+      <div class="bento-hero-card position-relative rounded-4 overflow-hidden shadow-sm h-100" style="min-height: 420px; display: block; background: #000;">
         <a href="{{ route('frontend.article', $heroArticle->slug) }}" class="d-block w-100 h-100 text-decoration-none">
           <img src="{{ $heroArticle->featured_image ? (str_starts_with($heroArticle->featured_image, 'http') ? $heroArticle->featured_image : asset('storage/' . $heroArticle->featured_image)) : asset('images/logo.png') }}" 
                alt="{{ $heroArticle->title }}" class="position-absolute top-0 start-0 w-100 h-100 object-fit-cover" loading="eager" fetchpriority="high" decoding="async">
-          <div class="bento-overlay position-absolute top-0 start-0 w-100 h-100" style="background: linear-gradient(180deg, rgba(0,0,0,0) 20%, rgba(0,0,0,0.85) 90%);"></div>
-          <div class="bento-content position-absolute bottom-0 start-0 p-4 w-100">
-            <div class="mb-2 d-flex align-items-center">
-              <span class="text-uppercase fw-bold text-white-50" style="font-size: 0.8rem; letter-spacing: 1px;">{{ $heroArticle->category->name ?? 'Amakuru' }}</span>
+          <div class="bento-overlay position-absolute top-0 start-0 w-100 h-100" style="background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.2) 25%, rgba(0,0,0,0.75) 60%, rgba(0,0,0,0.95) 95%);"></div>
+          <div class="bento-content position-absolute bottom-0 start-0 p-4 w-100" style="z-index: 2;">
+            <div class="mb-2 d-flex align-items-center flex-wrap gap-2">
+              <span class="badge text-uppercase fw-bold text-white shadow-sm" style="background: #1a56db; font-size: 0.75rem; letter-spacing: 0.6px; padding: 5px 12px; border-radius: 6px;">{{ $heroArticle->category->name ?? 'Amakuru' }}</span>
               @if($heroArticle->is_breaking)
-                <span class="badge bg-danger px-2.5 py-1 text-uppercase fw-bold ms-2" style="font-size: 0.7rem;">Agezweho</span>
+                <span class="badge bg-danger px-2.5 py-1 text-uppercase fw-bold" style="font-size: 0.7rem; border-radius: 6px;">Agezweho</span>
               @endif
             </div>
-            <h2 class="text-white fw-bold mb-2" style="font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1.25; text-shadow: 0 2px 4px rgba(0,0,0,0.5);">{{ $heroArticle->title }}</h2>
-            <div class="d-none d-md-block text-light opacity-75 mb-3" style="font-size: 1rem; line-height: 1.5; text-shadow: 0 1px 2px rgba(0,0,0,0.5);">
-              {{ \Illuminate\Support\Str::limit($heroArticle->excerpt ?? strip_tags($heroArticle->content), 120) }}
+            <h2 class="text-white fw-bold mb-2" style="font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1.25; text-shadow: 0 2px 8px rgba(0,0,0,0.9);">{{ $heroArticle->title }}</h2>
+            @php
+              $heroExcerpt = html_entity_decode(strip_tags($heroArticle->excerpt ?? $heroArticle->content), ENT_QUOTES, 'UTF-8');
+            @endphp
+            <div class="d-none d-md-block mb-3" style="font-size: 1rem; line-height: 1.5; color: #ffffff; text-shadow: 0 1px 4px rgba(0,0,0,0.9); font-weight: 400;">
+              {{ \Illuminate\Support\Str::limit($heroExcerpt, 120) }}
             </div>
-            <div class="text-white-50 small d-flex gap-3 align-items-center" style="font-size: 0.85rem;">
-              <span><i class="fa fa-user me-1"></i>{{ $heroArticle->author->name ?? 'Star News' }}</span>
-              <span><i class="fa fa-calendar-alt me-1"></i>{{ $heroArticle->published_rwanda_time }}</span>
+            <div class="small d-flex gap-3 align-items-center text-white" style="font-size: 0.85rem; text-shadow: 0 1px 3px rgba(0,0,0,0.9); font-weight: 600;">
+              <span><i class="fa fa-user me-1 text-white"></i>{{ $heroArticle->author->name ?? 'Star News' }}</span>
+              <span><i class="fa fa-calendar-alt me-1 text-white"></i>{{ $heroArticle->published_rwanda_time }}</span>
             </div>
           </div>
         </a>
@@ -55,17 +58,19 @@
     <div class="col-lg-4 d-flex flex-column gap-3">
       @if(isset($sideBentoArticles) && $sideBentoArticles->count() > 0)
         @foreach($sideBentoArticles as $bentoArticle)
-        <div class="bento-secondary-card position-relative rounded-4 overflow-hidden shadow-sm flex-fill" style="min-height: 200px; display: block;">
+        <div class="bento-secondary-card position-relative rounded-4 overflow-hidden shadow-sm flex-fill" style="min-height: 200px; display: block; background: #000;">
           <a href="{{ route('frontend.article', $bentoArticle->slug) }}" class="d-block w-100 h-100 text-decoration-none">
             <img src="{{ $bentoArticle->featured_image ? (str_starts_with($bentoArticle->featured_image, 'http') ? $bentoArticle->featured_image : asset('storage/' . $bentoArticle->featured_image)) : asset('images/logo.png') }}" 
                  alt="{{ $bentoArticle->title }}" class="position-absolute top-0 start-0 w-100 h-100 object-fit-cover" loading="lazy" decoding="async"
                  onerror="this.onerror=null; this.src='{{ asset('images/logo.png') }}';">
-            <div class="bento-overlay position-absolute top-0 start-0 w-100 h-100" style="background: linear-gradient(180deg, rgba(0,0,0,0) 10%, rgba(0,0,0,0.85) 90%);"></div>
-            <div class="bento-content position-absolute bottom-0 start-0 p-3 w-100">
-              <span class="text-uppercase fw-bold text-white-50 d-inline-block mb-1" style="font-size: 0.72rem; letter-spacing: 0.5px;">{{ $bentoArticle->category->name ?? 'Amakuru' }}</span>
-              <h3 class="text-white fw-bold mb-1" style="font-size: 1.05rem; line-height: 1.35; text-shadow: 0 1px 3px rgba(0,0,0,0.5);">{{ $bentoArticle->title }}</h3>
-              <div class="text-white-50 small d-flex align-items-center gap-2" style="font-size: 0.75rem;">
-                <span><i class="fa fa-user me-1"></i>{{ $bentoArticle->author->name ?? 'Star News' }}</span>
+            <div class="bento-overlay position-absolute top-0 start-0 w-100 h-100" style="background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.2) 25%, rgba(0,0,0,0.78) 60%, rgba(0,0,0,0.96) 95%);"></div>
+            <div class="bento-content position-absolute bottom-0 start-0 p-3 w-100" style="z-index: 2;">
+              <div class="mb-1">
+                <span class="badge text-uppercase fw-bold text-white shadow-sm" style="background: #1a56db; font-size: 0.68rem; letter-spacing: 0.5px; padding: 4px 9px; border-radius: 5px;">{{ $bentoArticle->category->name ?? 'Amakuru' }}</span>
+              </div>
+              <h3 class="text-white fw-bold mb-1" style="font-size: 1.05rem; line-height: 1.35; text-shadow: 0 2px 6px rgba(0,0,0,0.9);">{{ $bentoArticle->title }}</h3>
+              <div class="small d-flex align-items-center gap-2 text-white" style="font-size: 0.78rem; text-shadow: 0 1px 3px rgba(0,0,0,0.9); font-weight: 600;">
+                <span><i class="fa fa-user me-1 text-white"></i>{{ $bentoArticle->author->name ?? 'Star News' }}</span>
                 <span>&bull;</span>
                 <span>{{ $bentoArticle->published_rwanda_time }}</span>
               </div>
@@ -99,31 +104,36 @@
     <div class="row g-4 align-items-stretch">
       <!-- Left: Big Feature Card -->
       <div class="col-lg-7">
-        <div class="position-relative rounded-3 overflow-hidden h-100 shadow-sm" style="min-height: clamp(320px, 45vw, 440px); background: #030712;">
+        <div class="position-relative rounded-3 overflow-hidden h-100 shadow-sm" style="min-height: clamp(320px, 45vw, 440px); background: #000;">
           <a href="{{ route('frontend.article', $spotlightMain->slug) }}" class="d-block w-100 h-100 text-decoration-none text-white">
             <img src="{{ $spotlightMain->featured_image ? (str_starts_with($spotlightMain->featured_image, 'http') ? $spotlightMain->featured_image : asset('storage/' . $spotlightMain->featured_image)) : asset('images/logo.png') }}"
                  alt="{{ $spotlightMain->title }}" 
                  class="w-100 h-100 position-absolute top-0 start-0 object-fit-cover" 
                  loading="lazy" decoding="async">
-            <div class="position-absolute top-0 start-0 w-100 h-100" style="background: linear-gradient(180deg, rgba(3,7,18,0.1) 30%, rgba(3,7,18,0.92) 90%);"></div>
+            <div class="position-absolute top-0 start-0 w-100 h-100" style="background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.2) 25%, rgba(0,0,0,0.75) 60%, rgba(0,0,0,0.95) 95%);"></div>
             
-            <div class="position-absolute bottom-0 start-0 p-3 p-md-4 w-100">
+            <div class="position-absolute bottom-0 start-0 p-3 p-md-4 w-100" style="z-index: 2;">
               <!-- Visual Accent Line -->
               <div style="width: 44px; height: 4px; background: #3b82f6; border-radius: 2px; margin-bottom: 12px;"></div>
               
-              <span class="text-uppercase fw-bold text-white-50 d-inline-block mb-2" style="font-size: 0.75rem; letter-spacing: 0.5px;">
-                {{ $spotlightMain->category->name ?? 'Amakuru Agezweho' }}
-              </span>
-              <h3 class="text-white fw-bold mb-2" style="font-size: clamp(1.25rem, 2vw, 1.65rem); line-height: 1.3;">
+              <div class="mb-2">
+                <span class="badge text-uppercase fw-bold text-white shadow-sm" style="background: #1a56db; font-size: 0.75rem; letter-spacing: 0.6px; padding: 5px 12px; border-radius: 6px;">
+                  {{ $spotlightMain->category->name ?? 'Amakuru Agezweho' }}
+                </span>
+              </div>
+              <h3 class="text-white fw-bold mb-2" style="font-size: clamp(1.25rem, 2vw, 1.65rem); line-height: 1.3; text-shadow: 0 2px 8px rgba(0,0,0,0.9);">
                 {{ $spotlightMain->title }}
               </h3>
-              <p class="text-light opacity-75 small mb-3 d-none d-sm-block" style="line-height: 1.5;">
-                {{ \Illuminate\Support\Str::limit($spotlightMain->excerpt ?? strip_tags($spotlightMain->content), 120) }}
+              @php
+                $spotlightExcerpt = html_entity_decode(strip_tags($spotlightMain->excerpt ?? $spotlightMain->content), ENT_QUOTES, 'UTF-8');
+              @endphp
+              <p class="small mb-3 d-none d-sm-block text-white" style="line-height: 1.55; text-shadow: 0 1px 4px rgba(0,0,0,0.9); font-weight: 400; opacity: 1;">
+                {{ \Illuminate\Support\Str::limit($spotlightExcerpt, 120) }}
               </p>
-              <div class="text-white-50 small d-flex align-items-center gap-3" style="font-size: 0.78rem;">
-                <span><i class="fa fa-user me-1"></i>{{ $spotlightMain->author->name ?? 'Star News' }}</span>
+              <div class="small d-flex align-items-center gap-3 text-white" style="font-size: 0.82rem; text-shadow: 0 1px 3px rgba(0,0,0,0.9); font-weight: 600;">
+                <span><i class="fa fa-user me-1 text-white"></i>{{ $spotlightMain->author->name ?? 'Star News' }}</span>
                 <span>&bull;</span>
-                <span><i class="fa fa-calendar-alt me-1"></i>{{ $spotlightMain->published_rwanda_time }}</span>
+                <span><i class="fa fa-calendar-alt me-1 text-white"></i>{{ $spotlightMain->published_rwanda_time }}</span>
               </div>
             </div>
           </a>
@@ -143,7 +153,7 @@
               {{ $spotlightLead->title }}
             </h4>
             <p class="text-muted small mb-2" style="font-size: 0.85rem; line-height: 1.45;">
-              {{ \Illuminate\Support\Str::limit($spotlightLead->excerpt ?? strip_tags($spotlightLead->content), 95) }}
+              {{ \Illuminate\Support\Str::limit(html_entity_decode(strip_tags($spotlightLead->excerpt ?? $spotlightLead->content), ENT_QUOTES, 'UTF-8'), 95) }}
             </p>
             <small class="text-muted" style="font-size: 0.75rem;">
               <i class="fa fa-calendar-alt me-1"></i>{{ $spotlightLead->published_rwanda_time }}
