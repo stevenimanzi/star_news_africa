@@ -35,6 +35,7 @@ class DatabaseSeeder extends Seeder
             ['slug'=>'ikoranabuhanga','name'=>'Ikoranabuhanga','icon'=>'fa-microchip','color'=>'#0ea5e9'],
             ['slug'=>'amakuru','name'=>'Amakuru','icon'=>'fa-newspaper','color'=>'#1a56db'],
             ['slug'=>'imiyoborere','name'=>'Imiyoborere','icon'=>'fa-landmark-flag','color'=>'#0d9488'],
+            ['slug'=>'ibidukikije','name'=>'Ibidukikije','icon'=>'fa-leaf','color'=>'#059669'],
             ['slug'=>'politiki','name'=>'Politiki','icon'=>'fa-landmark','color'=>'#f59e0b'],
             ['slug'=>'imyidagaduro','name'=>'Imyidagaduro','icon'=>'fa-music','color'=>'#ec4899'],
             ['slug'=>'uburezi','name'=>'Uburezi','icon'=>'fa-graduation-cap','color'=>'#06b6d4'],

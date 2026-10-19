@@ -218,7 +218,7 @@ font {
         </li>
         @if(isset($navCategories))
           @php
-            $dropdownForcedSlugs = ['amakuru', 'imiyoborere'];
+            $dropdownForcedSlugs = ['amakuru', 'imiyoborere', 'ibidukikije'];
             $potentialPrimary = $navCategories->filter(fn($c) => !in_array($c->slug, $dropdownForcedSlugs));
             $primaryCats = $potentialPrimary->take(7);
             $moreCats = $navCategories->filter(fn($c) => !$primaryCats->contains('id', $c->id));
