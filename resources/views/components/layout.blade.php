@@ -217,7 +217,12 @@ font {
           </a>
         </li>
         @if(isset($navCategories))
-          @php $primaryCats = $navCategories->take(7); $moreCats = $navCategories->skip(7); @endphp
+          @php
+            $dropdownForcedSlugs = ['amakuru', 'imiyoborere'];
+            $potentialPrimary = $navCategories->filter(fn($c) => !in_array($c->slug, $dropdownForcedSlugs));
+            $primaryCats = $potentialPrimary->take(7);
+            $moreCats = $navCategories->filter(fn($c) => !$primaryCats->contains('id', $c->id));
+          @endphp
           @foreach($primaryCats as $cat)
           <li class="nav-item">
             <a class="nav-link {{ request()->is('category/'.$cat->slug) ? 'active' : '' }}" href="{{ route('frontend.category', $cat->slug) }}" style="--cat-color: {{ $cat->color }}">

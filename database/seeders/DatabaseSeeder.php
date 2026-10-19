@@ -26,11 +26,15 @@ class DatabaseSeeder extends Seeder
 
         // 2. Official News Categories
         $categories = [
+            ['slug'=>'ubuhinzi','name'=>'Ubuhinzi','icon'=>'fa-seedling','color'=>'#16a34a'],
+            ['slug'=>'ububanyi-namahanga','name'=>"Ububanyi n'amahanga",'icon'=>'fa-handshake','color'=>'#2563eb'],
             ['slug'=>'imikino','name'=>'Imikino','icon'=>'fa-futbol','color'=>'#3b82f6'],
             ['slug'=>'ubuzima','name'=>'Ubuzima','icon'=>'fa-heartbeat','color'=>'#10b981'],
             ['slug'=>'ubukungu','name'=>'Ubukungu','icon'=>'fa-chart-line','color'=>'#8b5cf6'],
             ['slug'=>'umutekano','name'=>'Umutekano','icon'=>'fa-shield-alt','color'=>'#ef4444'],
             ['slug'=>'ikoranabuhanga','name'=>'Ikoranabuhanga','icon'=>'fa-microchip','color'=>'#0ea5e9'],
+            ['slug'=>'amakuru','name'=>'Amakuru','icon'=>'fa-newspaper','color'=>'#1a56db'],
+            ['slug'=>'imiyoborere','name'=>'Imiyoborere','icon'=>'fa-landmark-flag','color'=>'#0d9488'],
             ['slug'=>'politiki','name'=>'Politiki','icon'=>'fa-landmark','color'=>'#f59e0b'],
             ['slug'=>'imyidagaduro','name'=>'Imyidagaduro','icon'=>'fa-music','color'=>'#ec4899'],
             ['slug'=>'uburezi','name'=>'Uburezi','icon'=>'fa-graduation-cap','color'=>'#06b6d4'],

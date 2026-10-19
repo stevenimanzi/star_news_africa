@@ -23,6 +23,9 @@
           if ($isAmatangazo) {
               $amakuruMashya = '';
               $amakuruAgezweho = 'Amatangazo agezweho';
+          } elseif ($catLower === 'amakuru' || ($category->slug ?? '') === 'amakuru') {
+              $amakuruMashya = "Amakuru Mashya";
+              $amakuruAgezweho = "Amakuru agezweho";
           } elseif (str_contains($catLower, 'mahanga')) {
               $amakuruMashya = "Amakuru yo mu mahanga";
               $amakuruAgezweho = "Amakuru agezweho mu mahanga";
