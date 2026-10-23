@@ -1,28 +1,99 @@
+# ==============================================================================
+# Star News Africa - Search Engine Crawling & Indexation Policy
+# Website: https://starnewsafrica.com
+# Contact: contact@starnewsafrica.com
+# ==============================================================================
+
+# Global Default Directives
 User-agent: *
 Allow: /
 Disallow: /admin/
-Disallow: /search
-Disallow: /search/
+Disallow: /login
+Disallow: /register
+Disallow: /password/
 Disallow: /reader/
 Disallow: /api/
+Disallow: /search
+Disallow: /search/
 Disallow: /*?q=*
 Disallow: /*?fbclid=*
 Disallow: /*?utm_*
+Disallow: /*?ref=*
 
+# Googlebot (Web & Discover)
 User-agent: Googlebot
 Allow: /
+Disallow: /admin/
+Disallow: /login
+Disallow: /search
 
+# Googlebot News (High Priority Real-Time Indexation)
 User-agent: Googlebot-News
 Allow: /
 
+# Googlebot Images
+User-agent: Googlebot-Image
+Allow: /
+Allow: /storage/
+Allow: /images/
+
+# Google Inspection Tool & AdSense
 User-agent: Google-InspectionTool
 Allow: /
 
 User-agent: Mediapartners-Google
 Allow: /
 
+# Microsoft Bing & MSN News
 User-agent: Bingbot
 Allow: /
+Disallow: /admin/
+Disallow: /login
+Disallow: /search
 
+User-agent: msnbot
+Allow: /
+
+# Yahoo Search
+User-agent: Slurp
+Allow: /
+
+# DuckDuckGo
+User-agent: DuckDuckBot
+Allow: /
+
+# Yandex
+User-agent: YandexBot
+Allow: /
+
+# Baidu
+User-agent: Baiduspider
+Allow: /
+
+# Apple Search & Siri
+User-agent: Applebot
+Allow: /
+
+# Social Media Preview Crawlers (Instant Link Cards)
+User-agent: facebookexternalhit
+Allow: /
+
+User-agent: Twitterbot
+Allow: /
+
+User-agent: LinkedInBot
+Allow: /
+
+User-agent: WhatsApp
+Allow: /
+
+User-agent: TelegramBot
+Allow: /
+
+User-agent: Pinterestbot
+Allow: /
+
+# Sitemaps (Official Cross-Engine Locations)
 Sitemap: https://starnewsafrica.com/sitemap.xml
 Sitemap: https://starnewsafrica.com/news-sitemap.xml
+Sitemap: https://starnewsafrica.com/sitemap-index.xml

@@ -23,16 +23,26 @@ class Article extends Model
 
     protected static function booted(): void
     {
-        static::saved(function () {
+        static::saved(function ($article) {
             \Illuminate\Support\Facades\Cache::forget('home_hero_article_id');
             \Illuminate\Support\Facades\Cache::forget('trending_article_ids_5');
             \Illuminate\Support\Facades\Cache::forget('breaking_news_ticker_id');
+            try {
+                \App\Services\SeoPingService::pingArticle($article);
+            } catch (\Throwable $e) {
+                \Illuminate\Support\Facades\Log::warning('SEO ping error on save: ' . $e->getMessage());
+            }
         });
 
-        static::deleted(function () {
+        static::deleted(function ($article) {
             \Illuminate\Support\Facades\Cache::forget('home_hero_article_id');
             \Illuminate\Support\Facades\Cache::forget('trending_article_ids_5');
             \Illuminate\Support\Facades\Cache::forget('breaking_news_ticker_id');
+            try {
+                \App\Services\SeoPingService::clearSeoCaches($article);
+            } catch (\Throwable $e) {
+                \Illuminate\Support\Facades\Log::warning('SEO cache clear error on delete: ' . $e->getMessage());
+            }
         });
     }
 

@@ -10,14 +10,14 @@ use Illuminate\Support\Facades\Cache;
 class FeedController extends Controller
 {
     /**
-     * Primary RSS 2.0 Feed for Google News, Feed Readers, and Aggregators.
+     * Primary RSS 2.0 / WebSub Feed for Google News, Bing News, Feed Readers, and Aggregators.
      */
     public function feed(?string $categorySlug = null): Response
     {
         $cacheKey = 'rss_feed_' . ($categorySlug ?? 'all');
 
         $xml = Cache::remember($cacheKey, 900, function () use ($categorySlug) {
-            $query = Article::where('status', 'published')->latest('published_at');
+            $query = Article::with(['category', 'author'])->where('status', 'published')->latest('published_at');
 
             $channelTitle = 'Star News Africa';
             $channelDesc = 'Isoko y\'amakuru yizewe, yihuse kandi asesenguye mu Rwanda, muri Afurika no ku Isi.';
@@ -54,6 +54,7 @@ class FeedController extends Controller
             $output .= '<channel>' . "\n";
             $output .= '  <title>' . htmlspecialchars($channelTitle, ENT_XML1, 'UTF-8') . '</title>' . "\n";
             $output .= '  <atom:link href="' . $selfLink . '" rel="self" type="application/rss+xml" />' . "\n";
+            $output .= '  <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" />' . "\n";
             $output .= '  <link>' . $channelLink . '</link>' . "\n";
             $output .= '  <description>' . htmlspecialchars($channelDesc, ENT_XML1, 'UTF-8') . '</description>' . "\n";
             $output .= '  <lastBuildDate>' . $lastBuildDate . '</lastBuildDate>' . "\n";
@@ -93,10 +94,14 @@ class FeedController extends Controller
                 $output .= '    <description><![CDATA[' . $cleanExcerpt . ']]></description>' . "\n";
 
                 if ($imgUrl) {
-                    $output .= '    <media:content url="' . htmlspecialchars($imgUrl, ENT_XML1, 'UTF-8') . '" medium="image">' . "\n";
+                    $output .= '    <content:encoded><![CDATA[<p><img src="' . htmlspecialchars($imgUrl, ENT_QUOTES, 'UTF-8') . '" alt="' . htmlspecialchars($article->title, ENT_QUOTES, 'UTF-8') . '" /></p><p>' . $cleanExcerpt . '</p>]]></content:encoded>' . "\n";
+                    $output .= '    <media:content url="' . htmlspecialchars($imgUrl, ENT_XML1, 'UTF-8') . '" medium="image" type="image/jpeg">' . "\n";
                     $output .= '      <media:title><![CDATA[' . $article->title . ']]></media:title>' . "\n";
                     $output .= '    </media:content>' . "\n";
+                    $output .= '    <media:thumbnail url="' . htmlspecialchars($imgUrl, ENT_XML1, 'UTF-8') . '" />' . "\n";
                     $output .= '    <enclosure url="' . htmlspecialchars($imgUrl, ENT_XML1, 'UTF-8') . '" length="102400" type="image/jpeg" />' . "\n";
+                } else {
+                    $output .= '    <content:encoded><![CDATA[<p>' . $cleanExcerpt . '</p>]]></content:encoded>' . "\n";
                 }
 
                 $output .= '  </item>' . "\n";

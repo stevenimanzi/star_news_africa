@@ -11,6 +11,10 @@ use App\Http\Controllers\FeedController;
 Route::get('/sitemap.xml', [SitemapController::class, 'sitemap'])->name('sitemap');
 Route::get('/news-sitemap.xml', [SitemapController::class, 'newsSitemap'])->name('sitemap.news');
 Route::get('/sitemap-index.xml', [SitemapController::class, 'sitemapIndex'])->name('sitemap.index');
+Route::get('/sitemap_index.xml', [SitemapController::class, 'sitemapIndex']);
+Route::get('/star982c7a14e9f34086b24df18b95ce.txt', function () {
+    return response('star982c7a14e9f34086b24df18b95ce', 200, ['Content-Type' => 'text/plain; charset=utf-8']);
+});
 Route::get('/feed', [FeedController::class, 'feed'])->name('feed');
 Route::get('/feed.xml', [FeedController::class, 'feed']);
 Route::get('/rss', [FeedController::class, 'feed'])->name('rss');

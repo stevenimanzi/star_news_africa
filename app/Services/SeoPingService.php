@@ -33,32 +33,107 @@ class SeoPingService
             $categoryUrl,
             'https://starnewsafrica.com/feed',
             'https://starnewsafrica.com/news-sitemap.xml',
+            'https://starnewsafrica.com/sitemap.xml',
         ]));
 
-        // 2. Dispatch IndexNow ping (Bing, Yandex, Seznam, Naver)
-        try {
-            Http::timeout(5)->post('https://api.indexnow.org/indexnow', [
-                'host' => 'starnewsafrica.com',
-                'key' => self::INDEXNOW_KEY,
-                'keyLocation' => 'https://starnewsafrica.com/' . self::INDEXNOW_KEY . '.txt',
-                'urlList' => $urlList,
-            ]);
-        } catch (\Throwable $e) {
-            Log::warning('IndexNow ping error: ' . $e->getMessage());
+        self::dispatchIndexNow($urlList);
+        self::dispatchGooglePing();
+    }
+
+    /**
+     * Dispatch IndexNow ping to api.indexnow.org and bing.com
+     */
+    public static function dispatchIndexNow(array $urlList): bool
+    {
+        if (empty($urlList)) {
+            return false;
         }
 
-        // 3. Ping Google News Sitemap and Standard Sitemap
+        $payload = [
+            'host' => 'starnewsafrica.com',
+            'key' => self::INDEXNOW_KEY,
+            'keyLocation' => 'https://starnewsafrica.com/' . self::INDEXNOW_KEY . '.txt',
+            'urlList' => array_values(array_unique($urlList)),
+        ];
+
+        $success = false;
+
+        // Primary: api.indexnow.org (shares with Bing, Yandex, Seznam, Naver)
         try {
-            Http::timeout(4)->get('https://www.google.com/ping', [
+            $resp = Http::timeout(4)->post('https://api.indexnow.org/indexnow', $payload);
+            if ($resp->successful() || $resp->status() === 200 || $resp->status() === 202) {
+                $success = true;
+            }
+        } catch (\Throwable $e) {
+            Log::warning('IndexNow (api.indexnow.org) ping error: ' . $e->getMessage());
+        }
+
+        // Secondary direct fallback: bing.com
+        try {
+            $resp = Http::timeout(4)->post('https://www.bing.com/indexnow', $payload);
+            if ($resp->successful() || $resp->status() === 200 || $resp->status() === 202) {
+                $success = true;
+            }
+        } catch (\Throwable $e) {
+            Log::warning('IndexNow (bing.com) ping error: ' . $e->getMessage());
+        }
+
+        return $success;
+    }
+
+    /**
+     * Ping Google Sitemap discovery endpoints
+     */
+    public static function dispatchGooglePing(): void
+    {
+        try {
+            Http::timeout(3)->get('https://www.google.com/ping', [
                 'sitemap' => 'https://starnewsafrica.com/news-sitemap.xml',
             ]);
         } catch (\Throwable $e) {}
 
         try {
-            Http::timeout(4)->get('https://www.google.com/ping', [
+            Http::timeout(3)->get('https://www.google.com/ping', [
                 'sitemap' => 'https://starnewsafrica.com/sitemap.xml',
             ]);
         } catch (\Throwable $e) {}
+    }
+
+    /**
+     * Bulk ping for all or latest published articles
+     */
+    public static function pingAllPublished(int $limit = 100): int
+    {
+        self::clearSeoCaches();
+
+        $articles = Article::where('status', 'published')
+            ->latest('published_at')
+            ->take($limit)
+            ->get();
+
+        $urlList = [
+            'https://starnewsafrica.com/',
+            'https://starnewsafrica.com/feed',
+            'https://starnewsafrica.com/sitemap.xml',
+            'https://starnewsafrica.com/news-sitemap.xml',
+            'https://starnewsafrica.com/about',
+            'https://starnewsafrica.com/contact',
+            'https://starnewsafrica.com/advertise',
+        ];
+
+        foreach ($articles as $article) {
+            $urlList[] = 'https://starnewsafrica.com/article/' . $article->slug;
+            if ($article->category) {
+                $urlList[] = 'https://starnewsafrica.com/category/' . $article->category->slug;
+            }
+        }
+
+        $urlList = array_values(array_unique($urlList));
+
+        self::dispatchIndexNow($urlList);
+        self::dispatchGooglePing();
+
+        return count($urlList);
     }
 
     /**

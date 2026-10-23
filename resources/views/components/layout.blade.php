@@ -21,6 +21,7 @@
 <!-- RSS Feed & Sitemap Discovery for Search Engines and Google News -->
 <link rel="alternate" type="application/rss+xml" title="Star News Africa - Amakuru Mashya RSS" href="{{ url('/feed') }}">
 <link rel="sitemap" type="application/xml" title="Sitemap" href="{{ url('/sitemap.xml') }}">
+<link rel="sitemap" type="application/xml" title="Google News Sitemap" href="{{ url('/news-sitemap.xml') }}">
 
 <!-- Progressive Web App (PWA) -->
 <link rel="manifest" href="{{ asset('manifest.json') }}">
