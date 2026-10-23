@@ -234,62 +234,9 @@
           </div>
         </div>
 
-        {{-- ================= RELATED ARTICLES / INKURU ZIFITANYE ISANO ================= --}}
-        @if(isset($relatedArticles) && $relatedArticles->isNotEmpty())
-        <section class="related-articles-section mb-4 pt-2">
-          <div class="d-flex align-items-center justify-content-between mb-3 border-bottom pb-2">
-            <h5 class="fw-bold mb-0 text-dark" style="font-size: 1.15rem; letter-spacing: -0.3px;">
-              Inkuru Zifitanye Isano
-            </h5>
-            @if($article->category)
-            <a href="{{ route('frontend.category', $article->category->slug) }}" class="small fw-bold text-decoration-none text-primary">
-              Reba izindi mu {{ $article->category->name }} &rarr;
-            </a>
-            @endif
-          </div>
-
-          <div class="row g-3">
-            @foreach($relatedArticles as $rel)
-            <div class="col-sm-6">
-              <div class="card h-100 border-0 shadow-sm rounded-3 overflow-hidden bg-white">
-                <a href="{{ route('frontend.article', $rel->slug) }}" class="text-decoration-none text-dark d-flex flex-column h-100">
-                  <div class="position-relative" style="height: 160px; overflow: hidden; background: #f1f5f9;">
-                    <img src="{{ $rel->featured_image ? (str_starts_with($rel->featured_image, 'http') ? $rel->featured_image : asset('storage/' . $rel->featured_image)) : asset('images/logo.png') }}" 
-                         alt="{{ $rel->title }}" 
-                         loading="lazy"
-                         decoding="async"
-                         style="width: 100%; height: 100%; object-fit: cover;"
-                         onerror="this.onerror=null; this.src='{{ asset('images/logo.png') }}';">
-                  </div>
-                  <div class="card-body p-3 d-flex flex-column">
-                    @if($rel->category)
-                    <span class="text-uppercase fw-bold text-primary mb-1 d-inline-block" style="font-size: 0.7rem; letter-spacing: 0.5px;">
-                      {{ $rel->category->name }}
-                    </span>
-                    @endif
-                    <h6 class="card-title fw-bold mb-2" style="font-size: 0.92rem; line-height: 1.4; color: #1e293b; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">
-                      {{ $rel->title }}
-                    </h6>
-                    <div class="mt-auto text-muted small d-flex align-items-center gap-2" style="font-size: 0.75rem;">
-                      <span><i class="fa fa-calendar-alt me-1"></i>{{ $rel->published_rwanda_time }}</span>
-                    </div>
-                  </div>
-                </a>
-              </div>
-            </div>
-            @endforeach
-          </div>
-        </section>
-        @endif
-
-        {{-- Mobile In-Content Ad 2 of 2: between Related Articles & Comments --}}
-        <div class="my-4 d-block d-lg-none">
-          <x-ad-space position="sidebar-bottom,mid-article" />
-        </div>
-
         <!-- COMMENTS SECTION -->
-        <section class="comments-section border-top pt-4">
-          <div class="d-flex align-items-center mb-4">
+        <section class="comments-section mb-4">
+          <div class="d-flex align-items-center mb-3">
             <h5 class="fw-bold mb-0 me-3"><span id="comments-count">{{ $article->comments->count() }}</span> Ibitekerezo</h5>
             <button type="button" class="btn btn-light rounded-circle" id="toggle-comments-btn" title="Reba Ibitekerezo" style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;">
               <i class="fa fa-chevron-down" id="toggle-comments-icon"></i>
@@ -353,6 +300,59 @@
             </div>
           </div>
         </section>
+
+        {{-- Mobile In-Content Ad 2 of 2: between Comments & Related Articles --}}
+        <div class="my-4 d-block d-lg-none">
+          <x-ad-space position="sidebar-bottom,mid-article" />
+        </div>
+
+        {{-- ================= RELATED ARTICLES / INKURU ZIFITANYE ISANO ================= --}}
+        @if(isset($relatedArticles) && $relatedArticles->isNotEmpty())
+        <section class="related-articles-section mb-4 pt-3 border-top">
+          <div class="d-flex align-items-center justify-content-between mb-3 border-bottom pb-2">
+            <h5 class="fw-bold mb-0 text-dark" style="font-size: 1.15rem; letter-spacing: -0.3px;">
+              Inkuru Zifitanye Isano
+            </h5>
+            @if($article->category)
+            <a href="{{ route('frontend.category', $article->category->slug) }}" class="small fw-bold text-decoration-none text-primary">
+              Reba izindi mu {{ $article->category->name }} &rarr;
+            </a>
+            @endif
+          </div>
+
+          <div class="row g-3">
+            @foreach($relatedArticles as $rel)
+            <div class="col-sm-6">
+              <div class="card h-100 border-0 shadow-sm rounded-3 overflow-hidden bg-white">
+                <a href="{{ route('frontend.article', $rel->slug) }}" class="text-decoration-none text-dark d-flex flex-column h-100">
+                  <div class="position-relative" style="height: 160px; overflow: hidden; background: #f1f5f9;">
+                    <img src="{{ $rel->featured_image ? (str_starts_with($rel->featured_image, 'http') ? $rel->featured_image : asset('storage/' . $rel->featured_image)) : asset('images/logo.png') }}" 
+                         alt="{{ $rel->title }}" 
+                         loading="lazy"
+                         decoding="async"
+                         style="width: 100%; height: 100%; object-fit: cover;"
+                         onerror="this.onerror=null; this.src='{{ asset('images/logo.png') }}';">
+                  </div>
+                  <div class="card-body p-3 d-flex flex-column">
+                    @if($rel->category)
+                    <span class="text-uppercase fw-bold text-primary mb-1 d-inline-block" style="font-size: 0.7rem; letter-spacing: 0.5px;">
+                      {{ $rel->category->name }}
+                    </span>
+                    @endif
+                    <h6 class="card-title fw-bold mb-2" style="font-size: 0.92rem; line-height: 1.4; color: #1e293b; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">
+                      {{ $rel->title }}
+                    </h6>
+                    <div class="mt-auto text-muted small d-flex align-items-center gap-2" style="font-size: 0.75rem;">
+                      <span><i class="fa fa-calendar-alt me-1"></i>{{ $rel->published_rwanda_time }}</span>
+                    </div>
+                  </div>
+                </a>
+              </div>
+            </div>
+            @endforeach
+          </div>
+        </section>
+        @endif
 
       </article>
     </div><!-- /main col -->
